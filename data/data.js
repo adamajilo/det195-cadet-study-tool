@@ -25,7 +25,7 @@ add(1, "Det 195 Leadership", [
   ["Det 195 Commander", "Lieutenant Colonel Andrew Metelko"],
   ["Director of Operations", "Major Alec Dinh"],
   ["Operations Flight Commander", "Captain Jacob Barnhorst"],
-  ["Personnel NCOIC", "Tech Sergeant Mikail Gordon"],
+  ["Personnel NCOIC", "Tech Sergeant Mikhail Gordon"],
   ["Administration NCOIC", "Staff Sergeant Alexandria Burton"],
   ["Cadet Wing Commander (CW/CC)", "Cadet Colonel Firas Hashmi"],
   ["Cadet Wing Vice Commander (CW/CV)", "Cadet Colonel Kayla Newton"],
