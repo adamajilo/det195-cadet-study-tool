@@ -32,7 +32,7 @@ add(1, "Det 195 Leadership", [
   ["A1 Commander / Director of Mission Support (DMS)", "Cadet Lieutenant Colonel Jeremiah So"],
   ["A3 Commander / Director of Operations (DO)", "Cadet Lieutenant Colonel Carlos Garcia"],
   ["A5 Commander / Director of Training Readiness (DTR)", "Cadet Lieutenant Colonel Brent Grafmuller"],
-  ["Inspector General (IG)", "Cadet Lieutenant Colonel Mira"]
+  ["Cadet Wing Executive Officer (CW/XO)", "Cadet Lieutenant Colonel Mira"]
 ]);
 
 add(1, "POC Ranks", [
