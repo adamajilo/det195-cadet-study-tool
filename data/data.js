@@ -28,7 +28,7 @@ add(1, "Det 195 Leadership", [
   ["Personnel NCOIC", "Tech Sergeant Mikail Gordon"],
   ["Administration NCOIC", "Staff Sergeant Alexandria Burton"],
   ["Cadet Wing Commander (CW/CC)", "Cadet Colonel Firas Hashmi"],
-  ["Cadet Vice Wing Commander (CW/CV)", "Cadet Colonel Kayla Newton"],
+  ["Cadet Wing Vice Commander (CW/CV)", "Cadet Colonel Kayla Newton"],
   ["A1 Commander / Director of Mission Support (DMS)", "Cadet Lieutenant Colonel Jeremiah So"],
   ["A3 Commander / Director of Operations (DO)", "Cadet Lieutenant Colonel Carlos Garcia"],
   ["A5 Commander / Director of Training Readiness (DTR)", "Cadet Lieutenant Colonel Brent Grafmuller"],
