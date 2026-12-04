@@ -107,58 +107,47 @@ const box = c => (srs[keyOf(c)] || { b: 0 }).b;
 const isDue = c => { const s = srs[keyOf(c)]; return !s || s.d <= today() };
 const mastered = c => box(c) >= 4;
 
-function rate(c, ok) {
+function rate(c, ok, mode) {
+  // mode: undefined = answer was checked by the site (test, photo drill, spot check)
+  //       "self" = flashcard "Got it", "fast" = flashcard "Got it" under 1.5 s
   const k = keyOf(c);
   const prior = srs[k] || {};
   const prev = prior.b || 0;
-  const b = ok ? Math.min(5, Math.max(2, prev + 1)) : 1;
+  const due = !srs[k] || srs[k].d <= today();
+  const self = mode === "self" || mode === "fast";
+  const promoted = ok && due;                       // early reviews never move a card up
+  const b = !ok ? 1 : promoted ? Math.min(5, Math.max(2, prev + 1)) : prev;
 
   srs[k] = {
     b,
-    d: addDays(INTERVAL[b]),
+    d: (!ok || promoted) ? addDays(INTERVAL[b]) : prior.d,
     t: Date.now(),
     xpDate: prior.xpDate || "",
+    selfDate: prior.selfDate || "",
     masteryXpAwarded: !!prior.masteryXpAwarded
   };
 
-  const currentWeek = window.getCurrentWeekId
-    ? window.getCurrentWeekId()
-    : today();
+  const currentWeek = window.getCurrentWeekId ? window.getCurrentWeekId() : today();
+  const xpStore = store.get("wk2_xp", { weekId: currentWeek, xp: 0 });
+  if (xpStore.weekId !== currentWeek) { xpStore.weekId = currentWeek; xpStore.xp = 0 }
 
-  const xpStore = store.get("wk2_xp", {
-    weekId: currentWeek,
-    xp: 0
-  });
-
-  if (xpStore.weekId !== currentWeek) {
-    xpStore.weekId = currentWeek;
-    xpStore.xp = 0;
-  }
-
-  
   let earnedXp = 0;
-
-  if (ok && prior.xpDate !== today()) {
+  if (ok && !self && prior.xpDate !== today()) {
     earnedXp += 10;
     srs[k].xpDate = today();
-
-    if (b >= 4 && prev < 4 && !prior.masteryXpAwarded) {
+    if (promoted && b >= 4 && prev < 4 && !prior.masteryXpAwarded) {
       earnedXp += 50;
       srs[k].masteryXpAwarded = true;
     }
+  } else if (mode === "self" && promoted && prior.selfDate !== today()) {
+    earnedXp += 3;
+    srs[k].selfDate = today();
   }
-
 
   xpStore.xp = (Number(xpStore.xp) || 0) + earnedXp;
   store.set("wk2_xp", xpStore);
-
- 
   if (earnedXp > 0) {
-    const lifetimeXp = Math.max(
-      0,
-      Number(store.get("wk2_total_xp", 0)) || 0
-    );
-
+    const lifetimeXp = Math.max(0, Number(store.get("wk2_total_xp", 0)) || 0);
     store.set("wk2_total_xp", lifetimeXp + earnedXp);
   }
 
@@ -184,11 +173,20 @@ function shots(c, quiet) {
 })();
 
 let D = null, RC = null, T = null, tick = null;
+
+function selfHit(c) {
+  const fast = Date.now() - (D.t0 || 0) < 1500;
+  const gate = isDue(c) && (box(c) === 3 || Math.random() < 0.15);   // mastery gate + 15% spot check
+  if (gate) { D.chk = buildQ(c, C.filter(baseVis), Math.random() < .4); return false }
+  rate(c, true, fast ? "fast" : "self");
+  D.hit++;
+  return true;
+}
 function startDrill(cards, smart) {
   const tier = c => box(c) > 0 && isDue(c) ? 0 : !box(c) ? 1 : 2;
   const part = n => shuffle(cards.filter(c => tier(c) === n)).sort((x, y) => box(x) - box(y));
   const q = smart ? [...part(0), ...part(1).slice(0, 20)] : [...part(0), ...part(1), ...part(2)];
-  RC = null; D = { q: q.slice(0, 60), src: cards, i: 0, on: false, hit: 0, miss: 0 };
+  RC = null; D = { q: q.slice(0, 60), src: cards, i: 0, on: false, hit: 0, miss: 0, t0: Date.now() };
   if (location.hash !== "#drill") location.hash = "drill"; else render();
 }
 
@@ -236,6 +234,19 @@ function drill() {
       app.innerHTML = `<div class="done"><b>${D.hit}/${D.hit + D.miss}</b><p>${D.q.length ? "Session complete. You have " + m + " cards mastered overall." : "Nothing to review right now. Come back tomorrow or pick a topic from Home."}</p><div class="acts"><button class="btn go" id="again">Back to drill</button>${D.src && D.src.length ? '<button class="btn" id="prac">Practice these anyway</button><button class="btn" id="rst">Reset these cards</button>' : ""}<button class="btn" id="toHome">Home</button></div></div>`;
       $("#again").onclick = () => { D = null; render() }; $("#toHome").onclick = () => { D = null; location.hash = "home" }; if ($("#prac")) $("#prac").onclick = () => startDrill(D.src); if ($("#rst")) $("#rst").onclick = () => { if (confirm("Reset progress for these " + D.src.length + " cards?")) { const src = D.src; src.forEach(c => { const k = keyOf(c); srs[k] = Object.assign({}, srs[k], { b: 0, d: today(), t: Date.now() }) }); saveSrs(); startDrill(src) } }; return;
     }
+        if (D.chk) {
+      const q = D.chk;
+      app.innerHTML = `<div class="prog"><i style="width:${D.i / D.q.length * 100}%"></i></div><p class="note">Quick check before this counts.</p><div class="qcard">${qPrompt(q)}</div><div class="opts">${q.opts.map((o, j) => `<button class="ans" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="acts" style="margin-top:14px"><button class="btn go" id="nx" hidden>Next</button></div>`;
+      document.querySelectorAll(".ans").forEach(b => b.onclick = () => {
+        if (q.pick != null) return;
+        const j = +b.dataset.j; q.pick = j; const ok = q.opts[j] === q.right;
+        if (ok) { rate(c, true); D.hit++ } else { rate(c, false); D.miss++; D.q.splice(Math.min(D.q.length, D.i + 4), 0, c) }
+        document.querySelectorAll(".ans").forEach((x, k) => { if (q.opts[k] === q.right) x.classList.add("right"); else if (k === j) x.classList.add("wrong") });
+        $("#nx").hidden = false; $("#nx").focus();
+      });
+      $("#nx").onclick = () => { D.chk = null; D.i++; D.on = false; D.t0 = Date.now(); render() };
+      return;
+    }
     const P = `<p class="ft">${esc(c.q)}</p>`;
     const A = `${shots(c)}<p class="ft${c.kind === "zh" ? " zh" : ""}">${esc(c.a)}</p>`;
     const [f, b] = cfg.rev ? [A, P] : [P, A];
@@ -243,9 +254,9 @@ function drill() {
     <div class="flip ${D.on ? "on" : ""}" id="flip"><div class="face front"><div class="tag"><span>${c.w ? "Week " + c.w + ", " : ""}${esc(c.g)}</span><span>${box(c) ? "Box " + box(c) : "New"}</span></div>${f}</div><div class="face back"><div class="tag"><span>${c.w ? "Week " + c.w + ", " : ""}${esc(c.g)}</span><span>${box(c) ? "Box " + box(c) : "New"}</span></div>${b}</div></div>
     <div class="acts">${D.on ? '<button class="btn miss" id="miss">Missed it</button><button class="btn hit" id="hit">Got it</button>' : '<button class="btn go" id="show">Show answer</button>'}</div>
     <div class="row"><button class="tg" id="quit">End session</button></div>`;
-    const next = () => { D.i++; D.on = false; render() };
+        const next = () => { D.i++; D.on = false; D.t0 = Date.now(); render() };
     $("#flip").onclick = () => { D.on = !D.on; render() };
-    if (D.on) { $("#miss").onclick = () => { rate(c, false); D.miss++; D.q.splice(Math.min(D.q.length, D.i + 4), 0, c); next() }; $("#hit").onclick = () => { rate(c, true); D.hit++; next() } }
+    if (D.on) { $("#miss").onclick = () => { rate(c, false); D.miss++; D.q.splice(Math.min(D.q.length, D.i + 4), 0, c); next() }; $("#hit").onclick = () => { if (selfHit(c)) next(); else render() } }
     else $("#show").onclick = () => { D.on = true; render() };
     $("#quit").onclick = () => { D = null; render() };
     return;
@@ -895,7 +906,7 @@ window.addEventListener("hashchange", () => {
 });
 
 document.addEventListener("keydown", e => {
-  if (location.hash !== "#drill" || !D || !D.q[D.i] || e.target.tagName === "BUTTON" && e.key === " ") return;
+    if (location.hash !== "#drill" || !D || D.chk || !D.q[D.i] || e.target.tagName === "BUTTON" && e.key === " ") return;
   const c = D.q[D.i];
 
   if (e.key === " ") {
@@ -909,11 +920,8 @@ document.addEventListener("keydown", e => {
     D.i++;
     D.on = false;
     render();
-  } else if (D.on && e.key === "2") {
-    rate(c, true);
-    D.hit++;
-    D.i++;
-    D.on = false;
+    } else if (D.on && e.key === "2") {
+    if (selfHit(c)) { D.i++; D.on = false; D.t0 = Date.now() }
     render();
   }
 });

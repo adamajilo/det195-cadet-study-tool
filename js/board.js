@@ -74,7 +74,7 @@ function checkGold(){
   }
 }
 const rateBase=rate;
-rate=function(c,ok){rateBase(c,ok);checkGold()};
+rate=function(...a){rateBase(...a);checkGold()};
 
 let HIST=null,HIST_AT=0;
 async function lbHistory(force){
