@@ -1,0 +1,106 @@
+/* design.css: field manual */
+:root{
+  --d:"Chakra Petch","Arial Narrow",system-ui,sans-serif;
+  --b:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --m:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --bg:#e6e2d4;--surface:#efebdf;--card:#f8f5ea;--ink:#101620;--muted:#5a574b;--line:#b9b4a0;
+  --bar:#0a1830;--bar-ink:#e9edf3;--accent:#1b4f9c;--accent-ink:#fff;
+  --good:#2a7a4f;--bad:#a8322b;--soft:#ece8da;--stamp:#b5302a;
+  --b0:#c9c4b0;--b1:#a8322b;--b2:#c9791f;--b3:#c9a43a;--b4:#6f9a63;--b5:#2a7a4f;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c111a;--surface:#121926;--card:#171f2e;--ink:#e8e4d6;--muted:#9aa0a8;--line:#2a3447;
+  --bar:#060a12;--accent:#6ea2f0;--accent-ink:#06101f;--good:#4cc38a;--bad:#ef6b61;
+  --soft:#1c2536;--stamp:#ef6b61;--b0:#2a3447;
+}}
+:root[data-theme="night"]{--stamp:var(--accent)}
+:root[data-theme="gold"]{--stamp:#9a4a1c}
+
+/* page */
+body,:root[data-theme="gold"] body{background-color:var(--bg);background-image:linear-gradient(color-mix(in srgb,var(--line) 30%,transparent) 1px,transparent 1px);background-size:100% 28px}
+main::before{content:"DET 195 // WARRIOR KNOWLEDGE";display:block;font:700 .68rem var(--m);letter-spacing:.2em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:18px}
+::selection{background:var(--accent);color:var(--accent-ink)}
+
+/* square everything */
+.stat,.tile,.qcard,.week-card,.daily,.done,.opt,.ritem,.modal-card,.tw,.note,.face,.hero,.pd-slot,.ans,.ln,.miss-item,.ti,.btn,.toast,.timer,.chip-streak,.qnav button,.lv-ans,.lv-ans b,.tg,.badge,.utag,.speak,.spk,.stamp,.seg,.prog,.prog i,.pic,#jq{border-radius:0}
+
+/* hard rules */
+.stat,.tile,.qcard,.week-card,.daily,.done,.tw,.face,.modal-card,.pd-slot{border:2px solid var(--ink)}
+.opt,.ritem,.ans,.miss-item,.ti,#jq{border:1px solid var(--ink)}
+.ti{border-width:2px}
+.ln{border:1px solid var(--line)}
+.ans{border-left:6px solid var(--ink)}
+.miss-item{border-left:6px solid var(--bad)}
+
+/* top bar and nav */
+.top{border-bottom:4px double color-mix(in srgb,var(--bar-ink) 45%,transparent)}
+.brand b{text-transform:uppercase;letter-spacing:.06em}
+.nav a,.nav-drop-btn{font-family:var(--d);text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+.nav a[aria-current=page]{color:var(--bar-ink);border-bottom-color:var(--bar-ink)}
+.chip-streak{background:transparent;border:1px solid color-mix(in srgb,var(--bar-ink) 40%,transparent)}
+
+/* headings */
+.h{text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+.h::before{content:"§";color:var(--stamp);margin-right:.4em}
+
+/* hero */
+.hero{clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%);background-image:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.04) 14px 15px)}
+.hero h2{font-size:2.3rem;text-transform:uppercase;letter-spacing:.02em}
+.hero .kick,.daily .kick{font:700 .72rem var(--m);letter-spacing:.16em}
+.hero .kick{color:var(--bar-ink);opacity:.75}
+.hero .kick::before{content:"■ ";color:var(--stamp)}
+.hero .btn.go{background:var(--bar-ink);border-color:var(--bar-ink);color:var(--bar)}
+
+/* buttons and toggles */
+.btn,.tg{font-family:var(--d);text-transform:uppercase;letter-spacing:.08em}
+.btn{font-size:.95rem;font-weight:700}
+.btn.go,.btn.hit{clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.btn.go:focus-visible,.btn.hit:focus-visible{clip-path:none}
+.btn.hit{color:var(--accent-ink)}
+.btn:active{transform:translateY(1px)}
+.tg{font-size:.78rem;font-weight:700;border:1px solid var(--ink)}
+
+/* stats: one readout strip */
+.stat{background:var(--card);display:flex;flex-direction:column-reverse;gap:6px}
+.stat b{font-family:var(--m)}
+.stat span{font:600 .66rem var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stats{gap:0;border:2px solid var(--ink);background:var(--card)}
+.stats .stat{border:0;border-right:2px solid var(--ink)}
+.stats .stat:last-child{border-right:0}
+
+/* topic tiles */
+.tiles{counter-reset:topic}
+.tile{counter-increment:topic;background:var(--card)}
+.tile::before{content:"TOPIC " counter(topic,decimal-leading-zero);font:600 .64rem var(--m);letter-spacing:.16em;color:var(--muted)}
+.tile b{text-transform:uppercase;letter-spacing:.02em}
+.tile:hover{border-color:var(--accent);background:var(--surface)}
+.tile.cleared{box-shadow:none;border-color:var(--good)}
+.stamp{top:10px;right:10px;transform:rotate(-8deg);color:var(--stamp);background:color-mix(in srgb,var(--card) 85%,transparent);border:2px solid var(--stamp);font:700 .72rem var(--m);letter-spacing:.16em;padding:1px 7px}
+.seg{height:10px;border:1px solid var(--ink)}
+
+/* flashcards: index cards */
+.face{box-shadow:none;border-top:6px solid var(--accent);background-image:repeating-linear-gradient(to bottom,transparent 0 35px,color-mix(in srgb,var(--accent) 14%,transparent) 35px 36px)}
+.prog{height:8px;border:1px solid var(--ink);background:var(--card)}
+
+/* notices: double-ruled frame, no stripe */
+.note{background:var(--surface);border:1px solid var(--ink);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--line)}
+.lb-timer{font-family:var(--m);color:var(--accent);letter-spacing:.06em}
+
+/* tables */
+th{font:700 .72rem var(--m);letter-spacing:.14em;text-transform:uppercase;background:var(--surface);border-bottom:2px solid var(--ink)}
+td{border-bottom:1px dashed var(--line)}
+
+/* leaderboard, badges, misc */
+.pd-slot{background:var(--card)}
+.pd-gold{border-top-width:6px}
+.pd-name{text-transform:uppercase;letter-spacing:.03em}
+.pd-xp,.timer{font-family:var(--m)}
+.badge{background:transparent;border:1.5px solid var(--stamp);color:var(--stamp);letter-spacing:.14em;transform:rotate(-2deg)}
+.timer{font-size:1.25rem;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.toast{border:2px solid var(--bar-ink);box-shadow:none}
+
+@media (max-width:760px){
+  .nav a{font-size:.7rem;letter-spacing:.04em}
+  .nav a[aria-current=page]{border-top-color:var(--bar-ink)}
+  .hero h2{font-size:1.9rem}
+}

@@ -2,6 +2,10 @@ const LB_FIRST="2026-11-08";
 const weekIdOfDate=s=>{const d=new Date(s+"T00:00");d.setDate(d.getDate()-d.getDay());return ymd(d)};
 const plusDays=(s,n)=>{const d=new Date(s+"T00:00");d.setDate(d.getDate()+n);return ymd(d)};
 const rankEntries=a=>a.slice().sort((x,y)=>(y.xp||0)-(x.xp||0)||(x.xpAt||0)-(y.xpAt||0));
+
+const rankBoard=a=>a.slice().sort((x,y)=>(y.xpWeekly||0)-(x.xpWeekly||0)||(x.xpAt||0)-(y.xpAt||0));
+const initialOf=n=>((n||"").trim()[0]||"?").toUpperCase();
+
 const leadAt=(es,date)=>{
   let best=null;
   es.forEach(e=>{
@@ -33,6 +37,8 @@ const trophyCounts=(hist,uid)=>{
 };
 const CUP={gold:"#e2b53c",silver:"#c3cbd6",bronze:"#c77f45"};
 const trophy=(k,s=22)=>`<svg class="trophy" width="${s}" height="${s}" viewBox="0 0 24 24" role="img" aria-label="${k} trophy"><path d="M7 3h10v6a5 5 0 0 1-10 0z" fill="${CUP[k]}"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3" fill="none" stroke="${CUP[k]}" stroke-width="1.6"/><rect x="10.8" y="13" width="2.4" height="4" fill="${CUP[k]}"/><rect x="8" y="17" width="8" height="3" rx="1" fill="${CUP[k]}"/></svg>`;
+const CROWN=`<svg class="pd-crown" width="30" height="22" viewBox="0 0 28 20" aria-hidden="true"><path d="M3 18 1 6l7 6 6-10 6 10 7-6-2 12z" fill="${CUP.gold}"/></svg>`;
+
 const tagHtml=uid=>((window.lbTags&&window.lbTags[uid])||[]).map(l=>`<span class="utag utag-${l.toLowerCase().replace(/[^a-z0-9]/g,"")}">${esc(l)}</span>`).join("");
 
 const flagKey=()=>"wk2_flags_"+((store.getAccount&&store.getAccount())||"guest");
@@ -68,7 +74,7 @@ function checkGold(){
   }
 }
 const rateBase=rate;
-rate=function(c,ok){rateBase(c,ok);checkGold()};
+rate=function(...a){rateBase(...a);checkGold()};
 
 let HIST=null,HIST_AT=0;
 async function lbHistory(force){
@@ -116,16 +122,26 @@ views.leaderboard=async function(){
   bind();
   window.lbInterval=setInterval(()=>{const e=document.getElementById("lb-timer");if(e)e.textContent="Reset in: "+timeLeft()},1000);
   if(typeof window.fetchWeeklyLeaderboard!=="function"){$("#lb-loading").textContent="Leaderboard connection is not ready. Please refresh the page.";return}
-  let data;
-  try{data=await window.fetchWeeklyLeaderboard()}
+    let data;
+  try{data=rankBoard(await window.fetchWeeklyLeaderboard())}
   catch(err){console.error("Leaderboard loading failed:",err);const l=$("#lb-loading");if(l)l.textContent="Unable to load rankings. Please try again later.";return}
   if(location.hash!=="#leaderboard")return;
   if(!data.length){$("#lb-loading").textContent="No one is on the board this week yet. Turn on the leaderboard in Account and complete a review to join.";return}
-  const rows=data.map((item,i)=>`<tr><td>${i<3?trophy(MEDALS[i],22):"<b>#"+(i+1)+"</b>"}</td><td><button class="lb-profile-btn" data-profile="${esc(item.id)}">${item.photo?`<img src="${esc(item.photo)}" class="lb-avatar" alt="">`:""}<span>${esc(item.name)}</span></button></td><td><b>${item.xpWeekly}</b> XP</td><td><b>${item.mastered}</b> cards</td><td><b>${item.streak}</b> days</td></tr>`).join("");
-  app.innerHTML=head+timer+`<div class="tw"><table id="lb-table"><thead><tr><th>RANK</th><th>CADET</th><th>WEEKLY XP</th><th>MASTERED</th><th>STREAK</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const myId=user&&user.uid;
+  const avatar=it=>it.photo?`<img src="${esc(it.photo)}" class="pd-av" alt="">`:`<span class="pd-av pd-init">${esc(initialOf(it.name))}</span>`;
+  const slot=(i)=>{
+    const it=data[i],k=MEDALS[i];
+    if(!it)return`<div class="pd-slot pd-${k} pd-empty"><span class="pd-av pd-init">?</span><span class="pd-name">Open spot</span></div>`;
+    return`<button class="pd-slot pd-${k}${it.id===myId?" me":""}" data-profile="${esc(it.id)}">${i===0?CROWN:""}${avatar(it)}${trophy(k,i===0?26:22)}<span class="pd-name">${esc(it.name)}</span><span class="pd-xp">${it.xpWeekly} XP</span><span class="pd-meta">${it.mastered} cards · ${it.streak} days</span></button>`;
+  };
+  const podium=`<div class="pd">${slot(1)}${slot(0)}${slot(2)}</div>`;
+  const rows=data.slice(3).map((item,i)=>`<tr class="${item.id===myId?"me":""}"><td><b>#${i+4}</b></td><td><button class="lb-profile-btn" data-profile="${esc(item.id)}">${item.photo?`<img src="${esc(item.photo)}" class="lb-avatar" alt="">`:`<span class="lb-avatar pd-init">${esc(initialOf(item.name))}</span>`}<span>${esc(item.name)}</span></button></td><td><b>${item.xpWeekly}</b> XP</td><td><b>${item.mastered}</b> cards</td><td><b>${item.streak}</b> days</td></tr>`).join("");
+  const list=rows?`<div class="tw"><table id="lb-table"><thead><tr><th>RANK</th><th>CADET</th><th>WEEKLY XP</th><th>MASTERED</th><th>STREAK</th></tr></thead><tbody>${rows}</tbody></table></div>`:"";
+  app.innerHTML=head+timer+podium+list;
   bind();
   document.querySelectorAll("[data-profile]").forEach(b=>b.onclick=()=>window.viewCadetProfile(b.dataset.profile));
 };
+
 
 window.viewCadetProfile=async userId=>{
   if(typeof window.fetchUserProfile!=="function")return;
