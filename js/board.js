@@ -100,13 +100,12 @@ views.leaderboard=async function(){
   if(LBV==="past"){
     app.innerHTML=head+'<p class="note">Loading past weeks...</p>';bind();
     const h=await lbHistory(true);
-    if(window.lbLoadTags)await window.lbLoadTags();
     if(location.hash!=="#leaderboard")return;
     if(!h.length){app.innerHTML=head+'<p class="note">No finished weeks yet. The first podium appears after this week ends.</p>';bind();return}
     const wins={};
     h.forEach(w=>{const t=w.top[0];if(t){wins[t.uid]=wins[t.uid]||{name:t.name,n:0};wins[t.uid].n++}});
     const best=Object.values(wins).sort((a,b)=>b.n-a.n)[0];
-    const cards=h.map(w=>`<div class="week-card"><b>Week of ${fmt(w.weekId)}</b>${w.comeback?'<span class="badge">Last-day comeback</span>':""}<ul class="podium">${w.top.map((t,i)=>`<li>${trophy(MEDALS[i],22)}<span>${esc(t.name)}</span>${tagHtml(t.uid)}<span class="xp">${t.xp} XP</span></li>`).join("")}</ul></div>`).join("");
+    const cards=h.map(w=>`<div class="week-card"><b>Week of ${fmt(w.weekId)}</b>${w.comeback?'<span class="badge">Last-day comeback</span>':""}<ul class="podium">${w.top.map((t,i)=>`<li>${trophy(MEDALS[i],22)}<span>${esc(t.name)}</span><span class="xp">${t.xp} XP</span></li>`).join("")}</ul></div>`).join("");
     app.innerHTML=head+(best?`<p class="sub">Most weeks won: <b>${esc(best.name)}</b> (${best.n})</p>`:"")+cards;
     bind();
     return;
@@ -122,9 +121,7 @@ views.leaderboard=async function(){
   catch(err){console.error("Leaderboard loading failed:",err);const l=$("#lb-loading");if(l)l.textContent="Unable to load rankings. Please try again later.";return}
   if(location.hash!=="#leaderboard")return;
   if(!data.length){$("#lb-loading").textContent="No one is on the board this week yet. Turn on the leaderboard in Account and complete a review to join.";return}
-  if(window.lbLoadTags)await window.lbLoadTags();
-  if(location.hash!=="#leaderboard")return;
-  const rows=data.map((item,i)=>`<tr><td>${i<3?trophy(MEDALS[i],22):"<b>#"+(i+1)+"</b>"}</td><td><button class="lb-profile-btn" data-profile="${esc(item.id)}">${item.photo?`<img src="${esc(item.photo)}" class="lb-avatar" alt="">`:""}<span>${esc(item.name)}</span>${tagHtml(item.id)}</button></td><td><b>${item.xpWeekly}</b> XP</td><td><b>${item.mastered}</b> cards</td><td><b>${item.streak}</b> days</td></tr>`).join("");
+  const rows=data.map((item,i)=>`<tr><td>${i<3?trophy(MEDALS[i],22):"<b>#"+(i+1)+"</b>"}</td><td><button class="lb-profile-btn" data-profile="${esc(item.id)}">${item.photo?`<img src="${esc(item.photo)}" class="lb-avatar" alt="">`:""}<span>${esc(item.name)}</span></button></td><td><b>${item.xpWeekly}</b> XP</td><td><b>${item.mastered}</b> cards</td><td><b>${item.streak}</b> days</td></tr>`).join("");
   app.innerHTML=head+timer+`<div class="tw"><table id="lb-table"><thead><tr><th>RANK</th><th>CADET</th><th>WEEKLY XP</th><th>MASTERED</th><th>STREAK</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   bind();
   document.querySelectorAll("[data-profile]").forEach(b=>b.onclick=()=>window.viewCadetProfile(b.dataset.profile));
