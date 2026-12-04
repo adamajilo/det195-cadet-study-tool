@@ -751,14 +751,13 @@ window.viewCadetProfile = async userId => {
   $("#back-leaderboard").onclick = () => leaderboardView();
 };
 
-const RANKS = [[45, "Cadet Colonel", [2, 2, 2, 2]], [30, "Cadet Lieutenant Colonel", [2, 2, 2]], [21, "Cadet Major", [3, 1.4, 3]], [14, "Cadet Captain", [2.4, 2.4]], [7, "Cadet First Lieutenant", [1.4, 3]], [3, "Cadet Second Lieutenant", [3]]];
+const RANKS = [[45, "Apex", [2, 2, 2, 2]], [30, "High Altitude", [2, 2, 2]], [21, "Cruise", [3, 1.4, 3]], [14, "Climb", [2.4, 2.4]], [7, "Takeoff", [1.4, 3]], [3, "Taxi", [3]]];
 const rankFor = n => RANKS.find(r => n >= r[0]);
 const nextRank = r => RANKS[RANKS.indexOf(r) - 1];
 function rankIcon(r) {
-  const bars = r[2], gap = 2.2, total = bars.reduce((a, b) => a + b, 0) + gap * (bars.length - 1);
-  let y = (24 - total) / 2;
-  const rects = bars.map(h => { const o = `<rect x="5" y="${y.toFixed(2)}" width="14" height="${h}" rx=".6" fill="#dfe5ec"/>`; y += h + gap; return o }).join("");
-  return `<svg class="rank-icon" viewBox="0 0 24 24" role="img" aria-label="${esc(r[1])}"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#0b0f14" stroke="#3a4656"/>${rects}</svg>`;
+  const n = r[2], H = [4, 7, 10, 13, 16, 19];
+  const bars = H.map((h, i) => `<rect x="${(2.6 + i * 3.4).toFixed(1)}" y="${21.5 - h}" width="2.4" height="${h}" fill="${i < n ? "#dfe5ec" : "#2c3748"}"/>`).join("");
+  return `<svg class="rank-icon" viewBox="0 0 24 24" role="img" aria-label="${esc(r[1])}"><rect x="1" y="1" width="22" height="22" fill="#0b0f14" stroke="#3a4656"/>${bars}</svg>`;
 }
 
 function mergeProgress(r) {
@@ -889,7 +888,7 @@ function render() {
 
   if (el) {
     el.innerHTML = (rk ? rankIcon(rk) + " " : "") + esc(s ? s + " day streak" : "No streak yet");
-    el.title = rk ? rk[1] + " streak rank" + (nextRank(rk) ? ". Next rank at " + nextRank(rk)[0] + " days." : ".") : "";
+        el.title = rk ? rk[1] + " streak tier" + (nextRank(rk) ? ". Next tier at " + nextRank(rk)[0] + " days." : ".") : "";
   }
 
   if (r !== "test") clearInterval(tick);
