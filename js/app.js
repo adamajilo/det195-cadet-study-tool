@@ -39,8 +39,8 @@ const store = {
     return activeAccountUid;
   }
 };
-const termOf = x => x.term || "Fall";
-const keyOf = c => (termOf(c) === "Fall" ? "" : termOf(c) + "|") + c.w + "|" + c.q;
+const termOf = x => x.term || "Spring";
+const keyOf = c => (termOf(c) === "Spring" ? "" : termOf(c) + "|") + c.w + "|" + c.q;
 const gk = c => termOf(c) + "||" + c.g;
 const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const today = () => ymd(new Date());
@@ -965,6 +965,9 @@ if (!["All", ...terms()].includes(cfg.term)) {
   cfg.term = terms().length > 1 ? termOf(nextTest()) : "All";
   saveCfg();
 }
+
+const brandSub=document.querySelector(".brand small");
+if(brandSub&&typeof TERM_NAME!=="undefined")brandSub.textContent="Det 195 Warrior Knowledge, "+TERM_NAME;
 
 loadJobs().then(render);
 

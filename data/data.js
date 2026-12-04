@@ -15,11 +15,10 @@ const WEEKS = [1, 2, 3, 4, 6, 7, 8];
 const PHONETIC = "Alpha Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliet Kilo Lima Mike November Oscar Papa Quebec Romeo Sierra Tango Uniform Victor Whiskey X-Ray Yankee Zulu".split(" ");
 
 const C = [];
-let TERM = "Spring";
-const TERM_LABEL = { Spring: "Spring 2027" };
+const TERM_NAME = "Spring 2027";
 
 const add = (w, g, list, kind) =>
-  list.forEach(([q, a]) => C.push({ w, g, q, a, kind: kind || "", term: TERM }));
+  list.forEach(([q, a]) => C.push({ w, g, q, a, kind: kind || "" }));
 
 add(1, "Det 195 Leadership", [
   ["Det 195 Commander", "Lieutenant Colonel Andrew Metelko"],
