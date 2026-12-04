@@ -18,8 +18,9 @@
     --b4: #6bbf8a;
     --b5: #1f9d6b;
     --soft: #eef2f6;
-    --d: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
-    --b: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --d: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
+--b: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+--m: "JetBrains Mono", ui-monospace, Consolas, monospace;
     color-scheme: light;
 }
 
@@ -1483,3 +1484,10 @@ button.pd-slot:hover{border-color:var(--accent)}
   .pd-name{font-size:.9rem}
   .pd-meta{font-size:.68rem}
 }
+
+.stat b, .timer, .lv-code, .pd-xp, .podium .xp { font-family: var(--m) }
+.hero h2 { font-size: 2.3rem }
+.lv-code { font-size: 3.6rem; letter-spacing: .1em }
+.h { letter-spacing: .02em; text-transform: uppercase }
+@media (max-width: 760px) { .hero h2 { font-size: 1.9rem } }
+@media (max-width: 480px) { .lv-code { font-size: 2.5rem } }
