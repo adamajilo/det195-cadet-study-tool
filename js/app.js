@@ -842,6 +842,12 @@ function mergeProgress(r) {
 
   return changed;
 }
+const mergeProgressBase = mergeProgress;
+mergeProgress = function (r) {
+  const changed = mergeProgressBase(r);
+  if (changed && (location.hash.slice(1) || "home") === "home" && !document.hidden) render();
+  return changed;
+};
 
 
 function initDropdown() {
@@ -979,9 +985,8 @@ if(brandSub&&typeof TERM_NAME!=="undefined")brandSub.textContent="Det 195 Warrio
 loadJobs().then(render);
 
 window.addEventListener("auth-state-changed", () => {
-  if (location.hash === "#account") {
-    render();
-  }
+  const r = location.hash.slice(1) || "home";
+  if (r === "account" || r === "home") render();
 });
 
 
