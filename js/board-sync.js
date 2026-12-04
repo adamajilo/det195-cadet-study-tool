@@ -51,7 +51,24 @@
         await deleteDoc(doc(db, "weeklyResults", week(), "entries", u.uid));
       } catch (e) { console.warn("Delete failed", e) }
     };
-
+    let tagsP=null;
+    window.lbTags={};
+    window.lbLoadTags=()=>{
+      if(!tagsP)tagsP=getDoc(doc(db,"config","tags")).then(s=>{
+        const out={};
+        if(s.exists()){
+          const d=s.data();
+          Object.keys(d).forEach(k=>{
+            if(!Array.isArray(d[k]))return;
+            const label=k.charAt(0).toUpperCase()+k.slice(1,12);
+            d[k].forEach(uid=>{uid=String(uid);(out[uid]=out[uid]||[]).push(label)});
+          });
+        }
+        window.lbTags=out;
+        return out;
+      }).catch(e=>{tagsP=null;console.warn("Tags failed",e);return{}});
+      return tagsP;
+    };
     window.lbFetchHistory = async () => {
       const cur = week(), have = new Map();
       (await getDocs(query(collection(db, "weeklyResults"), orderBy("weekId", "desc"), limit(40)))).forEach(d => have.set(d.id, d.data()));

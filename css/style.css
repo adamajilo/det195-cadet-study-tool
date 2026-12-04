@@ -1454,3 +1454,7 @@ tr:last-child td {
 }
 
 #acct #si{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+
+.tag{display:inline-block;margin-left:6px;border-radius:6px;padding:1px 7px;font:700 .7rem var(--d);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle;background:var(--line);color:var(--ink)}
+.tag-dev{background:#2f6fd1;color:#fff}
+.tag-founder{background:var(--accent);color:var(--accent-ink)}

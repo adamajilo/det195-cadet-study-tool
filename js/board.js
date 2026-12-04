@@ -33,6 +33,7 @@ const trophyCounts = (hist, uid) => {
 };
 const CUP = { gold: "#e2b53c", silver: "#c3cbd6", bronze: "#c77f45" };
 const trophy = (k, s = 22) => `<svg class="trophy" width="${s}" height="${s}" viewBox="0 0 24 24" role="img" aria-label="${k} trophy"><path d="M7 3h10v6a5 5 0 0 1-10 0z" fill="${CUP[k]}"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3" fill="none" stroke="${CUP[k]}" stroke-width="1.6"/><rect x="10.8" y="13" width="2.4" height="4" fill="${CUP[k]}"/><rect x="8" y="17" width="8" height="3" rx="1" fill="${CUP[k]}"/></svg>`;
+const tagHtml=uid=>((window.lbTags&&window.lbTags[uid])||[]).map(l=>`<span class="tag tag-${l.toLowerCase().replace(/[^a-z0-9]/g,"")}">${esc(l)}</span>`).join("");
 
 const flagKey = () => "wk2_flags_" + ((store.getAccount && store.getAccount()) || "guest");
 const flags = () => {
@@ -97,13 +98,13 @@ views.leaderboard = async function () {
 
   if (LBV === "past") {
     app.innerHTML = head + '<p class="note">Loading past weeks...</p>'; bind();
-    const h = await lbHistory(true);
+    const h=await lbHistory(true);if(window.lbLoadTags)await window.lbLoadTags();
     if (location.hash !== "#leaderboard") return;
     if (!h.length) { app.innerHTML = head + '<p class="note">No finished weeks yet. The first podium appears after this week ends.</p>'; bind(); return }
     const wins = {};
     h.forEach(w => { const t = w.top[0]; if (t) { wins[t.uid] = wins[t.uid] || { name: t.name, n: 0 }; wins[t.uid].n++ } });
     const best = Object.values(wins).sort((a, b) => b.n - a.n)[0];
-    const cards = h.map(w => `<div class="week-card"><b>Week of ${fmt(w.weekId)}</b>${w.comeback ? '<span class="badge">Last-day comeback</span>' : ""}<ul class="podium">${w.top.map((t, i) => `<li>${trophy(MEDALS[i], 22)}<span>${esc(t.name)}</span><span class="xp">${t.xp} XP</span></li>`).join("")}</ul></div>`).join("");
+    const cards = h.map(w => `<div class="week-card"><b>Week of ${fmt(w.weekId)}</b>${w.comeback ? '<span class="badge">Last-day comeback</span>' : ""}<ul class="podium">${w.top.map((t, i) => `<li>${trophy(MEDALS[i], 22)}<span>${esc(t.name)}</span>${tagHtml(t.uid)}<span class="xp">${t.xp} XP</span></li>`).join("")}</ul></div>`).join("");
     app.innerHTML = head + (best ? `<p class="sub">Most weeks won: <b>${esc(best.name)}</b> (${best.n})</p>` : "") + cards;
     bind();
     return;
@@ -119,7 +120,7 @@ views.leaderboard = async function () {
   catch (err) { console.error("Leaderboard loading failed:", err); const l = $("#lb-loading"); if (l) l.textContent = "Unable to load rankings. Please try again later."; return }
   if (location.hash !== "#leaderboard") return;
   if (!data.length) { $("#lb-loading").textContent = "No one is on the board this week yet. Turn on the leaderboard in Account and complete a review to join."; return }
-  const rows = data.map((item, i) => `<tr><td>${i < 3 ? trophy(MEDALS[i], 22) : "<b>#" + (i + 1) + "</b>"}</td><td><button class="lb-profile-btn" data-profile="${esc(item.id)}">${item.photo ? `<img src="${esc(item.photo)}" class="lb-avatar" alt="">` : ""}<span>${esc(item.name)}</span></button></td><td><b>${item.xpWeekly}</b> XP</td><td><b>${item.mastered}</b> cards</td><td><b>${item.streak}</b> days</td></tr>`).join("");
+  if(window.lbLoadTags)await window.lbLoadTags();const rows=data.map((item,i)=> `<tr><td>${i < 3 ? trophy(MEDALS[i], 22) : "<b>#" + (i + 1) + "</b>"}</td><td><button class="lb-profile-btn" data-profile="${esc(item.id)}">${item.photo ? `<img src="${esc(item.photo)}" class="lb-avatar" alt="">` : ""}<span>${esc(item.name)}</span>${tagHtml(item.id)}</button></td><td><b>${item.xpWeekly}</b> XP</td><td><b>${item.mastered}</b> cards</td><td><b>${item.streak}</b> days</td></tr>`).join("");
   app.innerHTML = head + timer + `<div class="tw"><table id="lb-table"><thead><tr><th>RANK</th><th>CADET</th><th>WEEKLY XP</th><th>MASTERED</th><th>STREAK</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   bind();
   document.querySelectorAll("[data-profile]").forEach(b => b.onclick = () => window.viewCadetProfile(b.dataset.profile));
@@ -133,12 +134,12 @@ window.viewCadetProfile = async userId => {
   try { p = await window.fetchUserProfile(userId) }
   catch (err) { console.error("Profile loading failed:", err); toast("Could not load cadet profile"); return }
   if (!p) { toast("Cadet profile not found"); return }
-  const h = await lbHistory(false);
+  const h=await lbHistory(false);if(window.lbLoadTags)await window.lbLoadTags();
   const t = trophyCounts(h, userId);
   app.innerHTML = `<h2 class="h">Cadet Profile</h2><p class="sub">Public cadet profile and study standing.</p>
   <div class="qcard cadet-profile">
     ${p.photoURL ? `<img src="${esc(p.photoURL)}" class="profile-photo" alt="">` : ""}
-    <h3>${esc(p.displayName || "Cadet")}</h3>
+    <h3>${esc(p.displayName||"Cadet")} ${tagHtml(userId)}</h3>
     <div class="profile-stats">
       <div class="stat"><b>${Number(p.streak) || 0}</b><span>Day Streak</span></div>
       <div class="stat"><b>${Number(p.mastered) || 0}</b><span>Total Mastered</span></div>
@@ -157,6 +158,10 @@ views.account = function () {
   const g = document.querySelector(".account-grid");
   const u = window.getUser ? window.getUser() : null;
   if (!g || !u) return;
+    if(window.lbLoadTags)window.lbLoadTags().then(()=>{
+    const h=g.querySelector("h3");
+    if(h&&!h.querySelector(".tag"))h.insertAdjacentHTML("beforeend"," "+tagHtml(u.uid));
+  });
   const f = flags();
   const pool=C.filter(c=>c.kind!=="job"&&c.kind!=="ac"&&(ASK_ZH||c.kind!=="zh"));
   const done = pool.filter(mastered).length;
