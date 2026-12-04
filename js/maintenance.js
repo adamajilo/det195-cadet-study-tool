@@ -1,8 +1,8 @@
 (function () {
   const FILE = "maintenance.json", POLL = 60000;
   const q = new URLSearchParams(location.search);
-  if (q.has("bypass")) sessionStorage.setItem("xt_maint_bypass", "1");
-  const bypass = sessionStorage.getItem("xt_maint_bypass") === "1";
+    if (q.has("bypass")) { q.get("bypass") === "off" ? localStorage.removeItem("xt_maint_bypass") : localStorage.setItem("xt_maint_bypass", "1") }
+  const bypass = localStorage.getItem("xt_maint_bypass") === "1";
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
   let shown = false, timer = null;
 
