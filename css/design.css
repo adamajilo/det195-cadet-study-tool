@@ -37,7 +37,7 @@ main::before{content:"DET 195 // BRIEFING ROOM // " attr(data-route);text-transf
 .brand b{text-transform:uppercase;letter-spacing:.06em}
 .nav a,.nav-drop-btn{font-family:var(--d);text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
 .nav a[aria-current=page]{color:var(--bar-ink);border-bottom-color:var(--bar-ink)}
-.chip-streak{background:transparent;border:1px solid color-mix(in srgb,var(--bar-ink) 40%,transparent)}
+.chip-streak{background:transparent;border:0px solid color-mix(in srgb,var(--bar-ink) 40%,transparent)}
 
 /* headings */
 .h{text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
