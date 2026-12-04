@@ -34,7 +34,7 @@ function dailyStreak() {
 function dailyRecord(t) {
   const d = today(), g = dailyGet();
   if (g[d]) return;
-g[d] = { s: t.res.filter(Boolean).length, n: t.qs.length, r: t.res.map(x => x ? 1 : 0), t: Math.round(t.used || 0) };
+  g[d] = { s: t.res.filter(Boolean).length, n: t.qs.length, r: t.res.map(x => x ? 1 : 0), t: Math.round(t.used || 0) };
   localStorage.setItem(dKey(), JSON.stringify(g));
 }
 const finishBase = finish;
@@ -99,7 +99,7 @@ function decorateHome() {
     startTest(cards, cards.length, dailyGet()[today()] ? "Daily practice" : "Daily challenge");
     if (location.hash !== "#test") location.hash = "test";
   };
-    const sh = $("#xt-daily-share");
+  const sh = $("#xt-daily-share");
   if (sh) sh.onclick = () => shareDaily(res, res.t);
 }
 
@@ -223,40 +223,52 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal()
   const memo = new Map();
   const info = v => { let i = memo.get(v); if (!i) { const n = norm(v); i = { n, g: grams(n), w: n.split(" ").length }; memo.set(v, i) } return i };
   const ratio = (a, b) => 1 - Math.min(1, Math.abs(a - b) / Math.max(a, b, 1));
+  const shapeOf = v => ({ num: /\d/.test(v), acr: /^[A-Z0-9 \/\-]{2,8}$/.test(v) });
   buildQ = function (c, pool, img) {
-    const right = first(c), r = info(right);
-    const seen = new Set([r.n]), cands = [];
+    const right = first(c), r = info(right), rq = info(c.q), rs = shapeOf(right);
+    const seen = new Set([r.n]);
+    const manual = (c.d || []).filter(v => { const n = norm(v); if (!n || seen.has(n)) return false; seen.add(n); return true }).slice(0, 3);
+    const cands = [];
     pool.forEach(x => {
       if (x === c) return;
       const v = first(x), i = info(v);
       if (!i.n || seen.has(i.n)) return;
       seen.add(i.n);
-      const s = 0.4 * dice(r.g, i.g) + 0.25 * ratio(r.n.length, i.n.length) + 0.1 * ratio(r.w, i.w) + (x.g === c.g ? 0.25 : 0) + (x.w === c.w ? 0.1 : 0) + Math.random() * 0.15;
+      const xs = shapeOf(v), xq = info(x.q);
+      let s = 0.35 * dice(rq.g, xq.g)                 // answers to similar questions
+        + 0.2 * dice(r.g, i.g)                    // similar-looking answers
+        + 0.15 * ratio(r.n.length, i.n.length)
+        + 0.05 * ratio(r.w, i.w)
+        + (x.g === c.g ? 0.2 : 0) + (x.w === c.w ? 0.05 : 0)
+        + Math.random() * 0.1;
+      if (xs.num !== rs.num) s -= 0.3;                // number vs text is a giveaway
+      if (xs.acr !== rs.acr) s -= 0.2;                // acronym vs phrase is a giveaway
       cands.push([s, v]);
     });
     cands.sort((a, b) => b[0] - a[0]);
-    const opts = [right, ...shuffle(cands.slice(0, 5)).slice(0, 3).map(x => x[1])];
+    const need = 3 - manual.length;
+    const opts = [right, ...manual, ...shuffle(cands.slice(0, 6)).slice(0, need).map(x => x[1])];
     return { c, img: !!img && photos(c).length > 0, right, opts: shuffle(opts) };
   };
 })();
 
-const SIGN_IN_REQUIRED=false;
+const SIGN_IN_REQUIRED = false;
 
-function syncSignInPrompt(){
-  const existing=document.getElementById("xt-signin");
-  const user=window.getUser?window.getUser():null;
-  const skipped=sessionStorage.getItem("xt_skip_signin")==="1";
-  const wanted=window.authInitialized&&!user&&location.hash!=="#live"&&(SIGN_IN_REQUIRED||!skipped);
-  if(!wanted){if(existing)existing.remove();return}
-  if(existing)return;
-  const m=document.createElement("div");
-  m.className="modal";m.id="xt-signin";
-  m.innerHTML=`<div class="modal-card" role="dialog" aria-label="Sign in"><h3>Sign in to save your progress</h3><p class="sub" style="margin:0 0 14px">Your streak, XP and mastered cards follow you to any device when you sign in with Google. Studying signed out keeps progress on this device only.</p><div class="acts"><button class="btn go" id="xt-signin-go">Sign in with Google</button>${SIGN_IN_REQUIRED?"":'<button class="btn" id="xt-signin-skip">Not now</button>'}</div></div>`;
+function syncSignInPrompt() {
+  const existing = document.getElementById("xt-signin");
+  const user = window.getUser ? window.getUser() : null;
+  const skipped = sessionStorage.getItem("xt_skip_signin") === "1";
+  const wanted = window.authInitialized && !user && location.hash !== "#live" && (SIGN_IN_REQUIRED || !skipped);
+  if (!wanted) { if (existing) existing.remove(); return }
+  if (existing) return;
+  const m = document.createElement("div");
+  m.className = "modal"; m.id = "xt-signin";
+  m.innerHTML = `<div class="modal-card" role="dialog" aria-label="Sign in"><h3>Sign in to save your progress</h3><p class="sub" style="margin:0 0 14px">Your streak, XP and mastered cards follow you to any device when you sign in with Google. Studying signed out keeps progress on this device only.</p><div class="acts"><button class="btn go" id="xt-signin-go">Sign in with Google</button>${SIGN_IN_REQUIRED ? "" : '<button class="btn" id="xt-signin-skip">Not now</button>'}</div></div>`;
   document.body.appendChild(m);
-  $("#xt-signin-go").onclick=()=>{const b=document.getElementById("si");if(b)b.click()};
-  const s=document.getElementById("xt-signin-skip");
-  if(s)s.onclick=()=>{sessionStorage.setItem("xt_skip_signin","1");m.remove()};
+  $("#xt-signin-go").onclick = () => { const b = document.getElementById("si"); if (b) b.click() };
+  const s = document.getElementById("xt-signin-skip");
+  if (s) s.onclick = () => { sessionStorage.setItem("xt_skip_signin", "1"); m.remove() };
 }
-window.addEventListener("auth-state-changed",syncSignInPrompt);
-window.addEventListener("hashchange",syncSignInPrompt);
+window.addEventListener("auth-state-changed", syncSignInPrompt);
+window.addEventListener("hashchange", syncSignInPrompt);
 syncSignInPrompt();
