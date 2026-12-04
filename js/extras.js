@@ -101,18 +101,34 @@ function decorateHome() {
   };
 }
 
+const DAILY_START = "2026-12-01";   // set this to the date of challenge #1
+
+function dailyShareText(g, ms) {
+  const num = daysBetween(DAILY_START, today()) + 1;
+  const st = dailyStreak();
+  const rows = [];
+  for (let i = 0; i < g.r.length; i += 10) rows.push(g.r.slice(i, i + 10).map(x => x ? "🟩" : "🟥").join(""));
+  return `Det 195 Daily Challenge #${num}\n${g.s}/${g.n}${g.s === g.n ? " 🏅" : ""}${st >= 2 ? " 🔥 " + st + "-day streak" : ""}${ms != null ? " ⏱ " + mmss(ms) : ""}\n${rows.join("\n")}\ndet195-cadet-study-tool.site`;
+}
+
+async function shareDaily(g, ms) {
+  const text = dailyShareText(g, ms);
+  if (navigator.share) {
+    try { await navigator.share({ text }); return }
+    catch (e) { if (e && e.name === "AbortError") return }
+  }
+  try { await navigator.clipboard.writeText(text); toast("Copied. Paste it anywhere.") }
+  catch (e) { toast("Could not copy") }
+}
+
 function decorateTest() {
   if (!T || !T.done || T.label !== "Daily challenge" || document.getElementById("xt-share")) return;
   const done = document.querySelector(".done");
   if (!done) return;
   const g = dailyGet()[today()];
   if (!g) return;
-  const text = "Det 195 Briefing Room daily " + fmt(today()) + " " + g.s + "/" + g.n + "\n" + g.r.map(x => x ? "🟩" : "🟥").join("");
-  done.insertAdjacentHTML("beforeend", '<div class="acts" style="margin-top:14px"><button class="btn go" id="xt-share">Copy share text</button></div>');
-  $("#xt-share").onclick = () => {
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast("Copied"), () => toast("Could not copy"));
-    else toast("Could not copy");
-  };
+  done.insertAdjacentHTML("beforeend", '<div class="acts" style="margin-top:14px"><button class="btn go" id="xt-share">Share result</button></div>');
+  $("#xt-share").onclick = () => shareDaily(g, T && T.used);
 }
 
 async function adminView() {
