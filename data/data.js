@@ -1,17 +1,21 @@
 const SCHED = [
-  { w: 1, d: "2026-10-01", t: "Test 1", f: "Det Leadership, POC Ranks, Basic Responses" },
-  { w: 2, d: "2026-10-08", t: "Test 2", f: "Enlisted/Officer Ranks" },
-  { w: 3, d: "2026-10-15", t: "Test 3", f: "Honor Code, Core Values, Missions, Phonetic Alphabet" },
-  { w: 4, d: "2026-10-22", t: "Test 4", f: "Air Force & Space Force Songs, US Adversaries" },
-  { w: 5, d: "2026-10-29", t: "MIDTERM", f: "Cumulative review of Weeks 1–4", big: 1 },
-  { w: 6, d: "2026-11-05", t: "Test 6", f: "Counseling Levels, National Chain of Command" },
-  { w: 7, d: "2026-11-12", t: "Test 7", f: "Foundational Competencies, Key AFIs, Code of Conduct (Art. I–III)" },
-  { w: 8, d: "2026-11-19", t: "Test 8", f: "Airman's Creed" },
-  { w: 0, d: "2026-11-26", t: "NO LLAB", f: "Thanksgiving Break" },
-  { w: 9, d: "2026-12-03", t: "FINAL", f: "Comprehensive, all material Weeks 1–8", big: 1 }
+  { w: 1, d: "2027-01-14", t: "Test 1", f: "Topics to be announced" },
+  { w: 2, d: "2027-01-21", t: "Test 2", f: "Topics to be announced" },
+  { w: 3, d: "2027-01-28", t: "Test 3", f: "Topics to be announced" },
+  { w: 4, d: "2027-02-04", t: "Test 4", f: "Topics to be announced" },
+  { w: 5, d: "2027-02-11", t: "Test 5", f: "Topics to be announced", scope: [5] },
+  { w: 6, d: "2027-02-18", t: "Test 6", f: "Topics to be announced" },
+  { w: 7, d: "2027-02-25", t: "Test 7", f: "Topics to be announced" },
+  { w: 8, d: "2027-03-04", t: "MIDTERM", f: "Cumulative review of Weeks 1–7", big: 1, scope: [1, 2, 3, 4, 5, 6, 7] },
+  { w: 0, d: "2027-03-11", t: "NO LLAB", f: "Spring Break" },
+  { w: 9, d: "2027-04-01", t: "Test 9", f: "Topics to be announced", scope: [9] },
+  { w: 10, d: "2027-04-08", t: "Test 10", f: "Topics to be announced" },
+  { w: 11, d: "2027-04-15", t: "Test 11", f: "Topics to be announced" },
+  { w: 12, d: "2027-04-22", t: "Test 12", f: "Topics to be announced" },
+  { w: 13, d: "2027-04-29", t: "FINAL", f: "Comprehensive, all material", big: 1, scope: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12] }
 ];
 
-const WEEKS = [1, 2, 3, 4, 6, 7, 8];
+const WEEKS = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12];
 const PHONETIC = "Alpha Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliet Kilo Lima Mike November Oscar Papa Quebec Romeo Sierra Tango Uniform Victor Whiskey X-Ray Yankee Zulu".split(" ");
 
 const C = [];
