@@ -58,7 +58,7 @@ applyTheme();
 function checkGold() {
   const f = flags();
   if (f.gold) return;
-  const pool = C.filter(c => c.kind !== "job" && c.kind !== "ac");
+  const pool=C.filter(c=>c.kind!=="job"&&c.kind!=="ac"&&(ASK_ZH||c.kind!=="zh"));
   if (pool.length && pool.every(mastered)) {
     f.gold = true; setFlags(f);
     cfg.gold = true; saveCfg(); applyTheme();
@@ -158,7 +158,7 @@ views.account = function () {
   const u = window.getUser ? window.getUser() : null;
   if (!g || !u) return;
   const f = flags();
-  const pool = C.filter(c => c.kind !== "job" && c.kind !== "ac");
+  const pool=C.filter(c=>c.kind!=="job"&&c.kind!=="ac"&&(ASK_ZH||c.kind!=="zh"));
   const done = pool.filter(mastered).length;
   g.insertAdjacentHTML("beforeend", `
     <div class="qcard" style="margin:0;text-align:left;align-items:stretch;">

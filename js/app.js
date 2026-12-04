@@ -52,6 +52,7 @@ const cfg = Object.assign({ zh: true, ac: false, rev: false }, store.get("wk2_cf
 const srs = store.get("wk2_srs", {});
 const days = store.get("wk2_days", []);
 const INTERVAL = [0, 0, 1, 3, 7, 14];
+const ASK_ZH=false;
 
 
 window.activateAccountStorage = uid => {
@@ -96,7 +97,7 @@ if (initialTotalXp === null || !Number.isFinite(Number(initialTotalXp))) {
 
 window.getTotalXp = () => Math.max(0, Number(store.get("wk2_total_xp", 0)) || 0);
 
-const baseVis = c => (cfg.zh || c.kind !== "zh") && (cfg.jobs || c.kind !== "job") && (cfg.ac || (c.kind !== "ac" && c.g !== "Aircraft"));
+const baseVis = c => (ASK_ZH&&cfg.zh||c.kind!=="zh") && (cfg.jobs || c.kind !== "job") && (cfg.ac || (c.kind !== "ac" && c.g !== "Aircraft"));
 const visible = c => baseVis(c) && (cfg.term === "All" || termOf(c) === cfg.term || c.kind === "job");
 const weeksIn = tm => [...new Set(C.filter(c => termOf(c) === tm && c.kind !== "job").map(c => c.w))].sort((a, b) => a - b);
 const weeksFor = t => t.scope || (t.w === 5 ? [1, 2, 3, 4] : t.w === 9 ? weeksIn(termOf(t)) : [t.w]);
@@ -259,9 +260,9 @@ function drill() {
     <button class="opt" data-s="all"><b>Everything</b><span>${all.length} cards, new ones mixed in</span></button>
     <button class="opt" data-s="rec"><b>Photo recognition</b><span>${all.filter(c => photos(c).length).length} cards with photos</span></button>
   </div>
-  <div class="row"><button class="tg" id="rev" aria-pressed="${cfg.rev}">Answer first</button><button class="tg" id="zh" aria-pressed="${cfg.zh}">Chinese phrases</button><button class="tg" id="ac" aria-pressed="${cfg.ac}">Aircraft (FTP only)</button><button class="tg" id="jobs" aria-pressed="${cfg.jobs}">Career codes</button><button class="tg" id="rall">Reset all progress</button></div>`;
+  <div class="row"><button class="tg" id="rev" aria-pressed="${cfg.rev}">Answer first</button>${ASK_ZH?<button class="tg" id="zh" aria-pressed="${cfg.zh}">Chinese phrases</button>:""}<button class="tg" id="ac" aria-pressed="${cfg.ac}">Aircraft (FTP only)</button><button class="tg" id="jobs" aria-pressed="${cfg.jobs}">Career codes</button><button class="tg" id="rall">Reset all progress</button></div>`;
   document.querySelectorAll(".opt").forEach(b => b.onclick = () => { const s = b.dataset.s; if (s === "rec") { const ph = all.filter(c => photos(c).length); if (!ph.length) return; D = null; RC = { qs: shuffle(ph).slice(0, 20).map(c => buildQ(c, all, true)), i: 0, hit: 0, pick: null }; render(); return } startDrill(s === "test" ? sc : s === "due" ? all.filter(c => box(c) > 0) : s === "weak" ? all.filter(c => box(c) === 1) : all, s === "due") });
-  ["rev", "zh", "ac", "jobs"].forEach(k => $("#" + k).onclick = () => { cfg[k] = !cfg[k]; saveCfg(); render() });
+  ["rev",...(ASK_ZH?["zh"]:[]),"ac","jobs"].forEach(k => $("#" + k).onclick = () => { cfg[k] = !cfg[k]; saveCfg(); render() });
   $("#rall").onclick = () => { if (confirm("Reset all card progress?")) { Object.keys(srs).forEach(k => { srs[k] = Object.assign({}, srs[k], { b: 0, d: today(), t: Date.now() }) }); saveSrs(); render() } };
 }
 

@@ -15,7 +15,7 @@ const WEEKS = [1, 2, 3, 4, 6, 7, 8];
 const PHONETIC = "Alpha Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliet Kilo Lima Mike November Oscar Papa Quebec Romeo Sierra Tango Uniform Victor Whiskey X-Ray Yankee Zulu".split(" ");
 
 const C = [];
-let TERM = "Fall";
+let TERM = "Spring";
 const TERM_LABEL = { Fall: "Fall 2026", Spring: "Spring 2027" };
 
 const add = (w, g, list, kind) =>
@@ -27,12 +27,12 @@ add(1, "Det 195 Leadership", [
   ["Operations Flight Commander", "Captain Jacob Barnhorst"],
   ["Personnel NCOIC", "Tech Sergeant Mikhail Gordon"],
   ["Administration NCOIC", "Staff Sergeant Alexandria Burton"],
-  ["Cadet Wing Commander (CW/CC)", "Cadet Colonel Firas Hashmi"],
-  ["Cadet Wing Vice Commander (CW/CV)", "Cadet Colonel Kayla Newton"],
-  ["A1 Commander / Director of Mission Support (DMS)", "Cadet Lieutenant Colonel Jeremiah So"],
-  ["A3 Commander / Director of Operations (DO)", "Cadet Lieutenant Colonel Carlos Garcia"],
-  ["A5 Commander / Director of Training Readiness (DTR)", "Cadet Lieutenant Colonel Brent Grafmuller"],
-  ["Cadet Wing Executive Officer (CW/XO)", "Cadet Lieutenant Colonel Mira"]
+  ["Cadet Wing Commander (CW/CC)", "Cadet Colonel Rishabh Purayil"],
+  ["Cadet Wing Vice Commander (CW/CV)", "Cadet Colonel Carlos Garcia"],
+  ["A1 Commander / Director of Mission Support (DMS)", "Cadet Lieutenant "],
+  ["A3 Commander / Director of Operations (DO)", "Cadet Lieutenant Colonel "],
+  ["A5 Commander / Director of Training Readiness (DTR)", "Cadet Lieutenant Colonel Iain Pontious"],
+  ["Cadet Wing Executive Officer (CW/XO)", "Cadet Lieutenant Kaia Woolfe"]
 ]);
 
 add(1, "POC Ranks", [

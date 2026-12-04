@@ -1452,3 +1452,5 @@ tr:last-child td {
         scroll-behavior: auto;
     }
 }
+
+#acct #si{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}

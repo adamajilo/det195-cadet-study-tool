@@ -221,3 +221,24 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal()
     return { c, img: !!img && photos(c).length > 0, right, opts: shuffle(opts) };
   };
 })();
+
+const SIGN_IN_REQUIRED=false;
+
+function syncSignInPrompt(){
+  const existing=document.getElementById("xt-signin");
+  const user=window.getUser?window.getUser():null;
+  const skipped=sessionStorage.getItem("xt_skip_signin")==="1";
+  const wanted=window.authInitialized&&!user&&location.hash!=="#live"&&(SIGN_IN_REQUIRED||!skipped);
+  if(!wanted){if(existing)existing.remove();return}
+  if(existing)return;
+  const m=document.createElement("div");
+  m.className="modal";m.id="xt-signin";
+  m.innerHTML=`<div class="modal-card" role="dialog" aria-label="Sign in"><h3>Sign in to save your progress</h3><p class="sub" style="margin:0 0 14px">Your streak, XP and mastered cards follow you to any device when you sign in with Google. Studying signed out keeps progress on this device only.</p><div class="acts"><button class="btn go" id="xt-signin-go">Sign in with Google</button>${SIGN_IN_REQUIRED?"":'<button class="btn" id="xt-signin-skip">Not now</button>'}</div></div>`;
+  document.body.appendChild(m);
+  $("#xt-signin-go").onclick=()=>{const b=document.getElementById("si");if(b)b.click()};
+  const s=document.getElementById("xt-signin-skip");
+  if(s)s.onclick=()=>{sessionStorage.setItem("xt_skip_signin","1");m.remove()};
+}
+window.addEventListener("auth-state-changed",syncSignInPrompt);
+window.addEventListener("hashchange",syncSignInPrompt);
+syncSignInPrompt();
