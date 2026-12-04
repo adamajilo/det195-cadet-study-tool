@@ -34,7 +34,7 @@ function dailyStreak() {
 function dailyRecord(t) {
   const d = today(), g = dailyGet();
   if (g[d]) return;
-  g[d] = { s: t.res.filter(Boolean).length, n: t.qs.length, r: t.res.map(x => x ? 1 : 0) };
+g[d] = { s: t.res.filter(Boolean).length, n: t.qs.length, r: t.res.map(x => x ? 1 : 0), t: Math.round(t.used || 0) };
   localStorage.setItem(dKey(), JSON.stringify(g));
 }
 const finishBase = finish;
@@ -92,13 +92,15 @@ function decorateHome() {
   const hero = document.querySelector(".hero");
   if (!hero || document.getElementById("xt-daily")) return;
   const res = dailyGet()[today()];
-  hero.insertAdjacentHTML("afterend", `<section class="daily" id="xt-daily"><div><p class="kick">DAILY CHALLENGE</p><b>${res ? res.s + "/" + res.n + " today" : "10 questions, the same for everyone"}</b><small>${dailyStreak()} day daily streak</small></div><button class="btn ${res ? "" : "go"}" id="xt-daily-go">${res ? "Practice again" : "Start"}</button></section>`);
+  hero.insertAdjacentHTML("afterend", `<section class="daily" id="xt-daily"><div><p class="kick">DAILY CHALLENGE</p><b>${res ? res.s + "/" + res.n + " today" : "10 questions, the same for everyone"}</b><small>${dailyStreak()} day daily streak</small></div><div class="acts">${res ? '<button class="btn go" id="xt-daily-share">Share</button>' : ""}<button class="btn ${res ? "" : "go"}" id="xt-daily-go">${res ? "Practice again" : "Start"}</button></div></section>`);
   $("#xt-daily-go").onclick = () => {
     const cards = dailyCards(today());
     if (cards.length < 4) { toast("Not enough cards yet"); return }
     startTest(cards, cards.length, dailyGet()[today()] ? "Daily practice" : "Daily challenge");
     if (location.hash !== "#test") location.hash = "test";
   };
+    const sh = $("#xt-daily-share");
+  if (sh) sh.onclick = () => shareDaily(res, res.t);
 }
 
 const DAILY_START = "2026-12-01";   // set this to the date of challenge #1
