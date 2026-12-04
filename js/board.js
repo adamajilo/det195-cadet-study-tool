@@ -5,6 +5,7 @@ const rankEntries=a=>a.slice().sort((x,y)=>(y.xp||0)-(x.xp||0)||(x.xpAt||0)-(y.x
 
 const rankBoard=a=>a.slice().sort((x,y)=>(y.xpWeekly||0)-(x.xpWeekly||0)||(x.xpAt||0)-(y.xpAt||0));
 const initialOf=n=>((n||"").trim()[0]||"?").toUpperCase();
+const rkIcon=n=>{const r=rankFor(Number(n)||0);return r?rankIcon(r):""};
 
 const leadAt=(es,date)=>{
   let best=null;
@@ -131,11 +132,11 @@ views.leaderboard=async function(){
   const avatar=it=>it.photo?`<img src="${esc(it.photo)}" class="pd-av" alt="">`:`<span class="pd-av pd-init">${esc(initialOf(it.name))}</span>`;
   const slot=(i)=>{
     const it=data[i],k=MEDALS[i];
-    if(!it)return`<div class="pd-slot pd-${k} pd-empty"><span class="pd-av pd-init">?</span><span class="pd-name">Open spot</span></div>`;
+    if(!it)return`<div class="pd-slot pd-${k} pd-empty"><span class="pd-av pd-init">?</span><span class="pd-name">${rkIcon(it.streak)} ${esc(it.name)}</span></div>`;
     return`<button class="pd-slot pd-${k}${it.id===myId?" me":""}" data-profile="${esc(it.id)}">${i===0?CROWN:""}${avatar(it)}${trophy(k,i===0?26:22)}<span class="pd-name">${esc(it.name)}</span><span class="pd-xp">${it.xpWeekly} XP</span><span class="pd-meta">${it.mastered} cards · ${it.streak} days</span></button>`;
   };
   const podium=`<div class="pd">${slot(1)}${slot(0)}${slot(2)}</div>`;
-  const rows=data.slice(3).map((item,i)=>`<tr class="${item.id===myId?"me":""}"><td><b>#${i+4}</b></td><td><button class="lb-profile-btn" data-profile="${esc(item.id)}">${item.photo?`<img src="${esc(item.photo)}" class="lb-avatar" alt="">`:`<span class="lb-avatar pd-init">${esc(initialOf(item.name))}</span>`}<span>${esc(item.name)}</span></button></td><td><b>${item.xpWeekly}</b> XP</td><td><b>${item.mastered}</b> cards</td><td><b>${item.streak}</b> days</td></tr>`).join("");
+  const rows=data.slice(3).map((item,i)=>`<tr class="${item.id===myId?"me":""}"><td><b>#${i+4}</b></td><td><button class="lb-profile-btn" data-profile="${esc(item.id)}">${item.photo?`<img src="${esc(item.photo)}" class="lb-avatar" alt="">`:`<span class="lb-avatar pd-init">${esc(initialOf(item.name))}</span>`}${rkIcon(item.streak)}<span>${esc(item.name)}</span></button></td><td><b>${item.xpWeekly}</b> XP</td><td><b>${item.mastered}</b> cards</td><td><b>${item.streak}</b> days</td></tr>`).join("");
   const list=rows?`<div class="tw"><table id="lb-table"><thead><tr><th>RANK</th><th>CADET</th><th>WEEKLY XP</th><th>MASTERED</th><th>STREAK</th></tr></thead><tbody>${rows}</tbody></table></div>`:"";
   app.innerHTML=head+timer+podium+list;
   bind();
@@ -154,10 +155,11 @@ window.viewCadetProfile=async userId=>{
   const h=await lbHistory(false);
   if(window.lbLoadTags)await window.lbLoadTags();
   const t=trophyCounts(h,userId);
+  const rkp=rankFor(Number(p.streak)||0);
   app.innerHTML=`<h2 class="h">Cadet Profile</h2><p class="sub">Public cadet profile and study standing.</p>
   <div class="qcard cadet-profile">
     ${p.photoURL?`<img src="${esc(p.photoURL)}" class="profile-photo" alt="">`:""}
-    <h3>${esc(p.displayName||"Cadet")} ${tagHtml(userId)}</h3>
+    <h3>${rkp?rankIcon(rkp)+" ":""}${esc(p.displayName||"Cadet")} ${tagHtml(userId)}</h3>${rkp?`<p class="rank-line">${esc(rkp[1])}</p>`:""}
     <div class="profile-stats">
       <div class="stat"><b>${Number(p.streak)||0}</b><span>Day Streak</span></div>
       <div class="stat"><b>${Number(p.mastered)||0}</b><span>Total Mastered</span></div>

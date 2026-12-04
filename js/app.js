@@ -197,11 +197,11 @@ function home() {
     const cs = all.filter(c => gk(c) === g);
     const bx = [0, 1, 2, 3, 4, 5].map(n => cs.filter(c => box(c) === n).length);
     const done = cs.length > 0 && bx[4] + bx[5] === cs.length;
-    return `<button class="tile${done ? " cleared" : ""}" data-g="${esc(g)}">${done ? '<em class="stamp">Cleared</em>' : ""}<b>${esc(cs[0].g)}</b><span>${cfg.term === "All" && terms().length > 1 && cs[0].kind !== "job" ? termLabel(termOf(cs[0])) + ", " : ""}${cs[0].w ? "Week " + cs[0].w + ", " : "Reference, "}${cs.length} cards, ${bx[4] + bx[5]} mastered</span><i class="seg">${bx.map((n, i) => `<u class="b${i}" style="flex:${n}"></u>`).join("")}</i></button>`;
+    return `<button class="tile${done ? " cleared" : ""}" data-g="${esc(g)}">${done ? '<em class="stamp">Cleared</em>' : ""}<b>${esc(cs[0].g)}</b><span>${cfg.term === "All" && terms().length > 1 && cs[0].kind !== "job" ? termLabel(termOf(cs[0])) + ", " : ""}${cs[0].w ? "Week " + cs[0].w + ", " : "Reference, "}${bx[4] + bx[5]} of ${cs.length} cleared</span><i class="seg">${bx.map((n, i) => `<u class="b${i}" style="flex:${n}"></u>`).join("")}</i></button>`;
   }).join("");
   $("#app").innerHTML = `
-  <section class="hero"><div><p class="kick">UP NEXT</p><h2>${esc(t.t)}</h2><p>${left === 0 ? "Today" : left + (left === 1 ? " day" : " days")} away, ${fmt(t.d)}. ${esc(t.f)}</p></div><button class="btn go" id="goTest">Study this test</button></section>
-  <div class="stats"><div class="stat"><b>${all.filter(mastered).length}<small>/${all.length}</small></b><span>Mastered</span></div><div class="stat"><b>${streak()}</b><span>Day streak</span></div><div class="stat"><b>${due}</b><span>Due for review</span></div></div>
+  <section class="hero"><div><p class="kick">NEXT EVALUATION</p><h2>${esc(t.t)}</h2><p>${left === 0 ? "Today" : left + (left === 1 ? " day" : " days")} away, ${fmt(t.d)}. ${esc(t.f)}</p></div><button class="btn go" id="goTest">Begin prep</button></section>
+  <div class="stats"><div class="stat"><b>${all.filter(mastered).length}<small>/${all.length}</small></b><span>Cleared</span></div><div class="stat"><b>${streak()}</b><span>Streak</span></div><div class="stat"><b>${due}</b><span>Due now</span></div></div>
   <h2 class="h">Topics</h2><p class="sub">Tap a topic to drill it. The bar shows how far each card has climbed, from new on the left to mastered on the right.</p>
   <div class="tiles">${tiles}</div>`;
   $("#goTest").onclick = () => startDrill(sc);
@@ -251,7 +251,7 @@ function drill() {
     const [f, b] = cfg.rev ? [A, P] : [P, A];
     app.innerHTML = `<div class="prog"><i style="width:${D.i / D.q.length * 100}%"></i></div>
     <div class="flip ${D.on ? "on" : ""}" id="flip"><div class="face front"><div class="tag"><span>${c.w ? "Week " + c.w + ", " : ""}${esc(c.g)}</span><span>${box(c) ? "Box " + box(c) : "New"}</span></div>${f}</div><div class="face back"><div class="tag"><span>${c.w ? "Week " + c.w + ", " : ""}${esc(c.g)}</span><span>${box(c) ? "Box " + box(c) : "New"}</span></div>${b}</div></div>
-    <div class="acts">${D.on ? '<button class="btn miss" id="miss">Missed it</button><button class="btn hit" id="hit">Got it</button>' : '<button class="btn go" id="show">Show answer</button>'}</div>
+    <div class="acts">${D.on ? '<button class="btn miss" id="miss">Negative</button><button class="btn hit" id="hit">Roger</button>' : '<button class="btn go" id="show">Reveal</button>'}</div>
     <div class="row"><button class="tg" id="quit">End session</button></div>`;
         const next = () => { D.i++; D.on = false; D.t0 = Date.now(); render() };
     $("#flip").onclick = () => { D.on = !D.on; render() };
@@ -266,7 +266,7 @@ function drill() {
   <div class="opts">
     <button class="opt" data-s="test"><b>${esc(t.t)} set</b><span>${sc.length} cards, ${n(sc)} due</span></button>
     <button class="opt" data-s="due"><b>Due for review</b><span>${n(all)} cards across every topic</span></button>
-    <button class="opt" data-s="weak"><b>Weak spots</b><span>${all.filter(c => box(c) === 1).length} cards you keep missing</span></button>
+    <button class="opt" data-s="weak"><b>Weak points</b><span>${all.filter(c => box(c) === 1).length} cards you keep missing</span></button>
     <button class="opt" data-s="all"><b>Everything</b><span>${all.length} cards, new ones mixed in</span></button>
     <button class="opt" data-s="rec"><b>Photo recognition</b><span>${all.filter(c => photos(c).length).length} cards with photos</span></button>
   </div>
@@ -878,6 +878,7 @@ const views = { home, drill, test, recite, plan, jobs: jobsView, account: accoun
 
 function render() {
   const r = views[location.hash.slice(1)] ? location.hash.slice(1) : "home";
+  const mn = document.querySelector("main"); if (mn) mn.dataset.route = r;
 
   document.querySelectorAll("#nav a, .nav-drop-content a").forEach(a => {
     if (a.getAttribute("data-r") === r) a.setAttribute("aria-current", "page");
