@@ -1,5 +1,5 @@
-const CACHE="briefing-room-v2.1.2";
-const CORE=["./","index.html","css/style.css","js/app.js","data/data.js","data/songs.js","js/sync.js","js/board.js","js/board-sync.js","js/live.js","js/live-sync.js","js/extras.js","js/extras-sync.js","js/firebase-config.js","js/maintenance.js","maintenance.json","manifest.webmanifest","icon-192.png","data/afsc.txt"];
+const CACHE="briefing-room-v2.1.3";
+const CORE=["./","index.html","css/style.css","js/app.js","data/data.js","data/songs.js","js/sync.js","js/board.js","js/board-sync.js","js/live.js","js/live-sync.js","js/extras.js","js/extras-sync.js","js/firebase-config.js","js/maintenance.js","manifest.webmanifest","icon-192.png","data/afsc.txt"];
 
 self.addEventListener("install",e=>{
   e.waitUntil(
@@ -22,6 +22,7 @@ self.addEventListener("fetch",e=>{
   if(r.method!=="GET")return;
   if(r.headers.has("range")||r.url.endsWith(".mp3"))return;
   if(new URL(r.url).origin!==location.origin)return;
+  if(new URL(r.url).pathname.endsWith("maintenance.json"))return;
   e.respondWith(
     fetch(r)
       .then(res=>{
