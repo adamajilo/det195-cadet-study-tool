@@ -1,5 +1,5 @@
 {
-  "on": true,
+  "on": false,
   "mode": "block",
   "message": "Winter break maintenance for Spring 2027. Your progress is safe.",
   "until": "2027-01-01T18:00"
