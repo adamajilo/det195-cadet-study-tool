@@ -103,7 +103,7 @@ function decorateHome() {
   if (sh) sh.onclick = () => shareDaily(res, res.t);
 }
 
-const DAILY_START = "2026-12-01";   // set this to the date of challenge #1
+const DAILY_START = "2026-11-30";   //date of challenge #1
 
 function dailyShareText(g, ms) {
   const num = daysBetween(DAILY_START, today()) + 1;
