@@ -751,7 +751,7 @@ window.viewCadetProfile = async userId => {
   $("#back-leaderboard").onclick = () => leaderboardView();
 };
 
-const RANKS = [[45, "Apex", [2, 2, 2, 2]], [30, "High Altitude", [2, 2, 2]], [21, "Cruise", [3, 1.4, 3]], [14, "Climb", [2.4, 2.4]], [7, "Takeoff", [1.4, 3]], [3, "Taxi", [3]]];
+const RANKS = [[45, "Apex", 6], [30, "High Altitude", 5], [21, "Cruise", 4], [14, "Climb", 3], [7, "Takeoff", 2], [3, "Taxi", 1]];
 const rankFor = n => RANKS.find(r => n >= r[0]);
 const nextRank = r => RANKS[RANKS.indexOf(r) - 1];
 function rankIcon(r) {
