@@ -130,10 +130,10 @@ views.leaderboard=async function(){
   if(!data.length){$("#lb-loading").textContent="No one is on the board this week yet. Turn on the leaderboard in Account and complete a review to join.";return}
   const myId=user&&user.uid;
   const avatar=it=>it.photo?`<img src="${esc(it.photo)}" class="pd-av" alt="">`:`<span class="pd-av pd-init">${esc(initialOf(it.name))}</span>`;
-  const slot=(i)=>{
+    const slot=(i)=>{
     const it=data[i],k=MEDALS[i];
-    if(!it)return`<div class="pd-slot pd-${k} pd-empty"><span class="pd-av pd-init">?</span><span class="pd-name">${rkIcon(it.streak)} ${esc(it.name)}</span></div>`;
-    return`<button class="pd-slot pd-${k}${it.id===myId?" me":""}" data-profile="${esc(it.id)}">${i===0?CROWN:""}${avatar(it)}${trophy(k,i===0?26:22)}<span class="pd-name">${esc(it.name)}</span><span class="pd-xp">${it.xpWeekly} XP</span><span class="pd-meta">${it.mastered} cards · ${it.streak} days</span></button>`;
+    if(!it)return`<div class="pd-slot pd-${k} pd-empty"><span class="pd-av pd-init">?</span><span class="pd-name">Open spot</span></div>`;
+    return`<button class="pd-slot pd-${k}${it.id===myId?" me":""}" data-profile="${esc(it.id)}">${i===0?CROWN:""}${avatar(it)}${trophy(k,i===0?26:22)}<span class="pd-name">${rkIcon(it.streak)} ${esc(it.name)}</span><span class="pd-xp">${it.xpWeekly} XP</span><span class="pd-meta">${it.mastered} cards · ${it.streak} days</span></button>`;
   };
   const podium=`<div class="pd">${slot(1)}${slot(0)}${slot(2)}</div>`;
   const rows=data.slice(3).map((item,i)=>`<tr class="${item.id===myId?"me":""}"><td><b>#${i+4}</b></td><td><button class="lb-profile-btn" data-profile="${esc(item.id)}">${item.photo?`<img src="${esc(item.photo)}" class="lb-avatar" alt="">`:`<span class="lb-avatar pd-init">${esc(initialOf(item.name))}</span>`}${rkIcon(item.streak)}<span>${esc(item.name)}</span></button></td><td><b>${item.xpWeekly}</b> XP</td><td><b>${item.mastered}</b> cards</td><td><b>${item.streak}</b> days</td></tr>`).join("");
