@@ -48,6 +48,7 @@
     let busy = false;
     let again = false;
 
+    
     const localDate = d =>
       d.getFullYear() + "-" +
       String(d.getMonth() + 1).padStart(2, "0") + "-" +
@@ -62,6 +63,7 @@
 
     window.getCurrentWeekId = getCurrentWeekId;
 
+   
     const parseStored = (value, fallback) => {
       if (value == null || value === "") return fallback;
 
@@ -120,9 +122,6 @@
         weeklyXp: savedXp.weekId === weekId
           ? Math.max(0, Number(savedXp.xp) || 0)
           : 0,
-        weeklyXpAt: savedXp.weekId === weekId
-          ? Math.max(0, Number(savedXp.xpAt) || 0)
-          : 0,
         totalXp: Math.max(
           0,
           Number(store.get("wk2_total_xp", 0)) || 0
@@ -163,6 +162,7 @@
       }
     };
 
+  
     const pushPrivateProgress = async () => {
       if (!user) return;
 
@@ -178,6 +178,7 @@
       }, { merge: true });
     };
 
+  
     const pushPublicProfile = async () => {
       if (!user) return;
       if (window.isListed && !window.isListed()) return;
@@ -192,13 +193,13 @@
         weekly: {
           weekId: metrics.weekId,
           xp: metrics.weeklyXp,
-          xpAt: metrics.weeklyXpAt,
           ...(window.flightFields ? window.flightFields() : {}),
         },
         updated: Date.now()
       }, { merge: true });
     };
 
+    
     const mergeWeeklyXp = cloudXp => {
       if (!cloudXp || !cloudXp.weekId) return;
 
@@ -215,39 +216,21 @@
         ? Math.max(0, Number(localXp.xp) || 0)
         : 0;
 
-      const localAt = localXp.weekId === currentWeek
-        ? Math.max(0, Number(localXp.xpAt) || 0)
-        : 0;
-
       const cloudValue = Math.max(0, Number(cloudXp.xp) || 0);
-      const cloudAt = Math.max(0, Number(cloudXp.xpAt) || 0);
       const merged = Math.max(localValue, cloudValue);
-
-      // Keep the timestamp belonging to the higher XP total.
-      // If totals tie, keep the earliest known time that total was reached.
-      let mergedAt = localAt;
-
-      if (cloudValue > localValue) {
-        mergedAt = cloudAt;
-      } else if (cloudValue === localValue && cloudAt > 0) {
-        mergedAt = localAt > 0
-          ? Math.min(localAt, cloudAt)
-          : cloudAt;
-      }
 
       if (
         localXp.weekId !== currentWeek ||
-        localValue !== merged ||
-        localAt !== mergedAt
+        localValue !== merged
       ) {
         store.set("wk2_xp", {
           weekId: currentWeek,
-          xp: merged,
-          xpAt: mergedAt
+          xp: merged
         });
       }
     };
 
+ 
     const mergeTotalXp = cloudTotalXp => {
       const local = Math.max(
         0,
@@ -281,6 +264,7 @@
         const privateRef = doc(db, "users", user.uid);
         const publicRef = doc(db, "publicProfiles", user.uid);
 
+       
         const privateSnap = await getDoc(privateRef);
 
         if (privateSnap.exists()) {
@@ -303,6 +287,7 @@
           mergeTotalXp(data.totalXp);
         }
 
+       
         const publicSnap = await getDoc(publicRef);
 
         if (publicSnap.exists()) {
@@ -312,6 +297,7 @@
           mergeTotalXp(publicData.totalXp);
         }
 
+        
         await pushPrivateProgress();
         await pushPublicProfile();
 
@@ -358,6 +344,7 @@
       }
     };
 
+   
     window.fetchWeeklyLeaderboard = async () => {
       const weekId = getCurrentWeekId();
 
@@ -378,7 +365,6 @@
           name: data.displayName || "Anonymous Cadet",
           photo: data.photoURL || "",
           xpWeekly: Number(data.weekly?.xp) || 0,
-          xpAt: Number(data.weekly?.xpAt) || 0,
           totalXp: Number(data.totalXp) || 0,
           mastered: Number(data.mastered) || 0,
           streak: Number(data.streak) || 0
@@ -386,6 +372,7 @@
       });
     };
 
+    
     window.fetchUserProfile = async userId => {
       const snap = await getDoc(
         doc(db, "publicProfiles", userId)
@@ -406,6 +393,7 @@
     onAuthStateChanged(auth, async currentUser => {
       user = currentUser;
 
+      
       if (typeof window.activateAccountStorage === "function") {
         window.activateAccountStorage(currentUser?.uid || null);
       }
