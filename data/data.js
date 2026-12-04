@@ -16,7 +16,7 @@ const PHONETIC = "Alpha Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliet
 
 const C = [];
 let TERM = "Spring";
-const TERM_LABEL = { Fall: "Fall 2026", Spring: "Spring 2027" };
+const TERM_LABEL = { Spring: "Spring 2027" };
 
 const add = (w, g, list, kind) =>
   list.forEach(([q, a]) => C.push({ w, g, q, a, kind: kind || "", term: TERM }));
