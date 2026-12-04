@@ -108,8 +108,7 @@ const isDue = c => { const s = srs[keyOf(c)]; return !s || s.d <= today() };
 const mastered = c => box(c) >= 4;
 
 function rate(c, ok, mode) {
-  // mode: undefined = answer was checked by the site (test, photo drill, spot check)
-  //       "self" = flashcard "Got it", "fast" = flashcard "Got it" under 1.5 s
+ 
   const k = keyOf(c);
   const prior = srs[k] || {};
   const prev = prior.b || 0;
@@ -139,8 +138,8 @@ function rate(c, ok, mode) {
       earnedXp += 50;
       srs[k].masteryXpAwarded = true;
     }
-  } else if (mode === "self" && promoted && prior.selfDate !== today()) {
-    earnedXp += 3;
+    } else if (mode === "self" && ok && prior.selfDate !== today()) {
+    earnedXp += promoted ? 3 : 1;
     srs[k].selfDate = today();
   }
 
