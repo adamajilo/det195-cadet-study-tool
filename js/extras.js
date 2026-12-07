@@ -314,3 +314,92 @@ function hangarView(){
 views.hangar=hangarView;
 window.addEventListener("hashchange",()=>{if(location.hash!=="#hangar")HG.open=null});
  
+const PWA_KEY="xt_pwa";
+const PWA_SHARE='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg>';
+let pwaEvent=null,pwaReady=false;
+ 
+function pwaState(){
+  try{return Object.assign({visits:0,hideUntil:0,done:false},JSON.parse(localStorage.getItem(PWA_KEY)||"{}"))}
+  catch(e){return{visits:0,hideUntil:0,done:false}}
+}
+function pwaSave(s){try{localStorage.setItem(PWA_KEY,JSON.stringify(s))}catch(e){}}
+const pwaStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+const pwaIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const pwaIosSafari=()=>pwaIos()&&/safari/i.test(navigator.userAgent)&&!/crios|fxios|edgios|opios|gsa/i.test(navigator.userAgent);
+function pwaClose(){const m=document.getElementById("xt-pwa");if(m)m.remove()}
+function pwaSnooze(days){const s=pwaState();s.hideUntil=Date.now()+days*864e5;pwaSave(s);pwaClose()}
+function pwaDone(){const s=pwaState();s.done=true;pwaSave(s);pwaClose()}
+ 
+function pwaOpen(){
+  pwaClose();
+  const m=document.createElement("div");
+  m.className="modal";m.id="xt-pwa";
+  const canInstall=!!pwaEvent;
+  let body;
+  if(canInstall)body="<p>Install it in one tap. It opens full screen like an app, and your cards still open without a signal.</p>";
+  else if(pwaIos())body=`<p>Open it like an app, full screen, from your home screen.</p><ol class="pwa-steps"><li>Tap the Share button ${PWA_SHARE} ${pwaIosSafari()?"at the bottom of Safari":"in your browser"}.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>${pwaIosSafari()?"":'<p class="sub" style="margin:0 0 10px">If you do not see Add to Home Screen, open this page in Safari and try again.</p>'}`;
+  else body='<p>Open it like an app, full screen.</p><ol class="pwa-steps"><li>Open your browser menu.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Confirm.</li></ol>';
+  m.innerHTML=`<div class="modal-card" role="dialog" aria-label="Add to home screen"><h3>Add the Briefing Room to your home screen</h3>${body}<div class="acts" style="margin-top:12px">${canInstall?'<button class="btn go" id="xt-pwa-go">Install</button>':'<button class="btn go" id="xt-pwa-ok">Got it</button>'}<button class="btn" id="xt-pwa-later">Not now</button></div><p style="margin:12px 0 0;text-align:center"><button class="tg" id="xt-pwa-never">Do not show again</button></p></div>`;
+  document.body.appendChild(m);
+  const go=document.getElementById("xt-pwa-go");
+  if(go)go.onclick=async()=>{
+    const ev=pwaEvent;
+    pwaEvent=null;
+    try{ev.prompt();const r=await ev.userChoice;if(r&&r.outcome==="accepted")pwaDone();else pwaSnooze(14)}
+    catch(e){pwaSnooze(14)}
+  };
+  const ok=document.getElementById("xt-pwa-ok");
+  if(ok)ok.onclick=()=>pwaSnooze(30);
+  document.getElementById("xt-pwa-later").onclick=()=>pwaSnooze(14);
+  document.getElementById("xt-pwa-never").onclick=pwaDone;
+}
+ 
+function pwaMaybeShow(force){
+  if(document.getElementById("xt-pwa")||pwaStandalone())return;
+  if(!force){
+    const s=pwaState();
+    if(!pwaReady||s.done||Date.now()<s.hideUntil||s.visits<2)return;
+    if(!pwaEvent&&!pwaIos())return;
+    if(document.getElementById("xt-signin")||document.getElementById("xt-modal"))return;
+    if(location.hash==="#live"||(location.hash==="#test"&&typeof T!=="undefined"&&T&&!T.done))return;
+  }
+  pwaOpen();
+}
+ 
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();pwaEvent=e;pwaMaybeShow(false)});
+window.addEventListener("appinstalled",pwaDone);
+window.addEventListener("auth-state-changed",()=>setTimeout(()=>pwaMaybeShow(false),4000));
+(function(){
+  const s=pwaState();
+  if(!sessionStorage.getItem("xt_pwa_seen")){sessionStorage.setItem("xt_pwa_seen","1");s.visits++;pwaSave(s)}
+  setTimeout(()=>{pwaReady=true;pwaMaybeShow(false)},8000);
+})();
+ 
+const pwaAccountBase=views.account;
+views.account=function(){
+  pwaAccountBase();
+  const g=document.querySelector(".account-grid");
+  if(!g||pwaStandalone()||document.getElementById("xt-pwa-card"))return;
+  g.insertAdjacentHTML("beforeend",'<div class="qcard" id="xt-pwa-card" style="margin:0;text-align:left;align-items:stretch;"><h3 style="margin-top:0;font:700 1.2rem var(--d);">Add to home screen</h3><p class="sub" style="margin:0 0 12px">Open the Briefing Room like an app, with no browser bars.</p><div class="acts" style="justify-content:flex-start;"><button class="btn go" id="xt-pwa-open">Show me how</button></div></div>');
+  document.getElementById("xt-pwa-open").onclick=()=>pwaMaybeShow(true);
+};
+ 
+(function(){
+  const btn=document.getElementById("moreBtn"),menu=document.getElementById("moreMenu");
+  if(!btn||!menu)return;
+  btn.setAttribute("aria-haspopup","true");
+  btn.setAttribute("aria-expanded","false");
+  new MutationObserver(()=>btn.setAttribute("aria-expanded",menu.classList.contains("show")?"true":"false")).observe(menu,{attributes:true,attributeFilter:["class"]});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("show")){menu.classList.remove("show");btn.focus()}});
+  const hangar=menu.querySelector('a[data-r="hangar"]');
+  const fresh=()=>hangar&&!localStorage.getItem("xt_seen_hangar");
+  const sync=()=>{
+    const r=location.hash.slice(1)||"home";
+    if(r==="hangar"&&hangar){try{localStorage.setItem("xt_seen_hangar","1")}catch(e){}}
+    btn.classList.toggle("on",!!menu.querySelector('a[data-r="'+r+'"]'));
+    if(hangar)hangar.classList.toggle("new",!!fresh());
+    btn.classList.toggle("dot",!!fresh());
+  };
+  window.addEventListener("hashchange",sync);
+  sync();
+})();

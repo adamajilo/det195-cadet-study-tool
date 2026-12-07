@@ -1502,3 +1502,13 @@ button.pd-slot:hover{border-color:var(--accent)}
 .hg-facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .hg-facts span{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .hg-fact{text-align:left;align-items:stretch}
+
+.pwa-steps{margin:10px 0 14px;padding-left:22px}
+.pwa-steps li{margin-bottom:8px}
+
+.nav-drop-btn{position:relative}
+.nav-drop-btn.on{color:#fff;border-color:var(--accent)}
+.nav-drop-btn.dot::after,.nav-drop-content a.new::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.nav-drop-btn.dot::after{position:absolute;top:4px;right:6px}
+.nav-drop-content a.new::after{margin-left:auto}
+@media (max-width:760px){.nav-drop-content a{padding:14px 18px;font-size:1rem}}
