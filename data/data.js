@@ -627,3 +627,36 @@ const IMG = {
     "RQ-170": "images/aircraft/rq-170.webp"
   }
 };
+
+const HANGAR = {
+  "F-15/E/EX": { cat: "Fighter and attack", mfr: "McDonnell Douglas, now Boeing", first: "1972", crew: "1 (F-15C) or 2 (F-15E)", fact: "The F-15E Strike Eagle adds a second crew member, a weapon systems officer, so it can strike ground targets as well as fight other aircraft." },
+  "F-16": { cat: "Fighter and attack", mfr: "General Dynamics, now Lockheed Martin", first: "1974", crew: "1 (2 in the two-seat model)", fact: "The pilot's seat is tilted back 30 degrees to help the pilot handle high g-forces." },
+  "F-22": { cat: "Fighter and attack", mfr: "Lockheed Martin", first: "1997", crew: "1", fact: "It can cruise faster than the speed of sound without using afterburner, which is called supercruise." },
+  "F-35": { cat: "Fighter and attack", mfr: "Lockheed Martin", first: "2006", crew: "1", fact: "The Air Force flies the F-35A. Other versions fly for the Marine Corps and Navy." },
+  "A-10": { cat: "Fighter and attack", mfr: "Fairchild Republic", first: "1972", crew: "1", fact: "It was built around its 30 mm GAU-8 cannon, and the pilot sits in a titanium armored cockpit nicknamed the bathtub. Crews call it the Warthog." },
+  "AC-130J": { cat: "Special ops and rescue", mfr: "Lockheed Martin", first: "1954 (C-130 airframe)", fact: "This gunship carries a 30 mm cannon and a 105 mm howitzer, and is built on the same airframe as the C-130 cargo plane." },
+  "B-1": { cat: "Bomber", mfr: "Rockwell, now Boeing", first: "1974", crew: "4", fact: "Its wings sweep back for high speed and forward for slow flight and takeoff. Crews call it the Bone, from B-One." },
+  "B-2": { cat: "Bomber", mfr: "Northrop Grumman", first: "1989", crew: "2", fact: "Only 21 were built. Its flying-wing shape helps it avoid radar." },
+  "B-52": { cat: "Bomber", mfr: "Boeing", first: "1952", crew: "5", fact: "It entered service in the 1950s and is expected to keep flying for decades. Crews call it the BUFF." },
+  "E-3": { cat: "Command and intel", mfr: "Boeing", fact: "The radar dome on top is 30 feet across and rotates about once every 10 seconds." },
+  "E-4": { cat: "Command and intel", mfr: "Boeing", fact: "It is built on the 747 and serves as a flying command center for the nation's leaders in an emergency." },
+  "EC-130H/J": { cat: "Command and intel", mfr: "Lockheed Martin", first: "1954 (C-130 airframe)", fact: "The EC-130H Compass Call disrupts enemy communications, and the EC-130J Commando Solo can broadcast radio and TV from the air." },
+  "EA-37B": { cat: "Command and intel", fact: "Built on a Gulfstream G550 business jet, it is replacing the EC-130H Compass Call." },
+  "RC-135": { cat: "Command and intel", mfr: "Boeing", fact: "Built on the same Boeing airframe family as the KC-135, the Rivet Joint collects electronic signals for intelligence." },
+  "U-2": { cat: "Command and intel", mfr: "Lockheed", first: "1955", crew: "1", fact: "It flies above 70,000 feet, so the pilot wears a pressure suit much like an astronaut." },
+  "U-28A": { cat: "Special ops and rescue", mfr: "Pilatus", fact: "Based on the Swiss Pilatus PC-12, a single-engine turboprop, it supports special operations with intelligence and surveillance." },
+  "MC-12W": { cat: "Command and intel", mfr: "Beechcraft", fact: "A converted King Air 350 business turboprop, built to give ground forces live surveillance video." },
+  "KC-46": { cat: "Airlift and tanker", mfr: "Boeing", first: "2015", crew: "3", fact: "Built on the Boeing 767, it can refuel aircraft with either a boom or a hose and drogue." },
+  "KC-135": { cat: "Airlift and tanker", mfr: "Boeing", first: "1956", crew: "3", fact: "First delivered in the 1950s, it is still a backbone of Air Force aerial refueling." },
+  "HC-130J": { cat: "Special ops and rescue", mfr: "Lockheed Martin", first: "1954 (C-130 airframe)", fact: "The Combat King II supports combat rescue by refueling rescue helicopters in the air and dropping rescue teams." },
+  "MC-130J": { cat: "Special ops and rescue", mfr: "Lockheed Martin", first: "1954 (C-130 airframe)", fact: "The Commando II flies special operations teams and supplies into hostile areas and can refuel helicopters." },
+  "C-130H/J": { cat: "Airlift and tanker", mfr: "Lockheed Martin", first: "1954", fact: "The C-130 design has been in production since the 1950s, longer than any other military aircraft." },
+  "C-17": { cat: "Airlift and tanker", mfr: "McDonnell Douglas, now Boeing", first: "1991", crew: "3 (2 pilots, 1 loadmaster)", fact: "It can carry an M1 Abrams tank and land on short runways." },
+  "C-5": { cat: "Airlift and tanker", mfr: "Lockheed", first: "1968", fact: "One of the largest aircraft in the world, built to carry very large cargo over long distances." },
+  "HH-60W": { cat: "Special ops and rescue", mfr: "Sikorsky", fact: "The Jolly Green II replaces the HH-60G Pave Hawk for combat search and rescue, and carries on the name of the Jolly Green Giant rescue helicopters of the Vietnam War." },
+  "UH-1N": { cat: "Special ops and rescue", mfr: "Bell", fact: "Known as the Twin Huey, it moves people and supplies and supports security of missile fields." },
+  "CV-22B": { cat: "Special ops and rescue", mfr: "Bell Boeing", first: "1989 (V-22)", fact: "A tiltrotor: its rotors tilt up to take off like a helicopter and forward to fly like an airplane." },
+  "MQ-9": { cat: "Drone", mfr: "General Atomics", first: "2001", crew: "2 on the ground (pilot and sensor operator)", fact: "There is no one on board. Its crew flies it from a ground control station, sometimes from the other side of the world." },
+  "RQ-4": { cat: "Drone", mfr: "Northrop Grumman", first: "1998", fact: "It can fly at about 60,000 feet for more than 30 hours at a time." },
+  "RQ-170": { cat: "Drone", mfr: "Lockheed Martin", fact: "Few details about this stealth drone are public." }
+};

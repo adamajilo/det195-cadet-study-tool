@@ -272,3 +272,45 @@ function syncSignInPrompt() {
 window.addEventListener("auth-state-changed", syncSignInPrompt);
 window.addEventListener("hashchange", syncSignInPrompt);
 syncSignInPrompt();
+
+const HANGAR_CATS=["Fighter and attack","Bomber","Airlift and tanker","Command and intel","Special ops and rescue","Drone"];
+const HG={cat:"All",open:null};
+const hangarCards=()=>C.filter(c=>c.g==="Aircraft"&&c.kind==="ac");
+const hangarInfo=c=>(typeof HANGAR!=="undefined"&&HANGAR[c.q])||{};
+const hangarParts=c=>{const l=c.a.split("\n")[0].split(" · ");return{nick:l[0],role:l[1]||""}};
+const hangarPic=c=>{const p=photos(c)[0];return p?p[0]:""};
+ 
+function hangarDetail(all,list){
+  const c=all.find(x=>x.q===HG.open);
+  if(!c){HG.open=null;hangarView();return}
+  const i=list.findIndex(x=>x.q===c.q),p=hangarParts(c),info=hangarInfo(c),src=hangarPic(c);
+  const facts=[["Role",p.role],["Built by",info.mfr],["First flight",info.first],["Crew",info.crew]].filter(f=>f[1]);
+  $("#app").innerHTML=`<div class="hg-detail">${src?`<img class="hg-hero" src="${esc(src)}" alt="${esc(c.q)}">`:""}<h2 class="h">${esc(c.q)}</h2><p class="sub">${esc(p.nick)}</p><div class="hg-facts">${facts.map(f=>`<div><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join("")}</div>${info.fact?`<div class="qcard hg-fact"><p class="kick">DID YOU KNOW</p><p>${esc(info.fact)}</p></div>`:""}<div class="acts" style="margin-top:14px"><button class="btn" id="hg-prev" ${i>0?"":"disabled"}>Previous</button><button class="btn" id="hg-next" ${i>=0&&i<list.length-1?"":"disabled"}>Next</button><button class="btn go" id="hg-back">All aircraft</button></div></div>`;
+  $("#hg-prev").onclick=()=>{HG.open=list[i-1].q;hangarView();window.scrollTo(0,0)};
+  $("#hg-next").onclick=()=>{HG.open=list[i+1].q;hangarView();window.scrollTo(0,0)};
+  $("#hg-back").onclick=()=>{HG.open=null;hangarView()};
+}
+ 
+function hangarView(){
+  const app=$("#app");
+  const all=hangarCards();
+  const list=all.filter(c=>HG.cat==="All"||hangarInfo(c).cat===HG.cat);
+  if(HG.open!==null){hangarDetail(all,list);return}
+  app.innerHTML=`<h2 class="h">Hangar</h2><p class="sub">${all.length} aircraft flown by the Air Force. Tap one to see its facts.</p>
+  <div class="row"><button class="tg" data-hc="All" aria-pressed="${HG.cat==="All"}">All</button>${HANGAR_CATS.map(k=>`<button class="tg" data-hc="${esc(k)}" aria-pressed="${HG.cat===k}">${esc(k)}</button>`).join("")}</div>
+  <div class="hg-grid">${list.map(c=>{const p=hangarParts(c),src=hangarPic(c);return`<button class="hg-card" data-hq="${esc(c.q)}">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:'<span class="hg-noimg"></span>'}<b>${esc(c.q)}</b><span class="hg-nick">${esc(p.nick)}</span></button>`}).join("")}</div>
+  <div class="acts" style="margin-top:18px"><button class="btn go" id="hg-quiz">Name that aircraft</button></div>`;
+  document.querySelectorAll("[data-hc]").forEach(b=>b.onclick=()=>{HG.cat=b.dataset.hc;hangarView()});
+  document.querySelectorAll("[data-hq]").forEach(b=>b.onclick=()=>{HG.open=b.dataset.hq;hangarView();window.scrollTo(0,0)});
+  $("#hg-quiz").onclick=()=>{
+    const pool=all.filter(c=>photos(c).length);
+    if(pool.length<4){toast("Not enough aircraft photos");return}
+    D=null;
+    RC={qs:shuffle(pool).slice(0,10).map(c=>buildQ(c,pool,true)),i:0,hit:0,pick:null};
+    if(location.hash!=="#drill")location.hash="drill";else render();
+  };
+}
+ 
+views.hangar=hangarView;
+window.addEventListener("hashchange",()=>{if(location.hash!=="#hangar")HG.open=null});
+ 
