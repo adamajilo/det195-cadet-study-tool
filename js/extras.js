@@ -296,13 +296,20 @@ function loadModelViewer(){
   return modelViewerLoad;
 }
  
+function hangarLink(url,text){return`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`}
+function hangarCredit(info){
+  const k=info.credit;
+  if(!k)return"";
+  return`<p class="hg-credit">3D model: ${hangarLink(k.src,k.t)} by ${esc(k.by)}, ${hangarLink(k.licUrl,k.lic)}. Changes made: file compressed and textures resized.</p>`;
+}
+ 
 function hangarMedia(c,info,src){
   const photo=src?`<img class="hg-hero" src="${esc(src)}" alt="${esc(c.q)}">`:"";
   if(!info.model)return photo;
   const tabs=`<div class="row hg-tabs"><button class="tg" data-hm="3d" aria-pressed="${HG.mode==="3d"}">3D</button><button class="tg" data-hm="photo" aria-pressed="${HG.mode==="photo"}">Photo</button></div>`;
   if(HG.mode==="photo")return tabs+photo;
   const spots=(info.spots||[]).map((s,k)=>`<button class="hg-spot" slot="hotspot-${k}" data-position="${esc(s.p)}" data-normal="${esc(s.n||"0 1 0")}" data-visibility-attribute="visible" data-k="${k}" aria-label="${esc(s.t||"Detail")}"></button>`).join("");
-  return tabs+`<div class="hg-3d"><div class="hg-loading" id="hg-loading">Loading 3D model...</div><model-viewer class="hg-mv" id="hg-mv" src="${esc(info.model)}" alt="${esc(c.q)} 3D model" camera-controls touch-action="pan-y"${hangarDev()?"":' auto-rotate auto-rotate-delay="2500"'} shadow-intensity="1"${src?` poster="${esc(src)}"`:""}${info.orbit?` camera-orbit="${esc(info.orbit)}"`:""}>${spots}</model-viewer><div class="hg-callout" id="hg-callout" hidden></div></div>`;
+  return tabs+`<div class="hg-3d"><div class="hg-loading" id="hg-loading">Loading 3D model...</div><model-viewer class="hg-mv" id="hg-mv" src="${esc(info.model)}" alt="${esc(c.q)} 3D model" camera-controls touch-action="pan-y"${hangarDev()?"":' auto-rotate auto-rotate-delay="2500"'} shadow-intensity="1"${src?` poster="${esc(src)}"`:""}${info.orbit?` camera-orbit="${esc(info.orbit)}"`:""}>${spots}</model-viewer><div class="hg-callout" id="hg-callout" hidden></div></div>${hangarCredit(info)}`;
 }
  
 function hangarMount(info){
@@ -355,10 +362,12 @@ function hangarView(){
   const all=hangarCards();
   const list=all.filter(c=>HG.cat==="All"||hangarInfo(c).cat===HG.cat);
   if(HG.open!==null){hangarDetail(all,list);return}
+  const credited=all.filter(c=>hangarInfo(c).credit);
+  const credits=credited.length?`<details class="det"><summary>3D model credits</summary><ul class="hg-credits">${credited.map(c=>{const k=hangarInfo(c).credit;return`<li>${esc(c.q)}: ${hangarLink(k.src,k.t)} by ${esc(k.by)}, ${hangarLink(k.licUrl,k.lic)}</li>`}).join("")}</ul><p class="sub">Models were compressed and textures resized for this app.</p></details>`:"";
   app.innerHTML=`<h2 class="h">Hangar</h2><p class="sub">${all.length} aircraft flown by the Air Force. Tap one to see its facts.</p>
   <div class="row"><button class="tg" data-hc="All" aria-pressed="${HG.cat==="All"}">All</button>${HANGAR_CATS.map(k=>`<button class="tg" data-hc="${esc(k)}" aria-pressed="${HG.cat===k}">${esc(k)}</button>`).join("")}</div>
   <div class="hg-grid">${list.map(c=>{const p=hangarParts(c),src=hangarPic(c);return`<button class="hg-card" data-hq="${esc(c.q)}">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:'<span class="hg-noimg"></span>'}<b>${esc(c.q)}</b><span class="hg-nick">${esc(p.nick)}</span></button>`}).join("")}</div>
-  <div class="acts" style="margin-top:18px"><button class="btn go" id="hg-quiz">Name that aircraft</button></div>`;
+  <div class="acts" style="margin-top:18px"><button class="btn go" id="hg-quiz">Name that aircraft</button></div>${credits}`;
   document.querySelectorAll("[data-hc]").forEach(b=>b.onclick=()=>{HG.cat=b.dataset.hc;hangarView()});
   document.querySelectorAll("[data-hq]").forEach(b=>b.onclick=()=>{HG.open=b.dataset.hq;hangarView();window.scrollTo(0,0)});
   $("#hg-quiz").onclick=()=>{
@@ -372,6 +381,8 @@ function hangarView(){
  
 views.hangar=hangarView;
 window.addEventListener("hashchange",()=>{if(location.hash!=="#hangar")HG.open=null});
+ 
+
 
  
  

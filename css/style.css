@@ -1526,3 +1526,9 @@ button.pd-slot:hover{border-color:var(--accent)}
 .hg-callout p{margin:4px 0 0;font-size:.9rem;color:var(--muted)}
 .hg-x{position:absolute;top:6px;right:8px;border:0;background:transparent;color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
 @media (max-width:480px){.hg-mv{height:280px}}
+
+.hg-credit{margin:0 0 12px;font-size:.78rem;color:var(--muted)}
+.hg-credit a,.hg-credits a{color:inherit;text-decoration:underline}
+.hg-credits{margin:0 0 8px;padding-left:20px;font-size:.85rem}
+.hg-credits li{margin-bottom:4px}
+
