@@ -193,8 +193,8 @@
         weekly: {
           weekId: metrics.weekId,
           xp: metrics.weeklyXp,
-          ...(window.flightFields ? window.flightFields() : {}),
         },
+        ...(window.flightFields ? window.flightFields() : {}),
         updated: Date.now()
       }, { merge: true });
     };
