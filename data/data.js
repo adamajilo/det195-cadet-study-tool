@@ -650,8 +650,8 @@ const HANGAR = {
     first: "1974",
     crew: "1 (2 in the two-seat model)",
     fact: "The pilot's seat is tilted back 30 degrees to help the pilot handle high g-forces.",
-    model: null,
-    credit: "",
+    model: "models/f-16.glb",
+    credit: {  t: "F-16 Fighting Falcon - Fighter Jet - Free", by: "bohmerang", src: "https://skfb.ly/oOR6O", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "40deg 72deg auto",
     spots: [
       { p: "0m 0.4m 1.8m", n: "0 1 0", t: "Bubble canopy", d: "Frameless design gives a wide field of view for air combat and ground attack." },
