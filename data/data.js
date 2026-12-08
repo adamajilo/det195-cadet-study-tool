@@ -681,12 +681,12 @@ const HANGAR = {
     crew: "1",
     fact: "The Air Force flies the F-35A. Other versions fly for the Marine Corps and Navy.",
     model: "models/f-35.glb",
-    credit: {  t: "F-35 Lightning II", by: "shangus930", src: "https://skfb.ly/oyrLA", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
+    credit: {  t: "F-35A Lightning II", by: "shangus930", src: "https://skfb.ly/oyrLA", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "40deg 72deg auto",
     spots: [
-      { p: "0m 0.5m 0.4m", n: "0 1 0", t: "Lift fan / internal bays", d: "F-35B uses a shaft-driven lift fan; all variants carry internal weapons for stealth." },
-      { p: "0m -0.2m 2.2m", n: "0 -1 0", t: "Electro-Optical Targeting System (EOTS)", d: "Faceted under-nose sensor window supports long-range targeting and reconnaissance." },
-      { p: "0m 0.2m -2.5m", n: "0 0 -1", t: "Stealth exhaust & tail surfaces", d: "Shaped to lower infrared and radar signatures across variants." }
+      { p: "-0.9m 0.38m 0.46m", n: "0m -0.9m 0m", t: "Lift fan / internal bays", d: "F-35B uses a shaft-driven lift fan; all variants carry internal weapons for stealth." },
+      { p: "-0.03m 0.6m 11.9m", n: "-0.1m -0.9m 0.18m", t: "Electro-Optical Targeting System (EOTS)", d: "Faceted under-nose sensor window supports long-range targeting and reconnaissance." },
+      { p: "0.1m 1.2m -11m", n: "-0.2m 0.9m 0.28m", t: "Stealth exhaust & tail surfaces", d: "Shaped to lower infrared and radar signatures across variants." }
     ]
   },
   "A-10": {
@@ -696,7 +696,7 @@ const HANGAR = {
     crew: "1",
     fact: "It was built around its 30 mm GAU-8 cannon, and the pilot sits in a titanium armored cockpit nicknamed the bathtub. Crews call it the Warthog.",
     model: "models/a-10.glb",
-    credit: {  t: "A-10 Thunderbolt II", by: "", src: "https://skfb.ly/oyrLA", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
+    credit: {  t: "A-10 Thunderbolt II - Free", by: "bohmerang", src: "https://skfb.ly/oLXBn", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "42deg 74deg auto",
     spots: [
       { p: "0m -0.3m 3.2m", n: "0 0 1", t: "GAU-8/A 30 mm cannon", d: "Seven-barrel rotary cannon mounted along the nose centerline for close air support." },
