@@ -274,21 +274,80 @@ window.addEventListener("hashchange", syncSignInPrompt);
 syncSignInPrompt();
 
 const HANGAR_CATS=["Fighter and attack","Bomber","Airlift and tanker","Command and intel","Special ops and rescue","Drone"];
-const HG={cat:"All",open:null};
+const HG={cat:"All",open:null,mode:"3d"};
 const hangarCards=()=>C.filter(c=>c.g==="Aircraft"&&c.kind==="ac");
 const hangarInfo=c=>(typeof HANGAR!=="undefined"&&HANGAR[c.q])||{};
 const hangarParts=c=>{const l=c.a.split("\n")[0].split(" · ");return{nick:l[0],role:l[1]||""}};
 const hangarPic=c=>{const p=photos(c)[0];return p?p[0]:""};
+const hangarDev=()=>location.search.includes("hotspot")||localStorage.getItem("xt_dev")==="1";
+const MODEL_VIEWER_SRC="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js";
+let modelViewerLoad=null;
+ 
+function loadModelViewer(){
+  if(window.customElements&&customElements.get("model-viewer"))return Promise.resolve();
+  if(!modelViewerLoad)modelViewerLoad=new Promise((resolve,reject)=>{
+    const s=document.createElement("script");
+    s.type="module";
+    s.src=MODEL_VIEWER_SRC;
+    s.onload=resolve;
+    s.onerror=()=>{modelViewerLoad=null;reject(new Error("model-viewer failed to load"))};
+    document.head.appendChild(s);
+  });
+  return modelViewerLoad;
+}
+ 
+function hangarMedia(c,info,src){
+  const photo=src?`<img class="hg-hero" src="${esc(src)}" alt="${esc(c.q)}">`:"";
+  if(!info.model)return photo;
+  const tabs=`<div class="row hg-tabs"><button class="tg" data-hm="3d" aria-pressed="${HG.mode==="3d"}">3D</button><button class="tg" data-hm="photo" aria-pressed="${HG.mode==="photo"}">Photo</button></div>`;
+  if(HG.mode==="photo")return tabs+photo;
+  const spots=(info.spots||[]).map((s,k)=>`<button class="hg-spot" slot="hotspot-${k}" data-position="${esc(s.p)}" data-normal="${esc(s.n||"0 1 0")}" data-visibility-attribute="visible" data-k="${k}" aria-label="${esc(s.t||"Detail")}"></button>`).join("");
+  return tabs+`<div class="hg-3d"><div class="hg-loading" id="hg-loading">Loading 3D model...</div><model-viewer class="hg-mv" id="hg-mv" src="${esc(info.model)}" alt="${esc(c.q)} 3D model" camera-controls touch-action="pan-y"${hangarDev()?"":' auto-rotate auto-rotate-delay="2500"'} shadow-intensity="1"${src?` poster="${esc(src)}"`:""}${info.orbit?` camera-orbit="${esc(info.orbit)}"`:""}>${spots}</model-viewer><div class="hg-callout" id="hg-callout" hidden></div></div>`;
+}
+ 
+function hangarMount(info){
+  const mv=document.getElementById("hg-mv");
+  if(!mv)return;
+  const box=document.getElementById("hg-callout");
+  const fail=()=>{
+    if(HG.mode!=="3d"||HG.open===null)return;
+    HG.mode="photo";
+    toast("3D view could not load");
+    hangarView();
+  };
+  loadModelViewer().catch(fail);
+  mv.addEventListener("load",()=>{const l=document.getElementById("hg-loading");if(l)l.remove()});
+  mv.addEventListener("error",fail);
+  const spots=info.spots||[];
+  mv.querySelectorAll(".hg-spot").forEach(b=>b.onclick=()=>{
+    const s=spots[+b.dataset.k]||{};
+    mv.querySelectorAll(".hg-spot").forEach(x=>x.classList.toggle("on",x===b));
+    box.hidden=false;
+    box.innerHTML=`<button class="hg-x" aria-label="Close">×</button><b>${esc(s.t||"")}</b><p>${esc(s.d||"")}</p>`;
+    box.querySelector(".hg-x").onclick=()=>{box.hidden=true;b.classList.remove("on")};
+  });
+  if(hangarDev())mv.addEventListener("click",e=>{
+    if(e.target.closest&&e.target.closest(".hg-spot"))return;
+    const hit=mv.positionAndNormalFromPoint(e.clientX,e.clientY);
+    if(!hit)return;
+    const line='{ p: "'+hit.position.toString()+'", n: "'+hit.normal.toString()+'", t: "", d: "" },';
+    console.log(line);
+    if(navigator.clipboard)navigator.clipboard.writeText(line).catch(()=>{});
+    toast("Spot copied to the clipboard");
+  });
+}
  
 function hangarDetail(all,list){
   const c=all.find(x=>x.q===HG.open);
   if(!c){HG.open=null;hangarView();return}
   const i=list.findIndex(x=>x.q===c.q),p=hangarParts(c),info=hangarInfo(c),src=hangarPic(c);
   const facts=[["Role",p.role],["Built by",info.mfr],["First flight",info.first],["Crew",info.crew]].filter(f=>f[1]);
-  $("#app").innerHTML=`<div class="hg-detail">${src?`<img class="hg-hero" src="${esc(src)}" alt="${esc(c.q)}">`:""}<h2 class="h">${esc(c.q)}</h2><p class="sub">${esc(p.nick)}</p><div class="hg-facts">${facts.map(f=>`<div><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join("")}</div>${info.fact?`<div class="qcard hg-fact"><p class="kick">DID YOU KNOW</p><p>${esc(info.fact)}</p></div>`:""}<div class="acts" style="margin-top:14px"><button class="btn" id="hg-prev" ${i>0?"":"disabled"}>Previous</button><button class="btn" id="hg-next" ${i>=0&&i<list.length-1?"":"disabled"}>Next</button><button class="btn go" id="hg-back">All aircraft</button></div></div>`;
+  $("#app").innerHTML=`<div class="hg-detail">${hangarMedia(c,info,src)}<h2 class="h">${esc(c.q)}</h2><p class="sub">${esc(p.nick)}</p><div class="hg-facts">${facts.map(f=>`<div><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join("")}</div>${info.fact?`<div class="qcard hg-fact"><p class="kick">DID YOU KNOW</p><p>${esc(info.fact)}</p></div>`:""}<div class="acts" style="margin-top:14px"><button class="btn" id="hg-prev" ${i>0?"":"disabled"}>Previous</button><button class="btn" id="hg-next" ${i>=0&&i<list.length-1?"":"disabled"}>Next</button><button class="btn go" id="hg-back">All aircraft</button></div></div>`;
+  document.querySelectorAll("[data-hm]").forEach(b=>b.onclick=()=>{HG.mode=b.dataset.hm;hangarView()});
   $("#hg-prev").onclick=()=>{HG.open=list[i-1].q;hangarView();window.scrollTo(0,0)};
   $("#hg-next").onclick=()=>{HG.open=list[i+1].q;hangarView();window.scrollTo(0,0)};
   $("#hg-back").onclick=()=>{HG.open=null;hangarView()};
+  if(info.model&&HG.mode==="3d")hangarMount(info);
 }
  
 function hangarView(){
@@ -313,6 +372,8 @@ function hangarView(){
  
 views.hangar=hangarView;
 window.addEventListener("hashchange",()=>{if(location.hash!=="#hangar")HG.open=null});
+
+ 
  
 const PWA_KEY="xt_pwa";
 const PWA_SHARE='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg>';

@@ -1512,3 +1512,17 @@ button.pd-slot:hover{border-color:var(--accent)}
 .nav-drop-btn.dot::after{position:absolute;top:4px;right:6px}
 .nav-drop-content a.new::after{margin-left:auto}
 @media (max-width:760px){.nav-drop-content a{padding:14px 18px;font-size:1rem}}
+
+
+.hg-tabs{margin:0 0 10px}
+.hg-3d{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px}
+.hg-mv{display:block;width:100%;height:340px;background:transparent;--poster-color:transparent}
+.hg-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);pointer-events:none;z-index:1}
+.hg-spot{position:relative;width:26px;height:26px;padding:0;border-radius:50%;border:2px solid #fff;background:rgba(15,27,45,.6);box-shadow:0 0 0 2px var(--accent);cursor:pointer}
+.hg-spot::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--accent)}
+.hg-spot:not([data-visible]){opacity:.35}
+.hg-spot.on{box-shadow:0 0 0 4px var(--accent)}
+.hg-callout{position:absolute;left:10px;right:10px;bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 38px 10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:left}
+.hg-callout p{margin:4px 0 0;font-size:.9rem;color:var(--muted)}
+.hg-x{position:absolute;top:6px;right:8px;border:0;background:transparent;color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
+@media (max-width:480px){.hg-mv{height:280px}}

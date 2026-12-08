@@ -651,7 +651,13 @@ const HANGAR = {
   "HC-130J": { cat: "Special ops and rescue", mfr: "Lockheed Martin", first: "1954 (C-130 airframe)", fact: "The Combat King II supports combat rescue by refueling rescue helicopters in the air and dropping rescue teams." },
   "MC-130J": { cat: "Special ops and rescue", mfr: "Lockheed Martin", first: "1954 (C-130 airframe)", fact: "The Commando II flies special operations teams and supplies into hostile areas and can refuel helicopters." },
   "C-130H/J": { cat: "Airlift and tanker", mfr: "Lockheed Martin", first: "1954", fact: "The C-130 design has been in production since the 1950s, longer than any other military aircraft." },
-  "C-17": { cat: "Airlift and tanker", mfr: "McDonnell Douglas, now Boeing", first: "1991", crew: "3 (2 pilots, 1 loadmaster)", fact: "It can carry an M1 Abrams tank and land on short runways." },
+  "C-17": { cat: "Airlift and tanker", mfr: "McDonnell Douglas, now Boeing", first: "1991", crew: "3 (2 pilots, 1 loadmaster)", fact: "It can carry an M1 Abrams tank and land on short runways.",
+  model: "models/c-17.glb",
+  orbit: "45deg 70deg auto",
+  spots: [
+    { p: "0m 1.2m 3m", n: "0 1 0", t: "Cargo bay", d: "Your own description here." }
+  ]
+  },
   "C-5": { cat: "Airlift and tanker", mfr: "Lockheed", first: "1968", fact: "One of the largest aircraft in the world, built to carry very large cargo over long distances." },
   "HH-60W": { cat: "Special ops and rescue", mfr: "Sikorsky", fact: "The Jolly Green II replaces the HH-60G Pave Hawk for combat search and rescue, and carries on the name of the Jolly Green Giant rescue helicopters of the Vietnam War." },
   "UH-1N": { cat: "Special ops and rescue", mfr: "Bell", fact: "Known as the Twin Huey, it moves people and supplies and supports security of missile fields." },
