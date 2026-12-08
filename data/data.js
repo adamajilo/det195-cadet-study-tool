@@ -654,9 +654,9 @@ const HANGAR = {
     credit: {  t: "F-16 Fighting Falcon - Fighter Jet - Free", by: "bohmerang", src: "https://skfb.ly/oOR6O", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "40deg 72deg auto",
     spots: [
-      { p: "0m 0.4m 1.8m", n: "0 1 0", t: "Bubble canopy", d: "Frameless design gives a wide field of view for air combat and ground attack." },
-      { p: "0m -0.2m 1.4m", n: "0 -1 0", t: "Ventral intake", d: "Under-fuselage air intake feeds the single engine cleanly at high angles of attack." },
-      { p: "0m 0.1m 2.4m", n: "0 0 1", t: "Side-stick & reclined seat", d: "30-degree seat recline and fly-by-wire side-stick help counter high-g strain." }
+      { p: "65m 9.6m 0.4m", n: "0.4m 0.8m 0.173m", t: "Bubble canopy", d: "Frameless design gives a wide field of view for air combat and ground attack." },
+      { p: "50m -3.2m 0.2m", n: "-0.02m -0.9m -0.02m", t: "Ventral intake", d: "Under-fuselage air intake feeds the single engine cleanly at high angles of attack." },
+      { p: "56m 5.4m 4.7m", n: "0.05m 0.57m 0.8m", t: "Side-stick & reclined seat", d: "30-degree seat recline and fly-by-wire side-stick help counter high-g strain." }
     ]
   },
   "F-22": {
