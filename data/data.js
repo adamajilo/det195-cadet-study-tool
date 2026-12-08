@@ -665,8 +665,8 @@ const HANGAR = {
     first: "1997",
     crew: "1",
     fact: "It can cruise faster than the speed of sound without using afterburner, which is called supercruise.",
-    model: null,
-    credit: "",
+    model: "models/f-22.glb",
+    credit: {  t: "F-22 Raptor - Fighter Jet - Free", by: "bohmerang", src: "https://skfb.ly/oJECw", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "38deg 70deg auto",
     spots: [
       { p: "0m 0.2m -2.6m", n: "0 1 0", t: "2D thrust-vectoring nozzles", d: "Deflects engine thrust vertically for tight post-stall maneuvering." },
