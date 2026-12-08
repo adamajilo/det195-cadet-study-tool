@@ -639,9 +639,9 @@ const HANGAR = {
     credit: {  t: "F-15E Strike Eagle - Fighter Jet - Free", by: "bohmerang", src: "https://skfb.ly/oOEoZ", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "40deg 72deg auto",
     spots: [
-      { p: "0m 0.6m 2.8m", n: "0 1 0", t: "Twin vertical stabilizers", d: "Provides directional stability and high-alpha control." },
-      { p: "0m 0.2m 1.2m", n: "0 1 0", t: "Conformal fuel tanks (E/EX)", d: "Adds extra internal fuel with minimal drag penalty on Strike Eagle and EX variants." },
-      { p: "0m -0.2m -2.5m", n: "0 0 -1", t: "Twin turbofan nozzles", d: "High thrust-to-weight ratio enables rapid acceleration and high top speed." }
+      { p: "-22m 19m -17.9m", n: "0.04m 0.06m -0.9m", t: "Twin vertical stabilizers", d: "Provides directional stability and high-alpha control." },
+      { p: "31m -4.9m 20.8m", n: "-0.03m -0.003m 0.9m", t: "Conformal fuel tanks (E/EX)", d: "Adds extra internal fuel with minimal drag penalty on Strike Eagle and EX variants." },
+      { p: "-25.9m -1.4m 0.17m", n: "-1m 0m 0m", t: "Twin turbofan nozzles", d: "High thrust-to-weight ratio enables rapid acceleration and high top speed." }
     ]
   },
   "F-16": {
