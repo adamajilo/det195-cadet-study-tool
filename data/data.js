@@ -635,8 +635,8 @@ const HANGAR = {
     first: "1972 (F-15); 2021 (F-15EX)",
     crew: "1 (F-15C) or 2 (F-15E/EX)",
     fact: "The F-15E Strike Eagle adds a second crew member, a weapon systems officer, so it can strike ground targets as well as fight other aircraft.",
-    model: null,
-    credit: "",
+    model: "models/f-15-e-ex.glb",
+    credit: {  t: "F-15E Strike Eagle - Fighter Jet - Free", by: "bohmerang", src: "https://skfb.ly/oOEoZ", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "40deg 72deg auto",
     spots: [
       { p: "0m 0.6m 2.8m", n: "0 1 0", t: "Twin vertical stabilizers", d: "Provides directional stability and high-alpha control." },
@@ -969,9 +969,9 @@ const HANGAR = {
     credit: { t: "C-17A Globemaster III", by: "VTX", src: "https://skfb.ly/pMPSY", lic: "CC BY-NC-SA 4.0", licUrl: "https://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "45deg 70deg auto",
     spots: [
-      { p: "3.3m -4.8m 13.6m", n: "0.9m -0.2m 0.06m", t: "Cargo bay", d: "Your own description here." },
-      { p: "0m -0.6m -12.0m", n: "0 0 -1", t: "Rear ramp & thrust reversers", d: "Enables rapid backing/short-field stops and heavy vehicle roll-on/roll-off." },
-      { p: "4.5m 0.4m 0.0m", n: "0 1 0", t: "Winglets & blown-flap wing", d: "Boosts lift and handling for steep approaches into short runways." }
+      { p: "0.09m -6.9m 14.28m", n: "0m -0.97m 0.2m", t: "Cargo bay", d: "Holds up to 170,900 lb (77,519 kg) with a 2,400 NM range at ~450 knots (Mach 0.74)." },
+      { p: "14.9m -5.8m -1.6m", n: "0.9m -0.37m 0.23m", t: "Rear ramp & thrust reversers", d: "Enables rapid backing/short-field stops and heavy vehicle roll-on/roll-off." },
+      { p: "-18m -4.6m 2.7m", n: "0.05m -0.9m -0.02m", t: "Winglets & blown-flap wing", d: "Boosts lift and handling for steep approaches into short runways." }
     ]
   },
   "C-5": {
