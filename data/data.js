@@ -925,8 +925,7 @@ const HANGAR = {
     credit: { t: "C-17A Globemaster III", by: "VTX", src: "https://skfb.ly/pMPSY", lic: "CC BY-NC-SA 4.0", licUrl: "https://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "45deg 70deg auto",
     spots: [
-      { p: "0m 1.2m 3m", n: "0 1 0", t: "Cargo bay", d: "Your own description here." },
-      { p: "3.3m -4.8m 13.6m", n: "0.9m -0.2m 0.06m", t: "Cargo", d: "Description" },
+      { p: "3.3m -4.8m 13.6m", n: "0.9m -0.2m 0.06m", t: "Cargo bay", d: "Your own description here." }
     ]
   },
   "C-5": {
