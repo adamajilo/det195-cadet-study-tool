@@ -40,7 +40,9 @@ const CUP={gold:"#e2b53c",silver:"#c3cbd6",bronze:"#c77f45"};
 const trophy=(k,s=22)=>`<svg class="trophy" width="${s}" height="${s}" viewBox="0 0 24 24" role="img" aria-label="${k} trophy"><path d="M7 3h10v6a5 5 0 0 1-10 0z" fill="${CUP[k]}"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3" fill="none" stroke="${CUP[k]}" stroke-width="1.6"/><rect x="10.8" y="13" width="2.4" height="4" fill="${CUP[k]}"/><rect x="8" y="17" width="8" height="3" rx="1" fill="${CUP[k]}"/></svg>`;
 const CROWN=`<svg class="pd-crown" width="30" height="22" viewBox="0 0 28 20" aria-hidden="true"><path d="M3 18 1 6l7 6 6-10 6 10 7-6-2 12z" fill="${CUP.gold}"/></svg>`;
 
-const tagHtml=uid=>((window.lbTags&&window.lbTags[uid])||[]).map(l=>`<span class="utag utag-${l.toLowerCase().replace(/[^a-z0-9]/g,"")}">${esc(l)}</span>`).join("");
+const TAG_ORDER=["founder","dev"];
+const tagRank=l=>{const i=TAG_ORDER.indexOf(l.toLowerCase());return i<0?TAG_ORDER.length:i};
+const tagHtml=uid=>((window.lbTags&&window.lbTags[uid])||[]).slice().sort((a,b)=>tagRank(a)-tagRank(b)).map(l=>`<span class="utag utag-${l.toLowerCase().replace(/[^a-z0-9]/g,"")}">${esc(l)}</span>`).join("");
 
 const flagKey=()=>"wk2_flags_"+((store.getAccount&&store.getAccount())||"guest");
 const flags=()=>{
