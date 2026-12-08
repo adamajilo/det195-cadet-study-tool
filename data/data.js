@@ -669,9 +669,9 @@ const HANGAR = {
     credit: {  t: "F-22 Raptor - Fighter Jet - Free", by: "bohmerang", src: "https://skfb.ly/oJECw", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "38deg 70deg auto",
     spots: [
-      { p: "0m 0.2m -2.6m", n: "0 1 0", t: "2D thrust-vectoring nozzles", d: "Deflects engine thrust vertically for tight post-stall maneuvering." },
-      { p: "0m -0.2m 0.2m", n: "0 -1 0", t: "Internal weapons bays", d: "Carries missiles and precision munitions internally to preserve low radar cross-section." },
-      { p: "1.6m 0.1m 0.0m", n: "0 1 0", t: "Stealth planform & coatings", d: "Aligned edges and radar-absorbent materials reduce detection." }
+      { p: "-27.3m 3.3m 6.8m", n: "-0.37m 0.9m 0.1m", t: "2D thrust-vectoring nozzles", d: "Deflects engine thrust vertically for tight post-stall maneuvering." },
+      { p: "49m -8.9m 1.35m", n: "-2.1544822486234077e-7m -0.9m 3.64952729595429e-7m", t: "Internal weapons bays", d: "Carries missiles and precision munitions internally to preserve low radar cross-section." },
+      { p: "7.7m 1.7m 42.2m", n: "0.02m 0.9m 0.01m", t: "Stealth planform & coatings", d: "Aligned edges and radar-absorbent materials reduce detection." }
     ]
   },
   "F-35": {
