@@ -680,8 +680,8 @@ const HANGAR = {
     first: "2006",
     crew: "1",
     fact: "The Air Force flies the F-35A. Other versions fly for the Marine Corps and Navy.",
-    model: null,
-    credit: "",
+    model: "models/f-35.glb",
+    credit: {  t: "F-35 Lightning II", by: "shangus930", src: "https://skfb.ly/oyrLA", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "40deg 72deg auto",
     spots: [
       { p: "0m 0.5m 0.4m", n: "0 1 0", t: "Lift fan / internal bays", d: "F-35B uses a shaft-driven lift fan; all variants carry internal weapons for stealth." },
@@ -695,8 +695,8 @@ const HANGAR = {
     first: "1972",
     crew: "1",
     fact: "It was built around its 30 mm GAU-8 cannon, and the pilot sits in a titanium armored cockpit nicknamed the bathtub. Crews call it the Warthog.",
-    model: null,
-    credit: "",
+    model: "models/a-10.glb",
+    credit: {  t: "A-10 Thunderbolt II", by: "", src: "https://skfb.ly/oyrLA", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "42deg 74deg auto",
     spots: [
       { p: "0m -0.3m 3.2m", n: "0 0 1", t: "GAU-8/A 30 mm cannon", d: "Seven-barrel rotary cannon mounted along the nose centerline for close air support." },
