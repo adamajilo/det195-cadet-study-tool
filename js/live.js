@@ -321,6 +321,29 @@ async function lvJoinGame(code, name) {
     views.live();
   } catch (e) { console.error(e); if (e && e.message === "Game not found") localStorage.removeItem("lv_last"); toast("Could not join that game") }
 }
+const LIVE_XP = { answer: 5, correct: 5, cap: 150 };
+function lvAwardXp(qIndex, ok) {
+  if (!window.getUser || !window.getUser() || !window.getCurrentWeekId) return 0;
+  const key = "wk2_livexp_" + store.getAccount();
+  let log = store.get(key, null);
+  if (!log || log.date !== today()) log = { date: today(), total: 0, got: {} };
+  const id = LV.code + "_" + qIndex;
+  if (id in log.got) return log.got[id];
+
+  const xp = Math.min(LIVE_XP.answer + (ok ? LIVE_XP.correct : 0), LIVE_XP.cap - log.total);
+  log.got[id] = xp;
+  log.total += xp;
+  store.set(key, log);
+
+  if (xp > 0) {
+    const weekId = window.getCurrentWeekId();
+    const week = store.get("wk2_xp", { weekId, xp: 0 });
+    store.set("wk2_xp", { weekId, xp: (week.weekId === weekId ? Number(week.xp) || 0 : 0) + xp });
+    store.set("wk2_total_xp", window.getTotalXp() + xp);
+    ping();
+  }
+  return xp;
+}
 function lvPlayerView() {
   const app = $("#app"), g = LV.game;
   if (!g) { app.innerHTML = '<p class="note">This game has ended.</p><div class="acts"><button class="btn" id="lv-leave">Back</button></div>'; $("#lv-leave").onclick = () => { lvReset(); views.live() }; return }
@@ -348,9 +371,10 @@ function lvPlayerView() {
   }
   if (g.status === "reveal") {
     const r = g.reveal || { correct: -1 }, ok = LV.choice === r.correct;
+    const xp = LV.choice == null ? 0 : lvAwardXp(g.qIndex, ok);
     const streakNote = ok && me && me.bonus ? " (" + me.streak + " in a row, +" + me.bonus + " bonus)" : "";
     app.innerHTML = `<div class="done"><b>${LV.choice == null ? "No answer" : ok ? "Correct" : "Not this time"}</b><p>${ok && me ? "+" + (me.last || 0) + " points" + streakNote : "The answer was " + esc((g.current.options || [])[r.correct] || "")}</p></div>
-    <div class="stats" style="margin-top:14px"><div class="stat"><b>${me ? me.score || 0 : 0}</b><span>Score</span></div><div class="stat"><b>${place || "-"}</b><span>Place</span></div></div>${teamLine}`;
+    <div class="stats" style="margin-top:14px"><div class="stat"><b>${me ? me.score || 0 : 0}</b><span>Score</span></div><div class="stat"><b>${place || "-"}</b><span>Place</span></div></div>${teamLine}${xp ? `<p class="sub">+${xp} study XP</p>` : ""}`;
     return;
   }
   const kinds = ["gold", "silver", "bronze"];
