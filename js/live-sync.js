@@ -3,7 +3,7 @@
   if (!fb || !fb.apiKey || String(fb.apiKey).startsWith("YOUR")) return;
   try {
     const V = "10.12.2", base = "https://www.gstatic.com/firebasejs/" + V + "/";
-    const [{ getApp, initializeApp }, { getAuth, signInAnonymously }, { getFirestore, initializeFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, deleteField, collection, getDocs, query, where, onSnapshot, writeBatch, serverTimestamp }] = await Promise.all([
+    const [{ getApp, initializeApp }, { getAuth, signInAnonymously }, { getFirestore, initializeFirestore, disableNetwork, enableNetwork, doc, getDoc, setDoc, updateDoc, deleteDoc, deleteField, collection, getDocs, query, where, onSnapshot, writeBatch, serverTimestamp }] = await Promise.all([
       import(base + "firebase-app.js"),
       import(base + "firebase-auth.js"),
       import(base + "firebase-firestore.js")
@@ -112,6 +112,7 @@
     window.lvWatchAnswers = (code, idx, cb) => onSnapshot(query(collection(hDb, "games", code, "answers"), where("q", "==", idx)), s => cb(s.size), e => console.warn("Answers watch", e));
 
     window.lvPeekGame = async code => { const s = await getDoc(gref(pDb, code)); return s.exists() ? s.data() : null };
+    window.lvReconnect = async () => { await disableNetwork(pDb); await enableNetwork(pDb) };
     window.lvPeekPlayers = async code => (await getDocs(collection(pDb, "games", code, "players"))).docs.map(d => ({ id: d.id, ...d.data() }));
 
     window.lvJoin = async (code, name) => {

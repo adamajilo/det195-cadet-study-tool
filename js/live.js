@@ -304,7 +304,11 @@ async function lvPoll() {
     if (location.hash === "#live" && LV.mode === "play") views.live();
   } catch (e) { }
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) lvPoll() });
+document.addEventListener("visibilitychange", async () => {
+  if (document.hidden || LV.mode !== "play") return;
+  try { if (window.lvReconnect) await window.lvReconnect() } catch (e) { console.warn(e) }
+  lvPoll();
+});
 async function lvJoinGame(code, name) {
   try {
     const uid = await window.lvJoin(code, name);
