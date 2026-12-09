@@ -699,9 +699,9 @@ const HANGAR = {
     credit: {  t: "A-10 Thunderbolt II - Free", by: "bohmerang", src: "https://skfb.ly/oLXBn", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "42deg 74deg auto",
     spots: [
-      { p: "0m -0.3m 3.2m", n: "0 0 1", t: "GAU-8/A 30 mm cannon", d: "Seven-barrel rotary cannon mounted along the nose centerline for close air support." },
-      { p: "0m 0.4m 1.6m", n: "0 1 0", t: "Titanium 'bathtub' cockpit", d: "Heavy armor tub protects the pilot and critical flight controls from ground fire." },
-      { p: "1.2m 0.5m -1.4m", n: "0 1 0", t: "High-mounted turbofans", d: "Positioned high and aft to shield engines from debris and reduce heat signature." }
+      { p: "-9.6m 13.3m -14.6m", n: "0.8m 0.47m -0.2m", t: "GAU-8/A 30 mm cannon", d: "Seven-barrel rotary cannon mounted along the nose centerline for close air support." },
+      { p: "56.6m 19.2m -0.019m", n: "-0.02m 0.98m -0.15m", t: "Titanium 'bathtub' cockpit", d: "Heavy armor tub protects the pilot and critical flight controls from ground fire." },
+      { p: "89m -1.8m -0.9m", n: "0.06m -0.6m 0.7m", t: "High-mounted turbofans", d: "Positioned high and aft to shield engines from debris and reduce heat signature." }
     ]
   },
   "AC-130J": {
@@ -710,8 +710,8 @@ const HANGAR = {
     first: "1954 (C-130 airframe)",
     crew: "8 (2 pilots, 2 CSOs, 4 special mission aviators)",
     fact: "This gunship carries a 30 mm cannon and a 105 mm howitzer, and is built on the same airframe as the C-130 cargo plane.",
-    model: null,
-    credit: "",
+    model: "models/ac-130j.glb",
+    credit: {  t: "Lockheed AC-130J Ghostrider", by: "timonfreud", src: "https://skfb.ly/6VTWB", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "45deg 72deg auto",
     spots: [
       { p: "-1.1m -0.2m -0.5m", n: "-1 0 0", t: "Side-firing weapons & sensors", d: "Precision strike cannons and electro-optical/IR targeting suites." },
