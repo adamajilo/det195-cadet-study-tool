@@ -699,9 +699,9 @@ const HANGAR = {
     credit: {  t: "A-10 Thunderbolt II - Free", by: "bohmerang", src: "https://skfb.ly/oLXBn", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "42deg 74deg auto",
     spots: [
-      { p: "-9.6m 13.3m -14.6m", n: "0.8m 0.47m -0.2m", t: "GAU-8/A 30 mm cannon", d: "Seven-barrel rotary cannon mounted along the nose centerline for close air support." },
+      { p: "89m -1.8m -0.9m", n: "0.06m -0.6m 0.7m", t: "GAU-8/A 30 mm cannon", d: "Seven-barrel rotary cannon mounted along the nose centerline for close air support." },
       { p: "56.6m 19.2m -0.019m", n: "-0.02m 0.98m -0.15m", t: "Titanium 'bathtub' cockpit", d: "Heavy armor tub protects the pilot and critical flight controls from ground fire." },
-      { p: "89m -1.8m -0.9m", n: "0.06m -0.6m 0.7m", t: "High-mounted turbofans", d: "Positioned high and aft to shield engines from debris and reduce heat signature." }
+      { p: "-9.6m 13.3m -14.6m", n: "0.8m 0.47m -0.2m", t: "High-mounted turbofans", d: "Positioned high and aft to shield engines from debris and reduce heat signature." }
     ]
   },
   "AC-130J": {
@@ -714,9 +714,9 @@ const HANGAR = {
     credit: {  t: "Lockheed AC-130J Ghostrider", by: "timonfreud", src: "https://skfb.ly/6VTWB", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "45deg 72deg auto",
     spots: [
-      { p: "-1.1m -0.2m -0.5m", n: "-1 0 0", t: "Side-firing weapons & sensors", d: "Precision strike cannons and electro-optical/IR targeting suites." },
-      { p: "0m 0.4m 2.8m", n: "0 1 0", t: "Precision strike & sensor suite", d: "Supports all-weather target acquisition and standoff precision weapons." },
-      { p: "1.8m 0.1m 0.2m", n: "0 1 0", t: "Four turboprop engines", d: "Provides long loiter time and short-field capability on a C-130J airframe." }
+      { p: "-312m -192m -226m", n: "-0.9m 0.25m -0.05m", t: "Side-firing weapons & sensors", d: "Precision strike cannons and electro-optical/IR targeting suites." },
+      { p: "1023m -174m -211m", n: "0.06m -0.5m -0.8m", t: "Precision strike & sensor suite", d: "Supports all-weather target acquisition and standoff precision weapons." },
+      { p: "636m 70m 1080m", n: "0.4m 0.08m 0.9m", t: "Four turboprop engines", d: "Provides long loiter time and short-field capability on a C-130J airframe." }
     ]
   },
   "B-1": {
@@ -725,8 +725,8 @@ const HANGAR = {
     first: "1974",
     crew: "4",
     fact: "Its wings sweep back for high speed and forward for slow flight and takeoff. Crews call it the Bone, from B-One.",
-    model: null,
-    credit: "",
+    model: "models/b-1.glb",
+    credit: {  t: "Rockwell B-1 Lancer", by: "MaX3Dd", src: "https://skfb.ly/6TqJW", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "42deg 72deg auto",
     spots: [
       { p: "1.8m 0.2m 0.2m", n: "0 1 0", t: "Variable-sweep wings", d: "Adjusts sweep angle between 15 and 67.5 degrees across flight regimes." },
