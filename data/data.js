@@ -996,7 +996,7 @@ const HANGAR = {
     first: "2019",
     crew: "4-5 (pilots, flight engineer, aerial gunners/para-rescue support)",
     fact: "The Jolly Green II replaces the HH-60G Pave Hawk for combat search and rescue, and carries on the name of the Jolly Green Giant rescue helicopters of the Vietnam War.",
-    model: "models/hh-60w.glb",
+    model: "models/hh-60w/hh-60w.glb",
     credit: {  t: "HH-60W", by: "Fabbri", src: "https://skfb.ly/oSyVH", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "40deg 75deg auto",
     spots: [
@@ -1071,7 +1071,7 @@ const HANGAR = {
     first: "2005 (publicly reported)",
     crew: "0 on board (remote ground control)",
     fact: "Few details about this stealth drone are public.",
-    model: "models/rq-170.glb",
+    model: "models/rq-170/rq-170.glb",
     credit: {  t: "RQ_170_Sentinel", by: "Viktor_", src: "https://skfb.ly/prrE6", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "38deg 70deg auto",
     spots: [
