@@ -934,8 +934,9 @@ const HANGAR = {
     mfr: "Lockheed Martin",
     first: "1954 (C-130 airframe); 2011 (MC-130J)",
     crew: "5 (2 pilots, 1 CSO, 2 loadmasters)",
+    note: "The model shown is the HC-130J. The MC-130J looks almost identical, so use the role to tell them apart.",
     fact: "The Commando II flies special operations teams and supplies into hostile areas and can refuel helicopters.",
-    model: "models/mc-130j.glb",
+    model: "models/hc-130j.glb",
     credit: {  t: "MC 130J Exterior", by: "Wildhorn", src: "https://skfb.ly/6GFsR", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "45deg 72deg auto",
     spots: [
@@ -950,7 +951,7 @@ const HANGAR = {
     first: "1954",
     crew: "3-5 (varies by variant and mission)",
     fact: "The C-130 design has been in production since the 1950s, longer than any other military aircraft.",
-    model: "models/c-130h-j.glb",
+    model: "models/c-130h.glb",
     credit: {  t: "Lockheed C-130 Hercules", by: "mgg8", src: "https://skfb.ly/pPPvp", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "45deg 72deg auto",
     spots: [
