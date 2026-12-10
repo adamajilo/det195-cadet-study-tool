@@ -309,9 +309,25 @@ function hangarMedia(c,info,src){
   const tabs=`<div class="row hg-tabs"><button class="tg" data-hm="3d" aria-pressed="${HG.mode==="3d"}">3D</button><button class="tg" data-hm="photo" aria-pressed="${HG.mode==="photo"}">Photo</button></div>`;
   if(HG.mode==="photo")return tabs+photo;
   const spots=(info.spots||[]).map((s,k)=>`<button class="hg-spot" slot="hotspot-${k}" data-position="${esc(s.p)}" data-normal="${esc(s.n||"0 1 0")}" data-visibility-attribute="visible" data-k="${k}" aria-label="${esc(s.t||"Detail")}"></button>`).join("");
-  return tabs+`<div class="hg-3d"><div class="hg-loading" id="hg-loading">Loading 3D model...</div><model-viewer class="hg-mv" id="hg-mv" src="${esc(info.model)}" alt="${esc(c.q)} 3D model" camera-controls touch-action="pan-y"${hangarDev()?"":' auto-rotate auto-rotate-delay="2500"'} shadow-intensity="1"${src?` poster="${esc(src)}"`:""}${info.orbit?` camera-orbit="${esc(info.orbit)}"`:""}>${spots}</model-viewer><div class="hg-callout" id="hg-callout" hidden></div></div>${hangarCredit(info)}`;
+  return tabs+`<div class="hg-3d"><div class="hg-loading" id="hg-loading">Loading 3D model...</div><model-viewer class="hg-mv" id="hg-mv" src="${esc(info.model)}" alt="${esc(c.q)} 3D model" camera-controls touch-action="pan-y"${hangarDev()?"":' auto-rotate auto-rotate-delay="2500"'} shadow-intensity="1" interpolation-decay="100"${src?` poster="${esc(src)}"`:""}${info.orbit?` camera-orbit="${esc(info.orbit)}"`:""}>${spots}</model-viewer><div class="hg-callout" id="hg-callout" hidden></div></div>${hangarCredit(info)}`;
 }
  
+const hgNums=s=>String(s||"").trim().split(/\s+/).map(v=>parseFloat(v)||0);
+function hangarFocus(mv,s){
+  const [px,py,pz]=hgNums(s.p),[nx,ny,nz]=hgNums(s.n||"0 1 0");
+  const len=Math.hypot(nx,ny,nz)||1;
+  const theta=Math.atan2(nx,nz)*180/Math.PI;
+  const phi=Math.min(150,Math.max(25,Math.acos(Math.max(-1,Math.min(1,ny/len)))*180/Math.PI));
+  mv.removeAttribute("auto-rotate");
+  mv.cameraTarget=`${px}m ${py}m ${pz}m`;
+  mv.cameraOrbit=`${theta.toFixed(1)}deg ${phi.toFixed(1)}deg 45%`;
+}
+function hangarReset(mv,info){
+  mv.cameraTarget="auto auto auto";
+  mv.cameraOrbit=info.orbit||"auto auto auto";
+  if(!hangarDev())mv.setAttribute("auto-rotate","");
+}
+
 function hangarMount(info){
   const mv=document.getElementById("hg-mv");
   if(!mv)return;
@@ -326,12 +342,13 @@ function hangarMount(info){
   mv.addEventListener("load",()=>{const l=document.getElementById("hg-loading");if(l)l.remove()});
   mv.addEventListener("error",fail);
   const spots=info.spots||[];
-  mv.querySelectorAll(".hg-spot").forEach(b=>b.onclick=()=>{
+    mv.querySelectorAll(".hg-spot").forEach(b=>b.onclick=()=>{
     const s=spots[+b.dataset.k]||{};
     mv.querySelectorAll(".hg-spot").forEach(x=>x.classList.toggle("on",x===b));
     box.hidden=false;
     box.innerHTML=`<button class="hg-x" aria-label="Close">×</button><b>${esc(s.t||"")}</b><p>${esc(s.d||"")}</p>`;
-    box.querySelector(".hg-x").onclick=()=>{box.hidden=true;b.classList.remove("on")};
+    hangarFocus(mv,s);
+    box.querySelector(".hg-x").onclick=()=>{box.hidden=true;b.classList.remove("on");hangarReset(mv,info)};
   });
   if(hangarDev())mv.addEventListener("click",e=>{
     if(e.target.closest&&e.target.closest(".hg-spot"))return;

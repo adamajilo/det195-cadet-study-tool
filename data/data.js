@@ -799,9 +799,10 @@ const HANGAR = {
     mfr: "Lockheed Martin",
     first: "1954 (C-130 airframe)",
     crew: "Mission-dependent (typically 4+ flight/mission crew)",
+    note: "The model shown is the HC-130J. The EC-130J looks almost identical, but it is covered in massive, highly distinct antenna structures.",
     fact: "The EC-130H Compass Call disrupts enemy communications, and the EC-130J Commando Solo can broadcast radio and TV from the air.",
-    model: null,
-    credit: null,
+    model: "models/hc-130j.glb",
+    credit: {  t: "Lockheed Martin C-130J 'Super Hercules' ", by: "KOG_THORNS", src: "https://skfb.ly/pAXJw", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "45deg 72deg auto",
     spots: [
       { p: "0m 0.6m 1.5m", n: "0 1 0", t: "Electronic/broadcast antennas", d: "Configured for electronic attack or airborne broadcast missions." },
@@ -937,7 +938,7 @@ const HANGAR = {
     note: "The model shown is the HC-130J. The MC-130J looks almost identical, so use the role to tell them apart.",
     fact: "The Commando II flies special operations teams and supplies into hostile areas and can refuel helicopters.",
     model: "models/hc-130j.glb",
-    credit: {  t: "MC 130J Exterior", by: "Wildhorn", src: "https://skfb.ly/6GFsR", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
+    credit: {  t: "Lockheed Martin C-130J 'Super Hercules' ", by: "KOG_THORNS", src: "https://skfb.ly/pAXJw", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "45deg 72deg auto",
     spots: [
       { p: "0m 0.4m 2.6m", n: "0 1 0", t: "Terrain-following radar nose", d: "Supports low-level night and adverse-weather infiltration." },
