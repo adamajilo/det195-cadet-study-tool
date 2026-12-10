@@ -134,3 +134,15 @@ td{border-bottom:1px dashed var(--line)}
   #moreMenu{left:0;right:0;bottom:100%;width:auto;margin:0;border-width:2px 0 0;padding:4px 14px 14px}
   #moreMenu a{min-height:54px;font-size:.85rem}
 }
+
+/* More button matches the nav links */
+.nav-drop-btn{font-weight:600;line-height:inherit;color:#9fb0c4;border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 14px;background:transparent}
+.nav-drop-btn:hover{background:rgba(255,255,255,.08)}
+.nav-drop-btn.on{color:var(--bar-ink);border-bottom-color:var(--bar-ink)}
+:root[data-theme="night"] .nav-drop-btn{color:#b04a42}
+:root[data-theme="night"] .nav-drop-btn.on{color:#ff6b5e}
+
+@media (max-width:760px){
+  .nav-drop-btn{flex-direction:column;gap:2px;font-size:.7rem;letter-spacing:.04em;padding:6px 5px;border-bottom:0;border-top:3px solid transparent}
+  .nav-drop-btn.on{border-top-color:var(--bar-ink)}
+}
