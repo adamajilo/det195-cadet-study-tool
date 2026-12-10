@@ -729,9 +729,9 @@ const HANGAR = {
     credit: {  t: "Rockwell B-1 Lancer", by: "MaX3Dd", src: "https://skfb.ly/6TqJW", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "42deg 72deg auto",
     spots: [
-      { p: "1.8m 0.2m 0.2m", n: "0 1 0", t: "Variable-sweep wings", d: "Adjusts sweep angle between 15 and 67.5 degrees across flight regimes." },
-      { p: "0m -0.3m 0.4m", n: "0 -1 0", t: "Three internal bomb bays", d: "Carries a large payload of precision and standoff munitions internally." },
-      { p: "0m -0.1m -4.5m", n: "0 0 -1", t: "Four afterburning turbofans", d: "Delivers high subsonic/supersonic dash speed for low-level penetration." }
+      { p: "16.4m -2.1m -5.5m", n: "0.4m 0.8m 0.27m", t: "Variable-sweep wings", d: "Adjusts sweep angle between 15 and 67.5 degrees across flight regimes." },
+      { p: "-0.3m -4.3m 11.1m", n: "0m -0.9m -0.01m", t: "Three internal bomb bays", d: "Carries a large payload of precision and standoff munitions internally." },
+      { p: "12.4m -6.8m -30.9m", n: "0m 0m -1m", t: "Four afterburning turbofans", d: "Delivers high subsonic/supersonic dash speed for low-level penetration." }
     ]
   },
   "B-2": {
@@ -740,12 +740,12 @@ const HANGAR = {
     first: "1989",
     crew: "2",
     fact: "Only 21 were built. Its flying-wing shape helps it avoid radar.",
-    model: null,
-    credit: "",
+    model: "models/b-2.glb",
+    credit: {  t: "Northrop Grumman B-2 Spirit - FREE", by: "bohmerang", src: "https://skfb.ly/oR9yV", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "35deg 65deg auto",
     spots: [
       { p: "0m 0.3m 0.5m", n: "0 1 0", t: "Flying-wing planform", d: "Blended wing-body with recessed engines reduces radar signature." },
-      { p: "0m 0.2m 2.2m", n: "0 1 0", t: "Sawtooth leading edge", d: "Reflects radar energy in narrow directions rather than back toward emitters." },
+      { p: "0m 0.2m 2.2m", n: "0 1 0", t: "Sawtooth trailing edge", d: "Reflects radar energy in narrow directions rather than back toward emitters." },
       { p: "0m -0.2m 0.2m", n: "0 -1 0", t: "Internal rotary launchers", d: "Houses conventional and nuclear weapons inside the central fuselage." }
     ]
   },
