@@ -785,7 +785,7 @@ const HANGAR = {
     first: "1973",
     crew: "Up to 112 total (flight + mission crew)",
     fact: "It is built on the 747 and serves as a flying command center for the nation's leaders in an emergency.",
-    model: null,
+    model: "models/e-4.glb",
     credit: null,
     orbit: "45deg 72deg auto",
     spots: [
