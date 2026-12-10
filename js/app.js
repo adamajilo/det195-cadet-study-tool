@@ -348,9 +348,10 @@ function startTest(cards, n, label, typed) {
   const pool = C.filter(baseVis);
   T = { qs: shuffle(cards).slice(0, n).map(c => { const q = buildQ(c, pool, Math.random() < .4); if (typed) q.right = c.a.split("\n").filter(l => !l.trim().startsWith("/")).join(" / "); return q }), i: 0, ans: [], label: typed ? label + " (typed)" : label, typed: !!typed, start: Date.now(), limit: n * 45000, done: false };
   T.end = T.start + T.limit;
+   render();
   clearInterval(tick);
   tick = setInterval(() => { if (T.end - Date.now() <= 0) finish(); else paint() }, 500);
-  render();
+ 
 }
 function finish() {
   if (!T || T.done) return;

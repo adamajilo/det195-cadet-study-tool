@@ -16,34 +16,36 @@
 :root[data-theme="night"]{--stamp:var(--accent)}
 :root[data-theme="gold"]{--stamp:#9a4a1c}
 
-/* page */
+
 body,:root[data-theme="gold"] body{background-color:var(--bg);background-image:linear-gradient(color-mix(in srgb,var(--line) 30%,transparent) 1px,transparent 1px);background-size:100% 28px}
 main::before{content:"DET 195 // BRIEFING ROOM // " attr(data-route);text-transform:uppercase}
 ::selection{background:var(--accent);color:var(--accent-ink)}
 
-/* square everything */
+
 .stat,.tile,.qcard,.week-card,.daily,.done,.opt,.ritem,.modal-card,.tw,.note,.face,.hero,.pd-slot,.ans,.ln,.miss-item,.ti,.btn,.toast,.timer,.chip-streak,.qnav button,.lv-ans,.lv-ans b,.tg,.badge,.utag,.speak,.spk,.stamp,.seg,.prog,.prog i,.pic,#jq{border-radius:0}
 
-/* hard rules */
+
 .stat,.tile,.qcard,.week-card,.daily,.done,.tw,.face,.modal-card,.pd-slot{border:2px solid var(--ink)}
 .opt,.ritem,.ans,.miss-item,.ti,#jq{border:1px solid var(--ink)}
 .ti{border-width:2px}
 .ln{border:1px solid var(--line)}
 .ans{border-left:6px solid var(--ink)}
 .miss-item{border-left:6px solid var(--bad)}
+.ans.sel{background:color-mix(in srgb,var(--accent) 22%,var(--card));border-color:var(--accent);border-left-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ans.sel::after{content:"SELECTED";flex:none;font:700 .68rem var(--m);letter-spacing:.14em;color:var(--accent)}
 
-/* top bar and nav */
+
 .top{border-bottom:4px double color-mix(in srgb,var(--bar-ink) 45%,transparent)}
 .brand b{text-transform:uppercase;letter-spacing:.06em}
 .nav a,.nav-drop-btn{font-family:var(--d);text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
 .nav a[aria-current=page]{color:var(--bar-ink);border-bottom-color:var(--bar-ink)}
 .chip-streak{background:transparent;border:0px solid color-mix(in srgb,var(--bar-ink) 40%,transparent)}
 
-/* headings */
+
 .h{text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
 .h::before{content:"§";color:var(--stamp);margin-right:.4em}
 
-/* hero */
+
 .hero{clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%);background-image:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.04) 14px 15px)}
 .hero h2{font-size:2.3rem;text-transform:uppercase;letter-spacing:.02em}
 .hero .kick,.daily .kick{font:700 .72rem var(--m);letter-spacing:.16em}
@@ -51,7 +53,7 @@ main::before{content:"DET 195 // BRIEFING ROOM // " attr(data-route);text-transf
 .hero .kick::before{content:"■ ";color:var(--stamp)}
 .hero .btn.go{background:var(--bar-ink);border-color:var(--bar-ink);color:var(--bar)}
 
-/* buttons and toggles */
+
 .btn,.tg{font-family:var(--d);text-transform:uppercase;letter-spacing:.08em}
 .btn{font-size:.95rem;font-weight:700}
 .btn.go,.btn.hit{clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
@@ -60,7 +62,7 @@ main::before{content:"DET 195 // BRIEFING ROOM // " attr(data-route);text-transf
 .btn:active{transform:translateY(1px)}
 .tg{font-size:.78rem;font-weight:700;border:1px solid var(--ink)}
 
-/* stats */
+
 .stat{background:var(--card);display:flex;flex-direction:column-reverse;gap:6px}
 .stat b{font-family:var(--m)}
 .stat span{font:600 .66rem var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -68,7 +70,7 @@ main::before{content:"DET 195 // BRIEFING ROOM // " attr(data-route);text-transf
 .stats .stat{border:0;border-right:2px solid var(--ink)}
 .stats .stat:last-child{border-right:0}
 
-/* topic tiles */
+
 .tiles{counter-reset:topic}
 .tile{counter-increment:topic;background:var(--card)}
 .tile::before{content:"TOPIC " counter(topic,decimal-leading-zero);font:600 .64rem var(--m);letter-spacing:.16em;color:var(--muted)}
@@ -78,19 +80,19 @@ main::before{content:"DET 195 // BRIEFING ROOM // " attr(data-route);text-transf
 .stamp{top:10px;right:10px;transform:rotate(-8deg);color:var(--stamp);background:color-mix(in srgb,var(--card) 85%,transparent);border:2px solid var(--stamp);font:700 .72rem var(--m);letter-spacing:.16em;padding:1px 7px}
 .seg{height:10px;border:1px solid var(--ink)}
 
-/* flashcards: index cards */
+
 .face{box-shadow:none;border-top:6px solid var(--accent);background-image:repeating-linear-gradient(to bottom,transparent 0 35px,color-mix(in srgb,var(--accent) 14%,transparent) 35px 36px)}
 .prog{height:8px;border:1px solid var(--ink);background:var(--card)}
 
-/* notices: double-ruled frame, no stripe */
+
 .note{background:var(--surface);border:1px solid var(--ink);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--line)}
 .lb-timer{font-family:var(--m);color:var(--accent);letter-spacing:.06em}
 
-/* tables */
+
 th{font:700 .72rem var(--m);letter-spacing:.14em;text-transform:uppercase;background:var(--surface);border-bottom:2px solid var(--ink)}
 td{border-bottom:1px dashed var(--line)}
 
-/* leaderboard, badges, misc */
+
 .pd-slot{background:var(--card)}
 .pd-gold{border-top-width:6px}
 .pd-name{text-transform:uppercase;letter-spacing:.03em}
@@ -119,7 +121,7 @@ td{border-bottom:1px dashed var(--line)}
   #acct{flex-basis:100%}
 }
 
-/* More menu */
+
 #moreMenu{width:300px;padding:4px 12px 12px;background:var(--bar);color:var(--bar-ink);border:2px solid var(--bar-ink);border-radius:0;max-height:70vh;overflow-y:auto}
 #moreMenu .mm-group{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #moreMenu p{grid-column:1/-1;margin:10px 0 0;font:600 .85rem var(--d);opacity:.7;border-bottom:1px solid color-mix(in srgb,var(--bar-ink) 30%,transparent)}
