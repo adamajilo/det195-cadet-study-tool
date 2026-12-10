@@ -744,9 +744,9 @@ const HANGAR = {
     credit: {  t: "Northrop Grumman B-2 Spirit - FREE", by: "bohmerang", src: "https://skfb.ly/oR9yV", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "35deg 65deg auto",
     spots: [
-      { p: "0m 0.3m 0.5m", n: "0 1 0", t: "Flying-wing planform", d: "Blended wing-body with recessed engines reduces radar signature." },
-      { p: "0m 0.2m 2.2m", n: "0 1 0", t: "Sawtooth trailing edge", d: "Reflects radar energy in narrow directions rather than back toward emitters." },
-      { p: "0m -0.2m 0.2m", n: "0 -1 0", t: "Internal rotary launchers", d: "Houses conventional and nuclear weapons inside the central fuselage." }
+      { p: "3.8m 1.5m -120m", n: "0.3m 0.9m -0.2m", t: "Flying-wing planform", d: "Blended wing-body with recessed engines reduces radar signature." },
+      { p: "-100m 0.2m 0.6m", n: "-0.1m 0.9m 0.08m", t: "Sawtooth trailing edge", d: "Reflects radar energy in narrow directions rather than back toward emitters." },
+      { p: "-14.5m -10.4m 37.6m", n: "-0.04m -0.9m 0.09m", t: "Internal rotary launchers", d: "Houses conventional and nuclear weapons inside the central fuselage." }
     ]
   },
   "B-52": {
@@ -759,9 +759,9 @@ const HANGAR = {
     credit: {  t: "Boeing B-52 Stratofortress", by: "bohmerang", src: "https://skfb.ly/oLo8p", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "45deg 74deg auto",
     spots: [
-      { p: "0m 1.8m -5.5m", n: "0 0 -1", t: "Tall vertical fin", d: "Houses rudder control surfaces for the long-range heavy bomber." },
-      { p: "2.4m -0.2m 0.4m", n: "0 -1 0", t: "Eight wing-mounted turbofans", d: "Paired in four pods under the swept wings for intercontinental range." },
-      { p: "0m -0.3m 0.2m", n: "0 -1 0", t: "Internal bay & wing pylons", d: "Carries gravity bombs, cruise missiles, and precision-guided munitions." }
+      { p: "0.00m 4.17m 11.57m", n: "0.61m 0.52m -0.60m", t: "Tall vertical fin", d: "Houses rudder control surfaces for the long-range heavy bomber." },
+      { p: "10.65m -0.49m -13.14m", n: "-0.28m 0.81m -0.51m", t: "Eight wing-mounted turbofans", d: "Paired in four pods under the swept wings for intercontinental range." },
+      { p: "-5.82m 0.10m -7.87m", n: "-0.02m -1.00m 0.00m", t: "Internal bay & wing pylons", d: "Carries gravity bombs, cruise missiles, and precision-guided munitions." }
     ]
   },
   "E-3": {
@@ -774,9 +774,9 @@ const HANGAR = {
     credit: {  t: "Boeing E-3A Sentry AWACS", by: "Muhamad Mirza Arrafi", src: "https://skfb.ly/pyHBY", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "45deg 70deg auto",
     spots: [
-      { p: "0m 2.2m -1.2m", n: "0 1 0", t: "Rotating radome", d: "30-foot-wide surveillance radar dome mounted above the aft fuselage." },
-      { p: "0m 0.5m 1.8m", n: "0 1 0", t: "Battle management cabin", d: "Mission crew consoles track airborne and surface targets and coordinate fighters." },
-      { p: "0m 0.4m 3.8m", n: "0 1 0", t: "Aerial refueling receptacle", d: "Extends endurance for long-duration airborne warning orbits." }
+      { p: "10.44m 10.86m 0.03m", n: "-0.02m 1.00m 0.00m", t: "Rotating radome", d: "30-foot-wide surveillance radar dome mounted above the aft fuselage." },
+      { p: "-11.47m 3.87m 2.07m", n: "-0.04m 0.00m 1.00m", t: "Battle management cabin", d: "Mission crew consoles track airborne and surface targets and coordinate fighters." },
+      { p: "-13.98m 5.48m 0.04m", n: "-0.13m 0.99m 0.08m", t: "Aerial refueling receptacle", d: "Extends endurance for long-duration airborne warning orbits." }
     ]
   },
   "E-4": {
@@ -789,9 +789,9 @@ const HANGAR = {
     credit: null,
     orbit: "45deg 72deg auto",
     spots: [
-      { p: "0m 1.5m 2.5m", n: "0 1 0", t: "Upper deck & SATCOM hump", d: "Houses command stations and hardened satellite communications gear." },
-      { p: "0m 0.2m 0.2m", n: "0 1 0", t: "EMP & thermal hardening", d: "Airframe and electronics are shielded against electromagnetic pulse and thermal effects." },
-      { p: "0m 0.3m 1.2m", n: "0 1 0", t: "Multi-deck command center", d: "Provides work, briefing, and communications spaces for senior decision-makers." }
+      { p: "0.00m 10.85m 14.30m", n: "0.00m 0.87m 0.49m", t: "Upper deck & SATCOM hump", d: "Houses command stations and hardened satellite communications gear." },
+      { p: "2.74m 7.77m -17.82m", n: "0.85m 0.53m 0.00m", t: "EMP & thermal hardening", d: "Airframe and electronics are shielded against electromagnetic pulse and thermal effects." },
+      { p: "2.94m 7.39m 12.04m", n: "0.91m 0.41m 0.00m", t: "Multi-deck command center", d: "Provides work, briefing, and communications spaces for senior decision-makers." }
     ]
   },
   "EC-130H/J": {
@@ -805,9 +805,9 @@ const HANGAR = {
     credit: {  t: "Lockheed Martin C-130J 'Super Hercules' ", by: "KOG_THORNS", src: "https://skfb.ly/pAXJw", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "45deg 72deg auto",
     spots: [
-      { p: "0m 0.6m 1.5m", n: "0 1 0", t: "Electronic/broadcast antennas", d: "Configured for electronic attack or airborne broadcast missions." },
-      { p: "0m 0.2m -1.5m", n: "0 1 0", t: "Wire & blade antenna arrays", d: "Supports high-power radio/TV transmission or communications jamming." },
-      { p: "0m 0.3m 2.4m", n: "0 1 0", t: "Mission operator stations", d: "Controls signal jamming or media broadcast waveforms in flight." }
+      { p: "-95.42m 98.30m -30.40m", n: "0.00m 1.00m -0.03m", t: "Electronic/broadcast antennas", d: "Configured for electronic attack or airborne broadcast missions." },
+      { p: "-0.85m 204.08m -288.51m", n: "-0.52m 0.41m 0.75m", t: "Wire & blade antenna arrays", d: "Supports high-power radio/TV transmission or communications jamming." },
+      { p: "31.04m 83.23m -139.29m", n: "0.73m 0.68m 0.04m", t: "Mission operator stations", d: "Controls signal jamming or media broadcast waveforms in flight." }
     ]
   },
   "EA-37B": {
@@ -821,9 +821,9 @@ const HANGAR = {
     credit: {  t: "Gulfstream 550", by: "DPMA", src: "https://skfb.ly/nlkjecb", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "42deg 72deg auto",
     spots: [
-      { p: "1.4m 0.2m -0.4m", n: "1 0 0", t: "Electronic warfare pods", d: "Fairings along the fuselage house standoff jamming and EW hardware." },
-      { p: "0m 0.2m 1.4m", n: "0 1 0", t: "G550 high-altitude jet airframe", d: "Flies higher and faster than legacy turboprops to reach standoff ranges." },
-      { p: "-1.4m 0.2m -0.4m", n: "-1 0 0", t: "Standoff jamming suite", d: "Disrupts enemy command, radar, and communications systems." }
+      { p: "-0.23m 4.36m 15.75m", n: "-0.21m 0.98m 0.01m", t: "Electronic warfare pods", d: "Fairings along the fuselage house standoff jamming and EW hardware." },
+      { p: "-25.43m -2.13m -16.55m", n: "-0.01m 1.00m 0.02m", t: "G550 high-altitude jet airframe", d: "Flies higher and faster than legacy turboprops to reach standoff ranges." },
+      { p: "-0.24m 4.55m -22.94m", n: "-0.13m 0.99m -0.05m", t: "Standoff jamming suite", d: "Disrupts enemy command, radar, and communications systems." }
     ]
   },
   "RC-135": {
@@ -836,9 +836,9 @@ const HANGAR = {
     credit: {  t: "RC-135", by: "Tim Samedov", src: "https://skfb.ly/p8MrA", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "45deg 72deg auto",
     spots: [
-      { p: "0m 0.8m 3.4m", n: "0 1 0", t: "Chin & cheek sensor fairings", d: "Houses signals-intelligence antennas and radomes." },
-      { p: "0m 0.3m 0.5m", n: "0 1 0", t: "SIGINT mission workstations", d: "Operators intercept, locate, and analyze electronic emissions in real time." },
-      { p: "0m 0.4m -2.5m", n: "0 1 0", t: "Aft fuselage antenna arrays", d: "Supports directional reception and communications relay." }
+      { p: "0.04m 1.25m 15.81m", n: "0.00m -1.00m 0.05m", t: "Chin & cheek sensor fairings", d: "Houses signals-intelligence antennas and radomes." },
+      { p: "1.80m 4.09m -1.77m", n: "0.92m 0.38m 0.00m", t: "SIGINT mission workstations", d: "Operators intercept, locate, and analyze electronic emissions in real time." },
+      { p: "1.51m 4.56m -11.43m", n: "0.80m 0.60m -0.04m", t: "Aft fuselage antenna arrays", d: "Supports directional reception and communications relay." }
     ]
   },
   "U-2": {
@@ -851,9 +851,9 @@ const HANGAR = {
     credit: {  t: "U-2 Dragonlady - FREE", by: "bohmerang", src: "https://skfb.ly/pysq6", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "40deg 74deg auto",
     spots: [
-      { p: "2.8m 0.3m 0.2m", n: "0 1 0", t: "High-aspect-ratio glider wing", d: "Long, slender wing optimized for sustained high-altitude flight." },
-      { p: "0m -0.3m 0.8m", n: "0 -1 0", t: "Modular sensor bays", d: "Carries optical, radar, or atmospheric sampling payloads." },
-      { p: "0m -0.4m 0.2m", n: "0 -1 0", t: "Bicycle landing gear & pogo wheels", d: "Uses centerline gear and removable wingtip pogos that drop off after takeoff." }
+      { p: "0.04m 1.25m 15.81m", n: "0.00m -1.00m 0.05m", t: "High-aspect-ratio glider wing", d: "Long, slender wing optimized for sustained high-altitude flight." },
+      { p: "-4.18m -0.69m -0.14m", n: "0.00m -1.00m 0.02m", t: "Modular sensor bays", d: "Carries optical, radar, or atmospheric sampling payloads." },
+      { p: "0.02m -0.75m -3.29m", n: "0.10m -1.00m 0.01m", t: "Bicycle landing gear & pogo wheels", d: "Uses centerline gear and removable wingtip pogos that drop off after takeoff." }
     ]
   },
   "U-28A": {
@@ -867,9 +867,9 @@ const HANGAR = {
     credit: {  t: "pc12", by: "manilov.ap", src: "https://skfb.ly/YXDX", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "42deg 74deg auto",
     spots: [
-      { p: "0m -0.4m 1.6m", n: "0 -1 0", t: "ISR sensor turret", d: "Under-fuselage optical/infrared surveillance payload." },
-      { p: "0m 0.2m 0.4m", n: "0 1 0", t: "PC-12 single-turboprop airframe", d: "Operates from short or austere runways with low acoustic signature." },
-      { p: "0m 0.3m -1.4m", n: "0 1 0", t: "Communications & data-link gear", d: "Streams full-motion video and intelligence directly to ground teams." }
+      { p: "2.13m 1.18m -1.31m", n: "0.23m -0.97m -0.04m", t: "ISR sensor turret", d: "Under-fuselage optical/infrared surveillance payload." },
+      { p: "-1.49m 2.66m 0.68m", n: "-0.06m 0.99m -0.11m", t: "PC-12 single-turboprop airframe", d: "Operates from short or austere runways with low acoustic signature." },
+      { p: "1.15m 2.64m -0.83m", n: "-0.17m 0.98m -0.13m", t: "Communications & data-link gear", d: "Streams full-motion video and intelligence directly to ground teams." }
     ]
   },
   "MC-12W": {
@@ -882,9 +882,9 @@ const HANGAR = {
     credit: {  t: "King Air 350", by: "smart1", src: "https://skfb.ly/L9CU", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "42deg 74deg auto",
     spots: [
-      { p: "0m -0.4m 1.5m", n: "0 -1 0", t: "Full-motion video turret", d: "Provides real-time reconnaissance imagery to ground units." },
-      { p: "1.5m 0.1m 0.3m", n: "0 1 0", t: "Twin PT6A turboprops", d: "Enables quiet, fuel-efficient orbit endurance at medium altitudes." },
-      { p: "0m 0.2m -1.2m", n: "0 1 0", t: "Tactical relay & sensor suite", d: "Links airborne sensors with ground tactical operations centers." }
+      { p: "0.03m -1.12m -1.27m", n: "0.05m -1.00m 0.00m", t: "Full-motion video turret", d: "Provides real-time reconnaissance imagery to ground units." },
+      { p: "-2.64m -0.53m -3.35m", n: "-0.79m -0.45m -0.43m", t: "Twin PT6A turboprops", d: "Enables quiet, fuel-efficient orbit endurance at medium altitudes." },
+      { p: "-0.27m 0.60m 4.46m", n: "-0.32m 0.94m 0.10m", t: "Tactical relay & sensor suite", d: "Links airborne sensors with ground tactical operations centers." }
     ]
   },
   "KC-46": {
@@ -897,9 +897,9 @@ const HANGAR = {
     credit: {  t: "Boeing KC-46A Pegasus", by: "Muhamad Mirza Arrafi", src: "https://skfb.ly/pHWr9", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "45deg 72deg auto",
     spots: [
-      { p: "0m -0.5m -4.2m", n: "0 0 -1", t: "Fly-by-wire refueling boom", d: "Transfers fuel from the tail while wing/centerline pods offer drogue refueling." },
-      { p: "0m 0.4m -2.2m", n: "0 1 0", t: "Remote vision system (RVS)", d: "Cameras and displays let the boom operator guide refueling from the cabin." },
-      { p: "0m -0.2m 0.2m", n: "0 -1 0", t: "Main-deck cargo & passenger bay", d: "Carries pallets, aeromedical patients, or passengers alongside fuel." }
+      { p: "-0.07m 2.18m -18.15m", n: "0.34m -0.91m 0.25m", t: "Fly-by-wire refueling boom", d: "Transfers fuel from the tail while wing/centerline pods offer drogue refueling." },
+      { p: "-2.02m 6.12m 8.88m", n: "-0.65m 0.46m 0.61m", t: "Remote vision system (RVS)", d: "Cameras and displays let the boom operator guide refueling from the cabin." },
+      { p: "-2.17m 5.86m -9.56m", n: "-0.90m 0.44m 0.00m", t: "Main-deck cargo & passenger bay", d: "Carries pallets, aeromedical patients, or passengers alongside fuel." }
     ]
   },
   "KC-135": {
@@ -912,9 +912,9 @@ const HANGAR = {
     credit: {  t: "Boeing KC-135R Stratotanker", by: "Muhamad Mirza Arrafi", src: "https://skfb.ly/pyuR8", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "45deg 72deg auto",
     spots: [
-      { p: "0m -0.4m -4.0m", n: "0 0 -1", t: "Flying boom station", d: "Boom operator views receivers from the rear compartment." },
-      { p: "0m -0.2m 0.2m", n: "0 -1 0", t: "Internal fuel tanks", d: "Large fuselage and wing tanks supply fuel for long-range air bridges." },
-      { p: "0m 0.3m 2.4m", n: "0 1 0", t: "Avionics & cockpit upgrades", d: "Modernized glass cockpit and navigation systems keep the fleet flying." }
+      { p: "-0.12m 1.77m -12.83m", n: "-0.34m -0.76m -0.55m", t: "Flying boom station", d: "Boom operator views receivers from the rear compartment." },
+      { p: "-0.06m 1.03m 0.92m", n: "0.00m -1.00m 0.00m", t: "Internal fuel tanks", d: "Large fuselage and wing tanks supply fuel for long-range air bridges." },
+      { p: "0.03m 4.41m 15.61m", n: "0.15m 0.88m 0.45m", t: "Avionics & cockpit upgrades", d: "Modernized glass cockpit and navigation systems keep the fleet flying." }
     ]
   },
   "HC-130J": {
@@ -927,9 +927,9 @@ const HANGAR = {
     credit: {  t: "Lockheed Martin C-130J 'Super Hercules' ", by: "KOG_THORNS", src: "https://skfb.ly/pAXJw", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "45deg 72deg auto",
     spots: [
-      { p: "1.6m -0.2m 0.5m", n: "1 0 0", t: "Wing refueling pod", d: "Enables helicopter air-to-air refueling." },
-      { p: "-1.6m -0.2m 0.5m", n: "-1 0 0", t: "Port wing drogue station", d: "Supports simultaneous or flexible helicopter refueling orbits." },
-      { p: "0m -0.4m -3.4m", n: "0 0 -1", t: "Rear ramp & pararescue drop", d: "Deploys pararescuemen and rescue equipment into austere sites." }
+      { p: "-113.46m 84.18m -76.82m", n: "0.00m -1.00m -0.09m", t: "Wing refueling pod", d: "Enables helicopter air-to-air refueling." },
+      { p: "186.83m 87.75m -57.73m", n: "0.06m -1.00m -0.05m", t: "Port wing drogue station", d: "Supports simultaneous or flexible helicopter refueling orbits." },
+      { p: "-0.90m 59.39m -235.43m", n: "-0.03m -0.92m -0.39m", t: "Rear ramp & pararescue drop", d: "Deploys pararescuemen and rescue equipment into austere sites." }
     ]
   },
   "MC-130J": {
@@ -943,9 +943,9 @@ const HANGAR = {
     credit: {  t: "Lockheed Martin C-130J 'Super Hercules' ", by: "KOG_THORNS", src: "https://skfb.ly/pAXJw", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "45deg 72deg auto",
     spots: [
-      { p: "0m 0.4m 2.6m", n: "0 1 0", t: "Terrain-following radar nose", d: "Supports low-level night and adverse-weather infiltration." },
-      { p: "1.6m -0.2m 0.5m", n: "1 0 0", t: "Aerial refueling pods", d: "Refuels special operations helicopters and tiltrotors." },
-      { p: "0m -0.4m -3.4m", n: "0 0 -1", t: "Low-level cargo & team drop", d: "Delivers special forces and resupply via ramp or airdrop." }
+      { p: "0.38m 28.84m 202.38m", n: "0.14m -0.93m 0.33m", t: "Terrain-following radar nose", d: "Supports low-level night and adverse-weather infiltration." },
+      { p: "141.67m 85.67m -71.19m", n: "0.06m -1.00m -0.07m", t: "Aerial refueling pods", d: "Refuels special operations helicopters and tiltrotors." },
+      { p: "1.77m 65.49m -249.43m", n: "0.02m -0.92m -0.40m", t: "Low-level cargo & team drop", d: "Delivers special forces and resupply via ramp or airdrop." }
     ]
   },
   "C-130H/J": {
@@ -958,9 +958,9 @@ const HANGAR = {
     credit: {  t: "Lockheed C-130 Hercules", by: "mgg8", src: "https://skfb.ly/pPPvp", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "45deg 72deg auto",
     spots: [
-      { p: "0m -0.4m -3.4m", n: "0 0 -1", t: "Rear cargo ramp", d: "Allows vehicle roll-on/roll-off and airdrop operations." },
-      { p: "1.8m 0.1m 0.2m", n: "0 1 0", t: "Four turboprop engines", d: "Provides strong short-takeoff and landing performance on rough strips." },
-      { p: "0m 0.3m 0.4m", n: "0 1 0", t: "High-wing tactical airframe", d: "Keeps cargo floor low to the ground and propellers clear of obstacles." }
+      { p: "-0.08m 2.85m -10.14m", n: "0.00m -0.92m -0.40m", t: "Rear cargo ramp", d: "Allows vehicle roll-on/roll-off and airdrop operations." },
+      { p: "-10.13m 4.00m 5.92m", n: "0.13m -0.72m 0.68m", t: "Four turboprop engines", d: "Provides strong short-takeoff and landing performance on rough strips." },
+      { p: "4.07m 4.59m -12.76m", n: "0.04m 0.99m 0.09m", t: "High-wing tactical airframe", d: "Keeps cargo floor low to the ground and propellers clear of obstacles." }
     ]
   },
   "C-17": {
@@ -988,9 +988,9 @@ const HANGAR = {
     credit: {  t: "Lockheed Martin C-5b Galaxy", by: "piggyrockstarYT", src: "https://skfb.ly/pQCoG", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "45deg 72deg auto",
     spots: [
-      { p: "0m 0.5m 4.5m", n: "0 1 0", t: "Visor nose & ramp", d: "Opens at both ends for drive-through outsize cargo loading." },
-      { p: "0m -0.5m 0.5m", n: "0 -1 0", t: "28-wheel landing gear", d: "Distributes heavy outsize loads to operate from standard airfields." },
-      { p: "0m 0.4m 1.5m", n: "0 1 0", t: "Upper & lower cargo decks", d: "Accommodates oversize equipment above and troop seating or cargo below." }
+      { p: "30.32m 5.10m -0.20m", n: "0.53m 0.84m -0.10m", t: "Visor nose & ramp", d: "Opens at both ends for drive-through outsize cargo loading." },
+      { p: "-0.38m -3.86m -3.79m", n: "0.88m -0.47m 0.00m", t: "28-wheel landing gear", d: "Distributes heavy outsize loads to operate from standard airfields." },
+      { p: "-7.05m 5.11m -1.78m", n: "0.03m 0.80m -0.60m", t: "Upper & lower cargo decks", d: "Accommodates oversize equipment above and troop seating or cargo below." }
     ]
   },
   "HH-60W": {
@@ -1003,9 +1003,9 @@ const HANGAR = {
     credit: {  t: "HH-60W", by: "Fabbri", src: "https://skfb.ly/oSyVH", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "40deg 75deg auto",
     spots: [
-      { p: "0m 1.1m 0.4m", n: "0 1 0", t: "Main rotor & rescue hoist", d: "Supports vertical lift and personnel recovery." },
-      { p: "0m 0.3m 1.6m", n: "0 0 1", t: "Retractable refueling probe", d: "Allows aerial refueling for extended combat rescue range." },
-      { p: "0m -0.2m 0.2m", n: "0 -1 0", t: "Expanded fuel & cabin capacity", d: "Holds more fuel than the HH-60G for longer reach and survival gear." }
+      { p: "-0.01m 0.62m 0.33m", n: "-0.06m 0.99m -0.09m", t: "Main rotor & rescue hoist", d: "Supports vertical lift and personnel recovery." },
+      { p: "-0.23m 0.11m 1.43m", n: "-0.99m 0.00m 0.16m", t: "Retractable refueling probe", d: "Allows aerial refueling for extended combat rescue range." },
+      { p: "0.12m 0.23m -0.17m", n: "0.82m 0.03m -0.57m", t: "Expanded fuel & cabin capacity", d: "Holds more fuel than the HH-60G for longer reach and survival gear." }
     ]
   },
   "UH-1N": {
@@ -1018,9 +1018,9 @@ const HANGAR = {
     credit: {  t: "Bell UH-1N Twin Huey", by: "helijah", src: "https://skfb.ly/6WOCr", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "40deg 75deg auto",
     spots: [
-      { p: "0m 0.9m 0.3m", n: "0 1 0", t: "Twin-engine rotor system", d: "Provides twin-turbine redundancy over the original single-engine Huey." },
-      { p: "0m 0.2m -2.2m", n: "0 0 -1", t: "Tail rotor boom", d: "Counters main rotor torque and provides yaw control." },
-      { p: "0m -0.1m 0.2m", n: "0 -1 0", t: "Sliding cabin doors", d: "Allows fast loading of crews, supplies, or defensive mounts." }
+      { p: "-4.99m 0.80m -0.09m", n: "-0.78m 0.60m -0.16m", t: "Twin-engine rotor system", d: "Provides twin-turbine redundancy over the original single-engine Huey." },
+      { p: "4.28m 1.57m -0.67m", n: "0.42m 0.91m 0.00m", t: "Tail rotor boom", d: "Counters main rotor torque and provides yaw control." },
+      { p: "-5.85m -1.06m 1.19m", n: "-0.20m 0.00m 0.98m", t: "Sliding cabin doors", d: "Allows fast loading of crews, supplies, or defensive mounts." }
     ]
   },
   "CV-22B": {
@@ -1033,9 +1033,9 @@ const HANGAR = {
     credit: {  t: "Bell Boeing V-22 Osprey Military Helicopter", by: "Muhamad Mirza Arrafi", src: "https://skfb.ly/psTXv", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "42deg 73deg auto",
     spots: [
-      { p: "2.2m 0.5m 0.2m", n: "1 0 0", t: "Tiltrotor nacelle", d: "Rotates between vertical helicopter mode and horizontal airplane mode." },
-      { p: "0m 0.3m 1.8m", n: "0 0 1", t: "Terrain-following radar nose", d: "Supports low-altitude night and bad-weather special operations." },
-      { p: "-2.2m 0.5m 0.2m", n: "-1 0 0", t: "Proprotor & wing fold", d: "Combines high cruise speed with vertical takeoff and landing." }
+      { p: "258.20m 177.45m -66.94m", n: "-0.22m -0.13m -0.97m", t: "Tiltrotor nacelle", d: "Rotates between vertical helicopter mode and horizontal airplane mode." },
+      { p: "6.02m 42.70m -269.97m", n: "0.16m -0.19m -0.97m", t: "Terrain-following radar nose", d: "Supports low-altitude night and bad-weather special operations." },
+      { p: "-231.83m 169.46m -24.40m", n: "0.04m 0.99m 0.10m", t: "Proprotor & wing fold", d: "Combines high cruise speed with vertical takeoff and landing." }
     ]
   },
   "MQ-9": {
@@ -1048,9 +1048,9 @@ const HANGAR = {
     credit: {  t: "MQ-9 Reaper", by: "Tyler V Howell", src: "https://skfb.ly/6RtWo", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "40deg 74deg auto",
     spots: [
-      { p: "0m 0.2m -2.4m", n: "0 0 -1", t: "Pusher turboprop & V-tail", d: "Rear-mounted propeller and inverted V-tail layout." },
-      { p: "0m -0.3m 1.4m", n: "0 -1 0", t: "Multi-spectral targeting ball", d: "Stabilized electro-optical/infrared camera and laser designator." },
-      { p: "0m 0.3m 0.8m", n: "0 1 0", t: "SATCOM data-link dome", d: "Enables beyond-line-of-sight control via satellite." }
+      { p: "-2.75m 0.05m -0.05m", n: "-0.50m 0.54m -0.67m", t: "Pusher turboprop & V-tail", d: "Rear-mounted propeller and inverted V-tail layout." },
+      { p: "1.57m -0.50m 0.00m", n: "0.52m -0.85m -0.06m", t: "Multi-spectral targeting ball", d: "Stabilized electro-optical/infrared camera and laser designator." },
+      { p: "2.17m 0.23m -0.01m", n: "0.24m 0.97m -0.08m", t: "SATCOM data-link dome", d: "Enables beyond-line-of-sight control via satellite." }
     ]
   },
   "RQ-4": {
@@ -1063,9 +1063,9 @@ const HANGAR = {
     credit: {  t: "Northrop Grumman RQ-4B Global Hawk", by: "mgg8", src: "https://skfb.ly/pR7VD", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "42deg 72deg auto",
     spots: [
-      { p: "0m 0.4m 1.8m", n: "0 1 0", t: "Nose radome & long wings", d: "High-endurance airframe built for long-range ISR." },
-      { p: "0m 0.5m -0.4m", n: "0 1 0", t: "Dorsal SATCOM radome", d: "Maintains satellite command and sensor data relay at high altitude." },
-      { p: "0m -0.2m 1.2m", n: "0 -1 0", t: "Wide-area radar & EO/IR suite", d: "Surveys large regions persistently from high altitude." }
+      { p: "0.04m 2.68m 6.48m", n: "0.03m 0.86m 0.51m", t: "Nose radome & long wings", d: "High-endurance airframe built for long-range ISR." },
+      { p: "-0.09m 2.40m 0.90m", n: "-0.02m 1.00m -0.07m", t: "Dorsal SATCOM radome", d: "Maintains satellite command and sensor data relay at high altitude." },
+      { p: "-0.03m 0.65m -3.64m", n: "-0.04m -1.00m 0.00m", t: "Wide-area radar & EO/IR suite", d: "Surveys large regions persistently from high altitude." }
     ]
   },
   "RQ-170": {
@@ -1078,9 +1078,9 @@ const HANGAR = {
     credit: {  t: "RQ_170_Sentinel", by: "Viktor_", src: "https://skfb.ly/prrE6", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/" },
     orbit: "38deg 70deg auto",
     spots: [
-      { p: "0m 0.2m 0.2m", n: "0 1 0", t: "Tailless stealth planform", d: "Low-observable flying-wing profile." },
-      { p: "0m 0.2m 1.2m", n: "0 1 0", t: "Flush sensor & antenna apertures", d: "Blended openings help preserve low-observable geometry." },
-      { p: "0m 0.1m -1.4m", n: "0 0 -1", t: "Shielded rear exhaust", d: "Designed to reduce rear thermal and radar signatures." }
+      { p: "1.77m 0.08m -2.18m", n: "0.25m 0.96m -0.09m", t: "Tailless stealth planform", d: "Low-observable flying-wing profile." },
+      { p: "-3.82m 1.22m -0.13m", n: "-0.03m 0.98m -0.20m", t: "Flush sensor & antenna apertures", d: "Blended openings help preserve low-observable geometry." },
+      { p: "2.67m 0.03m -0.05m", n: "0.04m 1.00m 0.00m", t: "Shielded rear exhaust", d: "Designed to reduce rear thermal and radar signatures." }
     ]
   }
 };
