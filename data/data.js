@@ -851,7 +851,7 @@ const HANGAR = {
     credit: {  t: "U-2 Dragonlady - FREE", by: "bohmerang", src: "https://skfb.ly/pysq6", lic: "CC BY-NC-SA 4.0", licUrl: "http://creativecommons.org/licenses/by-nc-sa/4.0/"},
     orbit: "40deg 74deg auto",
     spots: [
-      { p: "0.04m 1.25m 15.81m", n: "0.00m -1.00m 0.05m", t: "High-aspect-ratio glider wing", d: "Long, slender wing optimized for sustained high-altitude flight." },
+      { p: "8.2m 0.2m -0.57m", n: "0m 0.9m -0.09m", t: "High-aspect-ratio glider wing", d: "Long, slender wing optimized for sustained high-altitude flight." },
       { p: "-4.18m -0.69m -0.14m", n: "0.00m -1.00m 0.02m", t: "Modular sensor bays", d: "Carries optical, radar, or atmospheric sampling payloads." },
       { p: "0.02m -0.75m -3.29m", n: "0.10m -1.00m 0.01m", t: "Bicycle landing gear & pogo wheels", d: "Uses centerline gear and removable wingtip pogos that drop off after takeoff." }
     ]
