@@ -325,7 +325,9 @@ function buildQ(c, pool, img) {
   for (const x of shuffle(same)) { const v = first(x); if (!opts.includes(v)) opts.push(v); if (opts.length === 4) break }
   return { c, img: !!img && photos(c).length > 0, right, opts: shuffle(opts) };
 }
-const qPrompt = q => q.img ? shots(q.c, true) + '<p class="ft">Who or what is this?</p>' : '<p class="ft">' + esc(q.c.q) + '</p>';
+const qPrompt = q => q.mv
+  ? `<div class="hg-3d" style="width:100%"><model-viewer class="hg-mv" src="${esc(q.mv)}" alt="" camera-controls touch-action="pan-y" camera-orbit="${esc(q.orbit)}" shadow-intensity="1"></model-viewer></div><p class="ft">Which aircraft is this?</p>`
+  : q.img ? shots(q.c, true) + '<p class="ft">Who or what is this?</p>' : '<p class="ft">' + esc(q.c.q) + '</p>';
 const mmss = ms => { const t = Math.max(0, Math.round(ms / 1000)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0") };
 const paint = () => { const e = $("#timer"); if (e && T && !T.done) e.textContent = mmss(T.end - Date.now()) };
 

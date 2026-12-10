@@ -385,7 +385,7 @@ function hangarView(){
   app.innerHTML=`<h2 class="h">Hangar</h2><p class="sub">${all.length} aircraft flown by the Air Force. Tap one to see its facts.</p>
   <div class="row"><button class="tg" data-hc="All" aria-pressed="${HG.cat==="All"}">All</button>${HANGAR_CATS.map(k=>`<button class="tg" data-hc="${esc(k)}" aria-pressed="${HG.cat===k}">${esc(k)}</button>`).join("")}</div>
   <div class="hg-grid">${list.map(c=>{const p=hangarParts(c),src=hangarPic(c);return`<button class="hg-card" data-hq="${esc(c.q)}">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:'<span class="hg-noimg"></span>'}<b>${esc(c.q)}</b><span class="hg-nick">${esc(p.nick)}</span></button>`}).join("")}</div>
-  <div class="acts" style="margin-top:18px"><button class="btn go" id="hg-quiz">Name that aircraft</button></div>${credits}`;
+  <div class="acts" style="margin-top:18px"><button class="btn go" id="hg-quiz">Name that aircraft</button><button class="btn" id="hg-quiz3d">3D challenge</button></div>${credits}`;
   document.querySelectorAll("[data-hc]").forEach(b=>b.onclick=()=>{HG.cat=b.dataset.hc;hangarView()});
   document.querySelectorAll("[data-hq]").forEach(b=>b.onclick=()=>{HG.open=b.dataset.hq;hangarView();window.scrollTo(0,0)});
   $("#hg-quiz").onclick=()=>{
@@ -395,8 +395,25 @@ function hangarView(){
     RC={qs:shuffle(pool).slice(0,10).map(c=>buildQ(c,pool,true)),i:0,hit:0,pick:null};
     if(location.hash!=="#drill")location.hash="drill";else render();
   };
+  $("#hg-quiz3d").onclick=hangar3dQuiz;
 }
- 
+ function hangar3dQuiz(){
+  const all=hangarCards();
+const uses={};
+all.forEach(c=>{const m=hangarInfo(c).model;if(m)uses[m]=(uses[m]||0)+1});
+const pool=all.filter(c=>{const m=hangarInfo(c).model;return m&&uses[m]===1});
+  if(pool.length<4){toast("Not enough 3D models yet");return}
+  const qs=shuffle(pool).slice(0,10).map(c=>{
+    const cat=hangarInfo(c).cat;
+    const near=shuffle(all.filter(x=>x!==c&&hangarInfo(x).cat===cat));
+    const rest=shuffle(all.filter(x=>x!==c&&hangarInfo(x).cat!==cat));
+    const opts=[c.q,...[...near,...rest].slice(0,3).map(x=>x.q)];
+    return{c,mv:hangarInfo(c).model,orbit:`${Math.floor(Math.random()*360)}deg ${60+Math.floor(Math.random()*30)}deg auto`,right:c.q,opts:shuffle(opts)};
+  });
+  loadModelViewer().catch(()=>{});
+  D=null;RC={qs,i:0,hit:0,pick:null};
+  if(location.hash!=="#drill")location.hash="drill";else render();
+}
 views.hangar=hangarView;
 window.addEventListener("hashchange",()=>{if(location.hash!=="#hangar")HG.open=null});
  
