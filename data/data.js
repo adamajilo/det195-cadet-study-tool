@@ -35,7 +35,7 @@ add(1, "Det 195 Leadership", [
   ["A1 Commander / Director of Mission Support (DMS)", "Cadet Lieutenant Colonel Helen Pacheco"],
   ["A3 Commander / Director of Operations (DO)", "Cadet Lieutenant Colonel Fritz Whalen"],
   ["A5 Commander / Director of Training Readiness (DTR)", "Cadet Lieutenant Colonel Iain Pontious"],
-  ["Cadet Wing Executive Officer (CW/XO)", "Cadet Lieutenant Kaia Woolfe"],
+  ["Cadet Wing Executive Officer (CW/XO)", "Cadet Lieutenant Colonel Kaia Woolfe"],
   ["Physical Fitness Officer (PFO)", "Cadet Major Brent Grafmuller"]
 ]);
 
