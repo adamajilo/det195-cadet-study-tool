@@ -28,14 +28,15 @@ add(1, "Det 195 Leadership", [
   ["Det 195 Commander", "Lieutenant Colonel Andrew Metelko"],
   ["Director of Operations", "Major Alec Dinh"],
   ["Operations Flight Commander", "Captain Jacob Barnhorst"],
-  ["Personnel NCOIC", "Tech Sergeant Mikhail Gordon"],
+  ["Personnel NCOIC", "Technical Sergeant Mikhail Gordon"],
   ["Administration NCOIC", "Staff Sergeant Alexandria Burton"],
-  ["Cadet Wing Commander (CW/CC)", "Cadet Colonel Rishabh Purayil"],
-  ["Cadet Wing Vice Commander (CW/CV)", "Cadet Colonel Carlos Garcia"],
-  ["A1 Commander / Director of Mission Support (DMS)", "Cadet Lieutenant "],
-  ["A3 Commander / Director of Operations (DO)", "Cadet Lieutenant Colonel "],
+  ["Cadet Wing Commander (CW/CC)", "Cadet Colonel Rishi Purayil"],
+  ["Cadet Wing Vice Commander (CW/CD)", "Cadet Colonel Carlos Garcia"],
+  ["A1 Commander / Director of Mission Support (DMS)", "Cadet Lieutenant Colonel Helen Pacheco"],
+  ["A3 Commander / Director of Operations (DO)", "Cadet Lieutenant Colonel Fritz Whalen"],
   ["A5 Commander / Director of Training Readiness (DTR)", "Cadet Lieutenant Colonel Iain Pontious"],
-  ["Cadet Wing Executive Officer (CW/XO)", "Cadet Lieutenant Kaia Woolfe"]
+  ["Cadet Wing Executive Officer (CW/XO)", "Cadet Lieutenant Colonel Kaia Woolfe"],
+  ["Physical Fitness Officer (PFO)", "Cadet Major Brent Grafmuller"]
 ]);
 
 add(1, "POC Ranks", [
@@ -169,7 +170,7 @@ add(6, "Counseling", [
   ["Cadet writes it, references the relevant AFI section(s), due one week after being assigned", "Memorandum for Record (MFR)"],
   ["Written by the supervisor for a recurring mistake; supervisor holds a face-to-face to review and approve it", "Letter of Counseling (LOC)"],
   ["Written by the IG, given in the presence of the CW/CC and/or CV", "Letter of Admonition (LOA)"],
-  ["Wing Commander use only; cadet signs it at a meeting with the Ops Officer, CW/CC, CV, and IG", "Letter of Reprimand (LOR)"]
+  ["Wing Commander use only; cadet signs it at a meeting with the Ops Officer, CW/CC, CV, and XO", "Letter of Reprimand (LOR)"]
 ]);
 
 add(6, "AF History", [
