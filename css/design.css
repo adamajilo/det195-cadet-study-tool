@@ -143,3 +143,62 @@ td{border-bottom:1px dashed var(--line)}
   .nav-drop-btn{flex-direction:column;gap:2px;font-size:.7rem;letter-spacing:.04em;padding:6px 5px;border-bottom:0;border-top:3px solid transparent}
   .nav-drop-btn.on{border-top-color:var(--bar-ink)}
 }
+
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #0e0e10;
+  color: #ece8df;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+#boot.done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.boot-inner {
+  width: min(320px, 80vw);
+  text-align: left;
+}
+
+.boot-det {
+  font: 700 0.8rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.35em;
+  color: #c9a227;
+}
+
+.boot-title {
+  margin: 0.6rem 0 1.4rem;
+  font: 800 1.6rem/1.1 system-ui, sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.boot-bar {
+  height: 3px;
+  background: #2a2a2e;
+  overflow: hidden;
+}
+
+#boot-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #b3202a;
+  transition: width 0.3s ease;
+}
+
+.boot-line {
+  margin-top: 0.9rem;
+  font: 0.75rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8d897f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #boot, #boot-fill { transition: none; }
+}

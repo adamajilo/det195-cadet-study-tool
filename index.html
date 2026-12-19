@@ -21,6 +21,21 @@
 <link rel="stylesheet" href="css/flair.css">
 </head>
 <body>
+  <div id="boot" role="status" aria-live="polite">
+  <div class="boot-inner">
+    <div class="boot-det">DET 195</div>
+    <div class="boot-title">WARRIOR KNOWLEDGE</div>
+    <div class="boot-bar"><span id="boot-fill"></span></div>
+    <div class="boot-line" id="boot-line">Standby.</div>
+  </div>
+</div>
+<script>
+  try {
+    if (sessionStorage.getItem('booted')) {
+      document.getElementById('boot').remove();
+    }
+  } catch (e) {}
+</script>
 <header class="top">
   <a class="brand" href="#home">
     <img
@@ -64,6 +79,7 @@
 </header>
 
 <main id="app"></main>
+<script src="boot.js"></script>
 <script src="js/maintenance.js"></script>
 <script src="data/songs.js"></script>
 <script src="data/data.js"></script>

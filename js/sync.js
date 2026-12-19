@@ -391,33 +391,37 @@
     };
 
     onAuthStateChanged(auth, async currentUser => {
-      user = currentUser;
+  try {
+    user = currentUser;
 
-      
-      if (typeof window.activateAccountStorage === "function") {
-        window.activateAccountStorage(currentUser?.uid || null);
-      }
+    if (typeof window.activateAccountStorage === "function") {
+      window.activateAccountStorage(currentUser?.uid || null);
+    }
 
-      window.authInitialized = true;
-
-      paint();
-
-      window.dispatchEvent(new Event("auth-state-changed"));
-
-      if (user) {
-        const ok = await sync();
-
-        if (ok) toast("Progress synced");
-      }
-    });
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && user) sync();
-    });
+    window.authInitialized = true;
 
     paint();
 
-  } catch (err) {
-    console.error("Firebase failed to load:", err);
+    window.dispatchEvent(new Event("auth-state-changed"));
+
+    if (user) {
+      const ok = await sync();
+
+      if (ok) toast("Progress synced");
+    }
+  } finally {
+    window.boot?.finish();
   }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && user) sync();
+});
+
+paint();
+
+} catch (err) {
+  console.error("Firebase failed to load:", err);
+  window.boot?.finish();
+}
 })();
