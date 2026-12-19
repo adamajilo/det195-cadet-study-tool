@@ -3,16 +3,11 @@
   --d:"Chakra Petch","Arial Narrow",system-ui,sans-serif;
   --b:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --m:"B612 Mono",ui-monospace,Consolas,monospace;
-  --bg:#e6e2d4;--surface:#efebdf;--card:#f8f5ea;--ink:#101620;--muted:#5a574b;--line:#b9b4a0;
-  --bar:#0a1830;--bar-ink:#e9edf3;--accent:#1b4f9c;--accent-ink:#fff;
-  --good:#2a7a4f;--bad:#a8322b;--soft:#ece8da;--stamp:#b5302a;
-  --b0:#c9c4b0;--b1:#a8322b;--b2:#c9791f;--b3:#c9a43a;--b4:#6f9a63;--b5:#2a7a4f;
-}
-@media (prefers-color-scheme:dark){:root{
+  --b1:#a8322b;--b2:#c9791f;--b3:#c9a43a;--b4:#6f9a63;--b5:#2a7a4f;
   --bg:#0c111a;--surface:#121926;--card:#171f2e;--ink:#e8e4d6;--muted:#9aa0a8;--line:#2a3447;
   --bar:#060a12;--accent:#6ea2f0;--accent-ink:#06101f;--good:#4cc38a;--bad:#ef6b61;
   --soft:#1c2536;--stamp:#ef6b61;--b0:#2a3447;
-}}
+}
 :root[data-theme="night"]{--stamp:var(--accent)}
 :root[data-theme="gold"]{--stamp:#9a4a1c}
 
