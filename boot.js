@@ -2,19 +2,21 @@ window.boot = {
   el: document.getElementById('boot'),
   fill: document.getElementById('boot-fill'),
   line: document.getElementById('boot-line'),
+  pct: document.getElementById('boot-pct'),
   start: performance.now(),
   min: 900,
   steps: [
     [20, 'Standby.'],
     [55, 'Loading cards.'],
     [85, 'Syncing progress.'],
-    [100, 'Ready.']
+    [100, 'Cleared hot.']
   ],
   set(i) {
     if (!this.el || !this.el.isConnected) return;
     const [pct, text] = this.steps[i];
     this.fill.style.width = pct + '%';
     this.line.textContent = text;
+    this.pct.textContent = String(pct).padStart(2, '0') + '%';
   },
   finish() {
     if (!this.el || !this.el.isConnected) return;

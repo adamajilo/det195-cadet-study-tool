@@ -22,19 +22,32 @@
 </head>
 <body>
   <div id="boot" role="status" aria-live="polite">
-  <div class="boot-inner">
-    <div class="boot-det">DET 195</div>
-    <div class="boot-title">WARRIOR KNOWLEDGE</div>
+  <div class="boot-card">
+    <div class="boot-meta">DET 195 // BRIEFING ROOM</div>
+    <div class="boot-head">
+      <img src="images/original/afrotc-logo-det195.png" alt="" class="boot-logo">
+      <div class="boot-title">Warrior Knowledge</div>
+    </div>
     <div class="boot-bar"><span id="boot-fill"></span></div>
-    <div class="boot-line" id="boot-line">Standby.</div>
+    <div class="boot-status">
+      <span id="boot-line">Standby.</span>
+      <span id="boot-pct">00%</span>
+    </div>
   </div>
 </div>
 <script>
   try {
+    if (location.search.indexOf('boot') !== -1) {
+      sessionStorage.removeItem('booted');
+    }
     if (sessionStorage.getItem('booted')) {
       document.getElementById('boot').remove();
     }
   } catch (e) {}
+  setTimeout(function () {
+    var el = document.getElementById('boot');
+    if (el) el.remove();
+  }, 10000);
 </script>
 <header class="top">
   <a class="brand" href="#home">
