@@ -49,3 +49,7 @@ tr.now td,#fl-table tr.me td,#lb-table tr.me td{background:color-mix(in srgb,var
 @media (min-width:761px){
   .nav a,.nav-drop-btn{font-size:.98rem;font-weight:700;letter-spacing:.05em}
 }
+
+.ice{display:inline-block;margin-top:12px;font:700 .85rem var(--m);letter-spacing:.2em;color:var(--accent);border:2px solid var(--accent);padding:2px 10px;transform:rotate(-3deg)}
+.chant{margin:26px 0 0;font:600 .72rem var(--m);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.chant b{color:var(--accent)}

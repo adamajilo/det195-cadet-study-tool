@@ -129,7 +129,7 @@ views.leaderboard=async function(){
   try{data=rankBoard(await window.fetchWeeklyLeaderboard())}
   catch(err){console.error("Leaderboard loading failed:",err);const l=$("#lb-loading");if(l)l.textContent="Unable to load rankings. Please try again later.";return}
   if(location.hash!=="#leaderboard")return;
-  if(!data.length){$("#lb-loading").textContent="No one is on the board this week yet. Turn on the leaderboard in Account and complete a review to join.";return}
+  if(!data.length){$("#lb-loading").textContent="Board is empty this week. Join from Account, then finish a review to get on it.";return}
   const myId=user&&user.uid;
   const avatar=it=>it.photo?`<img src="${esc(it.photo)}" class="pd-av" alt="">`:`<span class="pd-av pd-init">${esc(initialOf(it.name))}</span>`;
     const slot=(i)=>{

@@ -46,7 +46,7 @@ const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0
 const today = () => ymd(new Date());
 const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d) };
 const daysBetween = (a, b) => Math.round((new Date(b + "T00:00") - new Date(a + "T00:00")) / 864e5);
-const fmt = s => new Date(s + "T00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+const fmt = s => { const d = new Date(s + "T00:00"); return d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase() + " " + String(d.getDate()).padStart(2, "0") + " " + d.toLocaleDateString("en-US", { month: "short" }).toUpperCase() };
 
 const cfg = Object.assign({ zh: true, ac: false, rev: false }, store.get("wk2_cfg", {}));
 const srs = store.get("wk2_srs", {});
@@ -200,7 +200,7 @@ function home() {
     return `<button class="tile${done ? " cleared" : ""}" data-g="${esc(g)}">${done ? '<em class="stamp">Cleared</em>' : ""}<b>${esc(cs[0].g)}</b><span>${cfg.term === "All" && terms().length > 1 && cs[0].kind !== "job" ? termLabel(termOf(cs[0])) + ", " : ""}${cs[0].w ? "Week " + cs[0].w + ", " : "Reference, "}${bx[4] + bx[5]} of ${cs.length} cleared</span><i class="seg">${bx.map((n, i) => `<u class="b${i}" style="flex:${n}"></u>`).join("")}</i></button>`;
   }).join("");
   $("#app").innerHTML = `
-  <section class="hero"><div><p class="kick">NEXT EVALUATION</p><h2>${esc(t.t)}</h2><p>${left === 0 ? "Today" : left + (left === 1 ? " day" : " days")} away, ${fmt(t.d)}. ${esc(t.f)}</p></div><button class="btn go" id="goTest">Begin prep</button></section>
+  <section class="hero"><div><p class="kick">NEXT EVALUATION</p><h2>${esc(t.t)}</h2><p>${left === 0 ? "Today" : left + (left === 1 ? " day" : " days")} out, ${fmt(t.d)}. ${esc(t.f)}</p></div><button class="btn go" id="goTest">Begin prep</button></section>
   <div class="stats"><div class="stat"><b>${all.filter(mastered).length}<small>/${all.length}</small></b><span>Cleared</span></div><div class="stat"><b>${streak()}</b><span>Streak</span></div><div class="stat"><b>${due}</b><span>Due now</span></div></div>
   <h2 class="h">Topics</h2><p class="sub">Tap a topic to drill it. The bar shows how far each card has climbed, from new on the left to mastered on the right.</p>
   <div class="tiles">${tiles}</div>`;
@@ -230,7 +230,7 @@ function drill() {
     const c = D.q[D.i];
     if (!c) {
       const m = C.filter(visible).filter(mastered).length;
-      app.innerHTML = `<div class="done"><b>${D.hit}/${D.hit + D.miss}</b><p>${D.q.length ? "Session complete. You have " + m + " cards mastered overall." : "Nothing to review right now. Come back tomorrow or pick a topic from Home."}</p><div class="acts"><button class="btn go" id="again">Back to drill</button>${D.src && D.src.length ? '<button class="btn" id="prac">Practice these anyway</button><button class="btn" id="rst">Reset these cards</button>' : ""}<button class="btn" id="toHome">Home</button></div></div>`;
+      app.innerHTML = `<div class="done"><b>${D.hit}/${D.hit + D.miss}</b><p>${D.q.length ? "Sortie complete. " + m + " cards mastered overall." : "No cards due. Stand down, or pick a topic from Briefing."}</p><div class="acts"><button class="btn go" id="again">Back to drill</button>${D.src && D.src.length ? '<button class="btn" id="prac">Practice these anyway</button><button class="btn" id="rst">Reset these cards</button>' : ""}<button class="btn" id="toHome">Home</button></div></div>`;
       $("#again").onclick = () => { D = null; render() }; $("#toHome").onclick = () => { D = null; location.hash = "home" }; if ($("#prac")) $("#prac").onclick = () => startDrill(D.src); if ($("#rst")) $("#rst").onclick = () => { if (confirm("Reset progress for these " + D.src.length + " cards?")) { const src = D.src; src.forEach(c => { const k = keyOf(c); srs[k] = Object.assign({}, srs[k], { b: 0, d: today(), t: Date.now() }) }); saveSrs(); startDrill(src) } }; return;
     }
         if (D.chk) {
@@ -416,7 +416,7 @@ function test() {
     const n = T.qs.length, s = T.res.filter(Boolean).length, pct = Math.round(s / n * 100);
     const by = {}; T.qs.forEach((q, j) => { const g = q.c.g; by[g] = by[g] || [0, 0]; by[g][1]++; if (T.res[j]) by[g][0]++ });
     const missed = T.qs.filter((q, j) => !T.res[j]);
-    app.innerHTML = `<div class="done"><b>${s}/${n}</b><p>${pct}%, finished in ${mmss(T.used)}</p></div>
+    app.innerHTML = `<div class="done"><b>${s}/${n}</b><p>${pct}%, finished in ${mmss(T.used)}</p>${s === n ? '<span class="ice">ICE COLD</span>' : ""}</div>
     <h2 class="h" style="margin-top:22px">By topic</h2><div class="tw"><table><tbody>${Object.entries(by).map(([g, v]) => `<tr><td>${esc(g)}</td><td>${v[0]}/${v[1]}</td></tr>`).join("")}</tbody></table></div>
     ${missed.length ? `<h2 class="h" style="margin-top:22px">Missed</h2><div class="rows">${missed.map(q => `<div class="miss-item">${q.img ? shots(q.c) : `<b>${esc(q.c.q)}</b>`}<p>Correct: ${esc(q.right)}${q.typed ? `<br>You typed: ${esc(q.typed)}` : ""}</p></div>`).join("")}</div>` : ""}
     <div class="acts" style="margin-top:18px">${missed.length ? '<button class="btn go" id="retry">Retry missed</button>' : ""}<button class="btn" id="newt">New test</button><button class="btn" id="toHome">Home</button></div>`;

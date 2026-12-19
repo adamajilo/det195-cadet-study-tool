@@ -110,7 +110,7 @@ function dailyShareText(g, ms) {
   const st = dailyStreak();
   const rows = [];
   for (let i = 0; i < g.r.length; i += 10) rows.push(g.r.slice(i, i + 10).map(x => x ? "🟩" : "🟥").join(""));
-  return `Det 195 Daily Challenge #${num}\n${g.s}/${g.n}${g.s === g.n ? " 🏅" : ""}${st >= 2 ? " 🔥 " + st + "-day streak" : ""}${ms != null ? " ⏱ " + mmss(ms) : ""}\n${rows.join("\n")}\ndet195-cadet-study-tool.site`;
+  return `Det 195 Daily Challenge #${num}\n${g.s}/${g.n}${g.s === g.n ? " ICE COLD" : ""}${st >= 2 ? " 🔥 " + st + "-day streak" : ""}${ms != null ? " ⏱ " + mmss(ms) : ""}\n${rows.join("\n")}\ndet195-cadet-study-tool.site`;
 }
 
 async function shareDaily(g, ms) {
