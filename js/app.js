@@ -203,8 +203,8 @@ function home() {
   <section class="hero"><div><p class="kick">NEXT EVALUATION</p><h2>${esc(t.t)}</h2><p>${left === 0 ? "Today" : left + (left === 1 ? " day" : " days")} out, ${fmt(t.d)}. ${esc(t.f)}</p></div><button class="btn go" id="goTest">Begin prep</button></section>
   <div class="stats"><div class="stat"><b>${all.filter(mastered).length}<small>/${all.length}</small></b><span>Cleared</span></div><div class="stat"><b>${streak()}</b><span>Streak</span></div><div class="stat"><b>${due}</b><span>Due now</span></div></div>
   <h2 class="h">Topics</h2><p class="sub">Tap a topic to drill it. The bar shows how far each card has climbed, from new on the left to mastered on the right.</p>
-  <div class="tiles">${tiles}</div>`;
-  <p class="chant">Home of the Warhawks&hellip; <b>ICE COLD.</b></p>
+  <div class="tiles">${tiles}</div>
+  <p class="chant">Home of the Warhawks&hellip; <b>ICE COLD.</b></p>`;
   $("#goTest").onclick = () => startDrill(sc);
   document.querySelectorAll(".tile").forEach(b => b.onclick = () => startDrill(all.filter(c => gk(c) === b.dataset.g)));
 }
