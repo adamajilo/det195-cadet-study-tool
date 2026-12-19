@@ -42,3 +42,6 @@ tr.now td,#fl-table tr.me td,#lb-table tr.me td{background:color-mix(in srgb,var
 @media (prefers-reduced-motion:reduce){
   .tile,.opt,.ritem,.hg-card{transition:none}
 }
+
+.nav a svg,.nav-drop-btn svg,.nav-drop-content a svg{stroke-width:2.25;stroke-linecap:square;stroke-linejoin:miter}
+.nav svg .f{fill:currentColor;stroke:none}
