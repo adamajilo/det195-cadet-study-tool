@@ -215,43 +215,6 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal()
 })();
 
 
-(function () {
-  const norm = s => String(s).toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff ]/g, " ").replace(/\s+/g, " ").trim();
-  const grams = s => { const t = s.replace(/ /g, ""), m = new Map(); for (let i = 0; i < t.length - 1; i++) { const b = t.slice(i, i + 2); m.set(b, (m.get(b) || 0) + 1) } return m };
-  const dice = (a, b) => { let ta = 0, tb = 0, x = 0; a.forEach(v => { ta += v }); b.forEach(v => { tb += v }); if (!ta || !tb) return 0; a.forEach((v, k) => { if (b.has(k)) x += Math.min(v, b.get(k)) }); return 2 * x / (ta + tb) };
-  const first = x => x.a.split("\n")[0];
-  const memo = new Map();
-  const info = v => { let i = memo.get(v); if (!i) { const n = norm(v); i = { n, g: grams(n), w: n.split(" ").length }; memo.set(v, i) } return i };
-  const ratio = (a, b) => 1 - Math.min(1, Math.abs(a - b) / Math.max(a, b, 1));
-  const shapeOf = v => ({ num: /\d/.test(v), acr: /^[A-Z0-9 \/\-]{2,8}$/.test(v) });
-  buildQ = function (c, pool, img) {
-    const right = first(c), r = info(right), rq = info(c.q), rs = shapeOf(right);
-    const seen = new Set([r.n]);
-    const manual = (c.d || []).filter(v => { const n = norm(v); if (!n || seen.has(n)) return false; seen.add(n); return true }).slice(0, 3);
-    const cands = [];
-    pool.forEach(x => {
-      if (x === c) return;
-      const v = first(x), i = info(v);
-      if (!i.n || seen.has(i.n)) return;
-      seen.add(i.n);
-      const xs = shapeOf(v), xq = info(x.q);
-      let s = 0.35 * dice(rq.g, xq.g)                 // answers to similar questions
-        + 0.2 * dice(r.g, i.g)                    // similar-looking answers
-        + 0.15 * ratio(r.n.length, i.n.length)
-        + 0.05 * ratio(r.w, i.w)
-        + (x.g === c.g ? 0.2 : 0) + (x.w === c.w ? 0.05 : 0)
-        + Math.random() * 0.1;
-      if (xs.num !== rs.num) s -= 0.3;                // number vs text is a giveaway
-      if (xs.acr !== rs.acr) s -= 0.2;                // acronym vs phrase is a giveaway
-      cands.push([s, v]);
-    });
-    cands.sort((a, b) => b[0] - a[0]);
-    const need = 3 - manual.length;
-    const opts = [right, ...manual, ...shuffle(cands.slice(0, 6)).slice(0, need).map(x => x[1])];
-    return { c, img: !!img && photos(c).length > 0, right, opts: shuffle(opts) };
-  };
-})();
-
 const SIGN_IN_REQUIRED = false;
 
 function syncSignInPrompt() {
