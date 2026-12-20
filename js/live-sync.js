@@ -1,22 +1,25 @@
 (async function liveSync() {
+  const fb = window.FIREBASE_CONFIG;
+  if (!fb || !fb.apiKey || String(fb.apiKey).startsWith("YOUR")) return;
   try {
-    const m = await fbLoad();
-    if (!m) return;
-    const { getApp, initializeApp } = m.app;
-    const { getAuth, signInAnonymously } = m.auth;
-    const { getFirestore, initializeFirestore, disableNetwork, enableNetwork, doc, getDoc, setDoc, updateDoc, deleteDoc, deleteField, collection, getDocs, query, where, onSnapshot, writeBatch, serverTimestamp } = m.fs;
+    const V = "10.12.2", base = "https://www.gstatic.com/firebasejs/" + V + "/";
+    const [{ getApp, initializeApp }, { getAuth, signInAnonymously }, { getFirestore, initializeFirestore, disableNetwork, enableNetwork, doc, getDoc, setDoc, updateDoc, deleteDoc, deleteField, collection, getDocs, query, where, onSnapshot, writeBatch, serverTimestamp }] = await Promise.all([
+      import(base + "firebase-app.js"),
+      import(base + "firebase-auth.js"),
+      import(base + "firebase-firestore.js")
+    ]);
+    const wait = f => new Promise(r => { const t = setInterval(() => { let v = false; try { v = f() } catch (e) { } if (v) { clearInterval(t); r(v) } }, 200) });
+    await wait(() => getApp());
 
-    await fbWait(() => getApp());
-
+   
     const STREAK_STEP = 100, STREAK_MAX = 5;
 
     const hApp = getApp(), hAuth = getAuth(hApp), hDb = getFirestore(hApp);
-    const pApp = initializeApp(m.config, "live"), pAuth = getAuth(pApp);
-
+    const pApp = initializeApp(fb, "live"), pAuth = getAuth(pApp);
+  
     let pDb;
     try { pDb = initializeFirestore(pApp, { experimentalAutoDetectLongPolling: true }) }
     catch (e) { pDb = getFirestore(pApp) }
-
     const gref = (db, code) => doc(db, "games", code);
     const dbFor = r => r === "host" ? hDb : pDb;
 
@@ -77,10 +80,8 @@
         const bonus = streak >= 2 ? Math.min(streak - 1, STREAK_MAX) * STREAK_STEP : 0;
         const upd = { score: (d.score || 0) + g + bonus, last: g + bonus, streak, bonus };
         if (tn.length && !okTeam(d.team)) {
-          let mi = 0;
-          cnt.forEach((c, i) => { if (c < cnt[mi]) mi = i });
-          cnt[mi]++;
-          upd.team = mi;
+          let m = 0; cnt.forEach((c, i) => { if (c < cnt[m]) m = i });
+          cnt[m]++; upd.team = m;
         }
         batch.update(p.ref, upd);
       });
@@ -110,14 +111,8 @@
     window.lvWatchPlayers = (code, cb, role) => onSnapshot(collection(dbFor(role), "games", code, "players"), s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))), e => console.warn("Players watch", e));
     window.lvWatchAnswers = (code, idx, cb) => onSnapshot(query(collection(hDb, "games", code, "answers"), where("q", "==", idx)), s => cb(s.size), e => console.warn("Answers watch", e));
 
-    window.lvPeekGame = async code => {
-      const s = await getDoc(gref(pDb, code));
-      return s.exists() ? s.data() : null;
-    };
-    window.lvReconnect = async () => {
-      await disableNetwork(pDb);
-      await enableNetwork(pDb);
-    };
+    window.lvPeekGame = async code => { const s = await getDoc(gref(pDb, code)); return s.exists() ? s.data() : null };
+    window.lvReconnect = async () => { await disableNetwork(pDb); await enableNetwork(pDb) };
     window.lvPeekPlayers = async code => (await getDocs(collection(pDb, "games", code, "players"))).docs.map(d => ({ id: d.id, ...d.data() }));
 
     window.lvJoin = async (code, name) => {

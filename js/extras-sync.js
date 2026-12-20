@@ -1,26 +1,24 @@
 (async function extrasSync() {
+  const fb = window.FIREBASE_CONFIG;
+  if (!fb || !fb.apiKey || String(fb.apiKey).startsWith("YOUR")) return;
   try {
-    const m = await fbLoad();
-    if (!m) return;
-    const { getApp } = m.app;
-    const { getAuth } = m.auth;
-    const { getFirestore, doc, setDoc, getDoc, getDocs, deleteDoc, collection, query, where, limit, serverTimestamp } = m.fs;
-
-    await fbWait(() => getApp());
+    const V = "10.12.2", base = "https://www.gstatic.com/firebasejs/" + V + "/";
+    const [{ getApp }, { getAuth, signInAnonymously }, { getFirestore, doc, setDoc, getDoc, getDocs, deleteDoc, collection, query, where, limit, serverTimestamp }] = await Promise.all([
+      import(base + "firebase-app.js"),
+      import(base + "firebase-auth.js"),
+      import(base + "firebase-firestore.js")
+    ]);
+    const wait = f => new Promise(r => { const t = setInterval(() => { let v = false; try { v = f() } catch (e) { } if (v) { clearInterval(t); r(v) } }, 200) });
+    await wait(() => getApp());
     const hApp = getApp(), hAuth = getAuth(hApp), hDb = getFirestore(hApp);
 
-    const hashOf = s => {
-      let h = 5381;
-      for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
-      return h.toString(36);
-    };
+    const hashOf = s => { let h = 5381; for (let i = 0; i < s.length; i++)h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36) };
 
     const context = async () => {
       const u = hAuth.currentUser;
       if (!u || u.isAnonymous) throw new Error("Sign in to report");
       return { db: hDb, uid: u.uid };
     };
-
     window.rpSubmit = async r => {
       const { db, uid } = await context();
       try {
@@ -39,9 +37,7 @@
       if (!u || u.isAnonymous) return false;
       try { return (await getDoc(doc(hDb, "hosts", u.uid))).exists() } catch (e) { return false }
     };
-
     window.rpList = async () => (await getDocs(query(collection(hDb, "reports"), limit(400)))).docs.map(d => ({ id: d.id, ...d.data() }));
-
     window.rpResolve = async key => {
       const s = await getDocs(query(collection(hDb, "reports"), where("key", "==", key)));
       await Promise.all(s.docs.map(d => deleteDoc(d.ref)));
@@ -51,15 +47,19 @@
   }
 })();
 
-(async function dailySync() {
-  try {
-    const m = await fbLoad();
-    if (!m) return;
-    const { getApp } = m.app;
-    const { getFirestore, doc, getDoc, setDoc } = m.fs;
 
-    await fbWait(() => getApp());
-    await fbWait(() => typeof window.dailyRecord === "function" && window.getUser);
+(async function dailySync() {
+  const fb = window.FIREBASE_CONFIG;
+  if (!fb || !fb.apiKey || String(fb.apiKey).startsWith("YOUR")) return;
+  try {
+    const V = "10.12.2", base = "https://www.gstatic.com/firebasejs/" + V + "/";
+    const [{ getApp }, { getFirestore, doc, getDoc, setDoc }] = await Promise.all([
+      import(base + "firebase-app.js"),
+      import(base + "firebase-firestore.js")
+    ]);
+    const wait = f => new Promise(r => { const t = setInterval(() => { let v = false; try { v = f() } catch (e) { } if (v) { clearInterval(t); r(v) } }, 200) });
+    await wait(() => getApp());
+    await wait(() => typeof window.dailyRecord === "function" && window.getUser);
 
     const db = getFirestore(getApp());
     const me = () => window.getUser && window.getUser();
@@ -70,19 +70,15 @@
       Object.keys(g).sort().slice(-KEEP).forEach(k => { o[k] = g[k] });
       return o;
     };
-
+    
     const merge = (a, b) => {
       const o = Object.assign({}, b);
       Object.keys(a).forEach(k => { if (!o[k] || (a[k].s || 0) > (o[k].s || 0)) o[k] = a[k] });
       return o;
     };
-
     const refreshHome = () => {
       const e = document.getElementById("xt-daily");
-      if (e) {
-        e.remove();
-        if (typeof decorate === "function") decorate();
-      }
+      if (e) { e.remove(); if (typeof decorate === "function") decorate() }
     };
 
     const push = async g => {
@@ -116,6 +112,7 @@
       } catch (e) { console.warn("Daily load failed", e) }
     };
 
+    
     const baseRecord = window.dailyRecord;
     window.dailyRecord = function (t) {
       baseRecord(t);
