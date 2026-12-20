@@ -1,5 +1,3 @@
-/*  first-run guided tour. Highlights each nav item with a short note.
-   Auto-starts once per device; Inspired by C/Diaz   */
 (function () {
   const KEY = "xt_tour_done";
   const STEPS = [
@@ -65,7 +63,10 @@
     document.getElementById("xt-tour-next").focus();
   }
 
-  function next() { if (i >= list.length - 1) end(); else { i++; show() } }
+  function next() {
+    if (i >= list.length - 1) end();
+    else { i++; show() }
+  }
 
   function onKey(e) {
     if (e.key === "Escape") end();
@@ -73,20 +74,31 @@
     else if (e.key === "ArrowLeft" && i) { i--; show() }
   }
 
+  const onResize = () => { if (ui) place() };
+
   function end() {
     try { localStorage.setItem(KEY, "1") } catch (e) { }
-    if (ui) { ui.shield.remove(); ui.spot.remove(); ui.card.remove(); ui = null }
+    if (ui) {
+      ui.shield.remove();
+      ui.spot.remove();
+      ui.card.remove();
+      ui = null;
+    }
     removeEventListener("resize", onResize);
     document.removeEventListener("keydown", onKey);
   }
-  const onResize = () => { if (ui) place() };
 
   function start() {
     if (ui) return;
     list = STEPS.filter(usable);
     if (!list.length) return;
     i = 0;
-    const mk = (id, tag) => { const e = document.createElement(tag || "div"); e.id = id; document.body.appendChild(e); return e };
+    const mk = id => {
+      const e = document.createElement("div");
+      e.id = id;
+      document.body.appendChild(e);
+      return e;
+    };
     ui = { shield: mk("xt-tour-shield"), spot: mk("xt-tour-spot"), card: mk("xt-tour-card") };
     ui.card.setAttribute("role", "dialog");
     ui.card.setAttribute("aria-label", "Site tour");
@@ -94,17 +106,9 @@
     document.addEventListener("keydown", onKey);
     show();
   }
+
   window.startTour = start;
 
-  
-  const homeBase = views.home;
-  views.home = function () {
-    homeBase();
-    $("#app").insertAdjacentHTML("beforeend", '<p class="sub" style="margin-top:22px"><button class="tg" id="tour-again" type="button">Take the tour</button></p>');
-    $("#tour-again").onclick = start;
-  };
-
-  
   let tries = 0;
   const wait = setInterval(() => {
     tries++;
@@ -113,8 +117,10 @@
     if (["xt-signin", "xt-pwa", "xt-modal", "xt-maint"].some(id => document.getElementById(id))) return;
     if (location.hash === "#live") return;
     clearInterval(wait);
-    // cadets who already have progress on this device don't get the automatic tour
-    if (typeof srs !== "undefined" && Object.keys(srs).length) { try { localStorage.setItem(KEY, "1") } catch (e) { } return }
+    if (typeof srs !== "undefined" && Object.keys(srs).length) {
+      try { localStorage.setItem(KEY, "1") } catch (e) { }
+      return;
+    }
     setTimeout(start, 600);
   }, 1500);
 })();

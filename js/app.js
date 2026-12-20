@@ -223,11 +223,13 @@ function home() {
       <div class="stats"><div class="stat"><b>${all.filter(mastered).length}<small>/${all.length}</small></b><span>Cleared</span></div><div class="stat"><b>${streak()}</b><span>Streak</span></div><div class="stat"><b>${due}</b><span>Due now</span></div></div>
     </div>
     <h2 class="h">Topics</h2><p class="sub">Tap a topic to drill it. The bar shows how far each card has climbed, from new on the left to mastered on the right.</p>
-    <div class="tiles">${tiles}</div>
-    <p class="chant">Home of the Warhawks&hellip; <b>ICE COLD.</b></p>`;
+        <div class="tiles">${tiles}</div>
+    <p class="chant">Home of the Warhawks&hellip; <b>ICE COLD.</b></p>
+    <p class="sub" style="margin-top:22px"><button class="tg" id="tour-again" type="button">Take the tour</button></p>`;
 
   $("#goTest").onclick = () => startDrill(sc);
   document.querySelectorAll(".tile").forEach(b => b.onclick = () => startDrill(all.filter(c => gk(c) === b.dataset.g)));
+  $("#tour-again").onclick = () => { if (window.startTour) window.startTour() };
 }
 
 const optionsHtml = q => `<div class="opts">${q.opts.map((o, j) => `<button class="ans" data-j="${j}">${esc(o)}</button>`).join("")}</div>`;
@@ -858,6 +860,11 @@ function rankIcon(r) {
   return `<svg class="rank-icon" viewBox="0 0 24 24" role="img" aria-label="${esc(r[1])}"><rect x="1" y="1" width="22" height="22" fill="#0b0f14" stroke="#3a4656"/>${bars}</svg>`;
 }
 
+const refreshable = () => {
+  const r = location.hash.slice(1) || "home";
+  return ["home", "drill", "test", "plan", "account"].includes(r) && !D && !RC && !T && !RS;
+};
+
 function mergeProgress(r) {
   let changed = false;
   const currentWeek = window.getCurrentWeekId ? window.getCurrentWeekId() : today();
@@ -910,7 +917,7 @@ function mergeProgress(r) {
     }
   }
 
-  if (changed && (location.hash.slice(1) || "home") === "home" && !document.hidden) render();
+    if (changed && !document.hidden && refreshable()) render();
   return changed;
 }
 
@@ -1043,8 +1050,7 @@ if (brandSub && typeof TERM_NAME !== "undefined") brandSub.textContent = "Det 19
 loadJobs().then(render);
 
 window.addEventListener("auth-state-changed", () => {
-  const r = location.hash.slice(1) || "home";
-  if (r === "account" || r === "home") render();
+  if (refreshable()) render();
 });
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
