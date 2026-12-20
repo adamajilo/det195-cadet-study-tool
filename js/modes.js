@@ -52,16 +52,16 @@ setupView = function () {
   const qn = Math.min(n, pool.length || n), mins = Math.round(qn * .75);
   const panel = TS.mode === "weeks"
     ? `<div class="row">${weeks.map(w => `<button class="tg" data-w="${w}" aria-pressed="${TS.weeks.has(w)}">${w ? "Week " + w : "No week"}</button>`).join("")}<button class="tg" id="clr">Clear</button></div>`
-    : TS.mode === "topics"
-      ? `<div class="chips">${tops.map(c => `<button class="tg" data-t="${esc(gk(c))}" aria-pressed="${TS.topics.has(gk(c))}">${esc(c.g)} <small>${c.w ? "Week " + c.w : "Reference"}</small></button>`).join("")}</div><div class="row"><button class="tg" id="clr">Clear</button></div>`
+        : TS.mode === "topics"
+      ? `<div class="tp-weeks">${[...new Set(tops.map(c => c.w))].map(w => `<div class="tp-wk"><span>${w ? "WK " + String(w).padStart(2, "0") : "REF"}</span><div class="tp-chips">${tops.filter(c => c.w === w).map(c => `<button class="tg" data-t="${esc(gk(c))}" aria-pressed="${TS.topics.has(gk(c))}">${esc(c.g)} <small>${vis.filter(x => gk(x) === gk(c)).length}</small></button>`).join("")}</div></div>`).join("")}</div><div class="row"><button class="tg" id="clr">Clear</button></div>`
       : `<div class="row">${sets.map(([l, cs], i) => `<button class="tg" data-s="${i}" aria-pressed="${i === TS.set}">${esc(l)} (${pk(cs).length})</button>`).join("")}</div>`;
   app.innerHTML = `<h2 class="h">Test</h2>
   <div class="te-grid"><div class="te-cfg">
   <p class="sub">No feedback until you submit, like the real thing.</p>
-  <div class="srow"><span class="lbl">Format</span><button class="tg" data-f="mc" aria-pressed="${!cfg.typed}">Multiple choice</button><button class="tg" data-f="ty" aria-pressed="${!!cfg.typed}">Typed answers</button></div>
+  <div class="srow"><span class="lbl">Format</span><div class="sgc"><button class="tg" data-f="mc" aria-pressed="${!cfg.typed}">Multiple choice</button><button class="tg" data-f="ty" aria-pressed="${!!cfg.typed}">Typed answers</button></div></div>
   ${cfg.typed ? '<p class="note">Capital letters and punctuation do not matter, but spelling does. Long answers like the Code of Conduct are left out because they are too long to type.</p>' : ""}
-  <div class="srow"><span class="lbl">Questions</span>${[10, 20, 30].map(x => `<button class="tg" data-n="${x}" aria-pressed="${x === n}">${x}</button>`).join("")}</div>
-  <div class="srow"><span class="lbl">Cover</span><button class="tg" data-m="sets" aria-pressed="${TS.mode === "sets"}">Quick sets</button><button class="tg" data-m="weeks" aria-pressed="${TS.mode === "weeks"}">By week</button><button class="tg" data-m="topics" aria-pressed="${TS.mode === "topics"}">By topic</button></div>
+    <div class="srow"><span class="lbl">Questions</span><div class="sgc">${[10, 20, 30].map(x => `<button class="tg" data-n="${x}" aria-pressed="${x === n}">${x}</button>`).join("")}</div></div>
+  <div class="srow"><span class="lbl">Cover</span><div class="sgc"><button class="tg" data-m="sets" aria-pressed="${TS.mode === "sets"}">Quick sets</button><button class="tg" data-m="weeks" aria-pressed="${TS.mode === "weeks"}">By week</button><button class="tg" data-m="topics" aria-pressed="${TS.mode === "topics"}">By topic</button></div></div>
   ${panel}
   </div>
   <aside class="te-sum"><p class="kick">TEST ORDER</p>

@@ -236,3 +236,17 @@ tr.now td,#fl-table tr.me td,#lb-table tr.me td{background:color-mix(in srgb,var
   .te-sum{position:static}
   .rc-week{grid-template-columns:1fr;gap:4px}
 }
+
+/* test reset */
+.te-cfg .srow .lbl{min-width:104px;font:700 .72rem var(--m);letter-spacing:.18em;text-transform:uppercase}
+.sgc{display:inline-flex;flex-wrap:wrap}
+.sgc .tg{margin-left:-1px}
+.sgc .tg:first-child{margin-left:0}
+.te-cfg .tg[aria-pressed=true]{position:relative;z-index:1;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.te-cfg .tg[aria-pressed=true]::before{content:"\25A0\00a0";font-size:.7em}
+.tp-weeks{border-top:2px solid var(--ink);margin-top:6px}
+.tp-wk{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tp-wk>span{font:700 .78rem var(--m);letter-spacing:.1em;color:var(--muted);padding-top:8px}
+.tp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tp-chips .tg small{opacity:.7;margin-left:4px}
+@media (max-width:760px){.te-cfg .srow .lbl{min-width:100%}.tp-wk{grid-template-columns:44px 1fr}}
