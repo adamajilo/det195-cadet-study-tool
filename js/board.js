@@ -287,11 +287,13 @@ views.account = function () {
   const u = window.getUser ? window.getUser() : null;
   if (!g || !u) return;
 
-  g.insertAdjacentHTML("beforeend",
+    g.insertAdjacentHTML("beforeend",
     accLeaderboardCard()
     + accCard("Trophies", '<div class="trophy-row" id="acc-trophies"><span class="sub" style="margin:0">Loading...</span></div>')
     + accGoldCard()
-    + accCard("Flight", '<div id="fl-body"><p class="sub" style="margin:0">Loading...</p></div>', "fl-card"));
+    + accCard("Flight", '<div id="fl-body"><p class="sub" style="margin:0">Loading...</p></div>', "fl-card")
+    + (typeof pwaCard === "function" ? pwaCard() : ""));
+    
 
   $("#lb-opt").onclick = async () => {
     const fl = flags();

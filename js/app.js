@@ -578,6 +578,7 @@ function finish() {
   store.set("wk2_tests", h.slice(0, 8));
   ping();
   T.done = true;
+    if (T.label === "Daily challenge" && typeof dailyRecord === "function") dailyRecord(T);
   render();
 }
 
@@ -957,6 +958,7 @@ function render() {
 
   views[r]();
   termSw();
+    if (typeof decorate === "function") decorate(r);
 }
 
 window.addEventListener("hashchange", () => {
