@@ -147,6 +147,7 @@ function rate(c, ok, mode) {
 
   saveSrs();
   touchDay();
+  if (typeof checkGold === "function") checkGold();
 }
 
 function photos(c) {
@@ -1007,10 +1008,9 @@ function toast(m) {
 }
 
 function setNight(on) {
-  if (on) document.documentElement.dataset.theme = "night";
-  else delete document.documentElement.dataset.theme;
   cfg.night = on;
   saveCfg();
+  applyTheme();
 }
 
 (function () {
