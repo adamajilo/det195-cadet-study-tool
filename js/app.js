@@ -925,17 +925,40 @@ function initDropdown() {
   const btn = document.getElementById("moreBtn");
   const menu = document.getElementById("moreMenu");
   if (!btn || !menu) return;
+  const hangar = menu.querySelector('a[data-r="hangar"]');
+  const fresh = () => hangar && !localStorage.getItem("xt_seen_hangar");
 
+  const setOpen = on => {
+    menu.classList.toggle("show", on);
+    btn.setAttribute("aria-expanded", on ? "true" : "false");
+  };
+
+  const sync = () => {
+    const r = location.hash.slice(1) || "home";
+    if (r === "hangar" && hangar) { try { localStorage.setItem("xt_seen_hangar", "1") } catch (e) { } }
+    btn.classList.toggle("on", !!menu.querySelector('a[data-r="' + r + '"]'));
+    if (hangar) hangar.classList.toggle("new", !!fresh());
+    btn.classList.toggle("dot", !!fresh());
+  };
+
+  btn.setAttribute("aria-haspopup", "true");
   btn.onclick = e => {
     e.stopPropagation();
-    menu.classList.toggle("show");
+    setOpen(!menu.classList.contains("show"));
   };
   document.addEventListener("click", e => {
-    if (!menu.contains(e.target) && !btn.contains(e.target)) menu.classList.remove("show");
+    if (!menu.contains(e.target) && !btn.contains(e.target)) setOpen(false);
   });
-  menu.querySelectorAll("a").forEach(a => {
-    a.onclick = () => menu.classList.remove("show");
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.classList.contains("show")) {
+      setOpen(false);
+      btn.focus();
+    }
   });
+  menu.querySelectorAll("a").forEach(a => { a.onclick = () => setOpen(false) });
+  window.addEventListener("hashchange", sync);
+  setOpen(false);
+  sync();
 }
 document.addEventListener("DOMContentLoaded", initDropdown);
 

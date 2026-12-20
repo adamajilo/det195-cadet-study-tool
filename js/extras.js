@@ -494,29 +494,5 @@ window.addEventListener("auth-state-changed", () => setTimeout(() => pwaMaybeSho
   setTimeout(() => { pwaReady = true; pwaMaybeShow(false) }, 8000);
 })();
 
-(function () {
-  const btn = document.getElementById("moreBtn"), menu = document.getElementById("moreMenu");
-  if (!btn || !menu) return;
-  btn.setAttribute("aria-haspopup", "true");
-  btn.setAttribute("aria-expanded", "false");
-  new MutationObserver(() => btn.setAttribute("aria-expanded", menu.classList.contains("show") ? "true" : "false")).observe(menu, { attributes: true, attributeFilter: ["class"] });
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && menu.classList.contains("show")) {
-      menu.classList.remove("show");
-      btn.focus();
-    }
-  });
-  const hangar = menu.querySelector('a[data-r="hangar"]');
-  const fresh = () => hangar && !localStorage.getItem("xt_seen_hangar");
-  const sync = () => {
-    const r = location.hash.slice(1) || "home";
-    if (r === "hangar" && hangar) { try { localStorage.setItem("xt_seen_hangar", "1") } catch (e) { } }
-    btn.classList.toggle("on", !!menu.querySelector('a[data-r="' + r + '"]'));
-    if (hangar) hangar.classList.toggle("new", !!fresh());
-    btn.classList.toggle("dot", !!fresh());
-  };
-  window.addEventListener("hashchange", sync);
-  sync();
-})();
 
 decorate();
