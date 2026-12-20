@@ -11,6 +11,7 @@ const ACCOUNT_STORAGE_KEYS = new Set([
   "wk_known"
 ]);
 
+
 let activeAccountUid = null;
 
 const storageKey = k =>
