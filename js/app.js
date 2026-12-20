@@ -200,8 +200,10 @@ function home() {
     return `<button class="tile${done ? " cleared" : ""}" data-g="${esc(g)}">${done ? '<em class="stamp">Cleared</em>' : ""}<b>${esc(cs[0].g)}</b><span>${cfg.term === "All" && terms().length > 1 && cs[0].kind !== "job" ? termLabel(termOf(cs[0])) + ", " : ""}${cs[0].w ? "Week " + cs[0].w + ", " : "Reference, "}${bx[4] + bx[5]} of ${cs.length} cleared</span><i class="seg">${bx.map((n, i) => `<u class="b${i}" style="flex:${n}"></u>`).join("")}</i></button>`;
   }).join("");
   $("#app").innerHTML = `
-  <section class="hero"><div><p class="kick">NEXT EVALUATION</p><h2>${esc(t.t)}</h2><p>${left === 0 ? "Today" : left + (left === 1 ? " day" : " days")} out, ${fmt(t.d)}. ${esc(t.f)}</p></div><button class="btn go" id="goTest">Begin prep</button></section>
+    <div class="top-grid">
+  <section class="hero"><div class="count"><b>${left}</b><span>${left === 0 ? "TEST DAY" : left === 1 ? "DAY OUT" : "DAYS OUT"}</span></div><div class="info"><p class="kick">NEXT EVALUATION</p><h2>${esc(t.t)}</h2><p>${fmt(t.d)}. ${esc(t.f)}</p></div><button class="btn go" id="goTest">Begin prep</button></section>
   <div class="stats"><div class="stat"><b>${all.filter(mastered).length}<small>/${all.length}</small></b><span>Cleared</span></div><div class="stat"><b>${streak()}</b><span>Streak</span></div><div class="stat"><b>${due}</b><span>Due now</span></div></div>
+  </div>
   <h2 class="h">Topics</h2><p class="sub">Tap a topic to drill it. The bar shows how far each card has climbed, from new on the left to mastered on the right.</p>
   <div class="tiles">${tiles}</div>
   <p class="chant">Home of the Warhawks&hellip; <b>ICE COLD.</b></p>`;
